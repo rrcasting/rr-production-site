@@ -38,7 +38,7 @@ var PF_MAX_BYTES = 9 * 1024 * 1024;
 /* ================= 入口 ================= */
 
 function doGet() {
-  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.18', portfolio: true, extras: 2, notify: true });}
+  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.19', portfolio: true, extras: 2, notify: true });}
 
 /* 写真の種類 → 保存先フォルダと Tracker の列 */
 var PHOTO_MAP = {
@@ -524,6 +524,7 @@ function doPost(e) {
     var shiNote = shiteiNote(d);
     if (shiNote) notes = shiNote + ' / ' + notes;
     if (isJP)    notes = '日本国籍・パスポートで確認 / ' + notes;
+    put('規約同意',            termsCell(d));   /* 列は addTermsCol() で作る。無い間は書かずに飛ばす */
     put('Notes',              notes);
 
     if (touched) {
@@ -665,6 +666,30 @@ function shiteiMailLine(d) {
   if (st === 'has') return '指定書　　: 添付あり（要確認）';
   if (st === 'none') return '指定書　　: なし（本人に依頼）';
   return '指定書　　: 要確認（旧フォームのため有無が分からない）';
+}
+
+/* 登録規約の同意（v1.19・2026-12）。版は rr-docs 20/20-8。フォームが termsVersion を送る。
+   古い画面（キャッシュ）からの登録は termsVersion が無い＝同意は今までの文（現場ルールまで）だけ。登録は止めない */
+function termsCell(d) {
+  var v = String(d.termsVersion || '').trim();
+  var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
+  if (v) return v + '｜フォーム ' + now;
+  return '旧フォーム（現場ルールのみ）｜' + now;
+}
+function termsMailText(d) {
+  var v = String(d.termsVersion || '').trim();
+  return v ? v + ' に同意' : '旧フォームのため規約の同意なし（参加が決まった時に知らせる）';
+}
+
+/* 手で1回だけ実行：Tracker に「規約同意」列が無ければ、いちばん右の列のさらに右に1列足す
+   （途中に差し込むと、列の位置で読むほかのスクリプト＝AR=Notes・BA=指定書 URL などがずれるため）。何度実行しても同じ */
+function addTermsCol() {
+  var ctx = openTracker(), sh = ctx.sheet, H = ctx.headers, hRow = ctx.headerRow;
+  if (H['規約同意'] != null) return '既にあります（列 ' + (H['規約同意'] + 1) + '）';
+  var col = sh.getLastColumn() + 1;              /* 1始まりの列番号 */
+  if (col > sh.getMaxColumns()) sh.insertColumnAfter(sh.getMaxColumns());
+  sh.getRange(hRow, col).setValue('規約同意').setFontWeight('bold');
+  return '「規約同意」を列 ' + col + ' に作りました';
 }
 
 /* 手で1回だけ実行：Tracker に「指定書 URL」列が無ければ、「Card Back URL」のすぐ右に1列差し込む。何度実行しても同じ */
@@ -1058,6 +1083,7 @@ function notifyNewRegistration(d, row, faceUrl) {
                           ? '日本国籍（パスポート）'
                           : (d.visa || '') + '（期限 ' + (d.visaExpiry || '') + '／資格外活動許可 ' + (d.permit || '') + '）'),
       shiteiMailLine(d),
+      '規約　　　　: ' + termsMailText(d),
       isTrue(d.cardMyNumber) ? '在留カード　: ' + MYNUM_FLAG : null,
       '3サイズ　　: ' + sizesLine(d),
       '最寄駅　　　: ' + (d.nearestStation || ''),

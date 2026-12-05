@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- register.html v1.17 -->
+<!-- register.html v1.19 -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -82,6 +82,7 @@
   .callout strong{color:var(--text);display:block;margin-bottom:4px;font-size:12px}
   .consent{background:var(--panel-2);border:1px solid var(--line);border-radius:8px;padding:12px;font-size:12px;color:var(--muted);margin-bottom:14px}
   .consent .body{margin-bottom:10px;line-height:1.6}
+  .consent .body a{color:var(--accent-2);text-decoration:underline}
   .consent label{color:var(--text);font-size:13px;display:flex;align-items:flex-start;gap:8px;cursor:pointer;margin:0}
   .consent input{margin-top:3px;accent-color:var(--accent)}
   button.submit{
@@ -493,10 +494,10 @@
     </div>
 
     <div class="consent">
-      <div class="body" data-i18n="consent_body">How we use your information: your details are used only to (1) consider you for casting requirements and (2) provide the production company with what they require for the projects you are selected for. We keep your registration while you remain active, and delete it whenever you ask — just message us. Your residence card images are deleted once checked. If you choose an appearance type, we record it solely to match the casting requirements of productions. When you take part in a shoot, you also agree to follow the production's instructions on set and to keep the project confidential: no photos or videos on set, no social media posts about the shoot, and no sharing of project, brand or cast names unless the production allows it.</div>
+      <div class="body" data-i18n="consent_body">Registration Terms: by registering, you agree to the Rr.production's Registration Terms (December 2026). In short: each project is a contract for services, not employment. We use your details and photos only to offer you projects and contact you, propose you to productions as a candidate, pay you, check your residence status, prepare documents required by law and keep a record of your participation. Your photos and profile may be shown to productions at the candidate stage, before selection. Your residence card images are deleted once checked, and you can ask us to delete your registration at any time — just message us. If you choose an appearance type, we record it solely to match the casting requirements of productions. On set, you follow the production's instructions and keep the project confidential: no photos or videos on set, no social media posts about the shoot, and no sharing of project, brand or cast names unless the production allows it. <a href='terms.html?lang=en' target='_blank' rel='noopener'>Read the full terms</a></div>
       <label>
         <input type="checkbox" name="consent" required>
-        <span data-i18n="consent">I am 18 or over, the information above is accurate, and I agree to the use of my information as described, and I will follow the on-set rules above.</span>
+        <span data-i18n="consent">I am 18 or over, the information above is accurate, and I agree to the Rr.production's Registration Terms (December 2026) and the use of my information described above.</span>
       </label>
     </div>
 
@@ -630,8 +631,8 @@ sending:'Sending…',h_send_wait:'Uploading your photos. This can take up to 3 m
       o_male:'Male',o_female:'Female',o_other:'Other / N/A',
       o_none:'None',o_some:'Some',o_pro:'Professional',o_ref:'Referral / Friend',
       opt:'(optional)',
-      consent_body:"How we use your information: your details are used only to (1) consider you for casting requirements and (2) provide the production company with what they require for the projects you are selected for. We keep your registration while you remain active, and delete it whenever you ask — just message us. Your residence card images are deleted once checked. If you choose an appearance type, we record it solely to match the casting requirements of productions. When you take part in a shoot, you also agree to follow the production's instructions on set and to keep the project confidential: no photos or videos on set, no social media posts about the shoot, and no sharing of project, brand or cast names unless the production allows it.",
-      consent:"I am 18 or over, the information above is accurate, and I agree to the use of my information as described, and I will follow the on-set rules above.",
+      consent_body:"Registration Terms: by registering, you agree to the Rr.production's Registration Terms (December 2026). In short: each project is a contract for services, not employment. We use your details and photos only to offer you projects and contact you, propose you to productions as a candidate, pay you, check your residence status, prepare documents required by law and keep a record of your participation. Your photos and profile may be shown to productions at the candidate stage, before selection. Your residence card images are deleted once checked, and you can ask us to delete your registration at any time — just message us. If you choose an appearance type, we record it solely to match the casting requirements of productions. On set, you follow the production's instructions and keep the project confidential: no photos or videos on set, no social media posts about the shoot, and no sharing of project, brand or cast names unless the production allows it. <a href='terms.html?lang=en' target='_blank' rel='noopener'>Read the full terms</a>",
+      consent:"I am 18 or over, the information above is accurate, and I agree to the Rr.production's Registration Terms (December 2026) and the use of my information described above.",
       submit:'Submit registration',
       e_age:'You must be 18 or over to register. This is a production requirement with no exceptions.',
       e_files:'Please attach all four images: residence card front, residence card back, face photo, full body photo.',
@@ -741,8 +742,8 @@ sending:'Enviando…',h_send_wait:'Estamos subiendo tus fotos. Puede tardar hast
       o_male:'Masculino',o_female:'Femenino',o_other:'Otro / N/A',
       o_none:'Ninguna',o_some:'Algo',o_pro:'Profesional',o_ref:'Referido / Amigo',
       opt:'(opcional)',
-      consent_body:"Cómo usamos tu información: tus datos se usan únicamente para (1) considerarte en las convocatorias y (2) entregar a la productora lo que requiere para los proyectos en los que seas seleccionado/a. Conservamos tu registro mientras sigas activo/a y lo eliminamos cuando lo pidas — solo escríbenos. Las imágenes de tu tarjeta de residencia se eliminan una vez verificadas. Si eliges un tipo de apariencia, lo registramos únicamente para responder a los requisitos de casting de las producciones. Al participar en un rodaje, también aceptas seguir las indicaciones de la producción en el set y mantener la confidencialidad del proyecto: no tomar fotos ni videos en el set, no publicar sobre el rodaje en redes sociales y no compartir nombres del proyecto, marcas o elenco salvo que la producción lo permita.",
-      consent:"Tengo 18 años o más, la información es correcta y acepto el uso de mis datos como se describe, y cumpliré las reglas del set descritas arriba.",
+      consent_body:"Términos de Registro: al registrarte, aceptas los Términos de Registro de Rr.production's (diciembre de 2026). En resumen: cada proyecto es un contrato de prestación de servicios, no un empleo. Usamos tus datos y fotos solo para ofrecerte proyectos y contactarte, proponerte a las producciones como candidato/a, pagarte, verificar tu estatus de residencia, preparar los documentos que exige la ley y llevar un registro de tu participación. Tus fotos y tu perfil pueden mostrarse a las producciones en la etapa de candidatos, antes de la selección. Las imágenes de tu tarjeta de residencia se eliminan una vez verificadas, y puedes pedir que eliminemos tu registro en cualquier momento — solo escríbenos. Si eliges un tipo de apariencia, lo registramos únicamente para responder a los requisitos de casting de las producciones. En el set, sigues las indicaciones de la producción y mantienes la confidencialidad del proyecto: no tomar fotos ni videos en el set, no publicar sobre el rodaje en redes sociales y no compartir nombres del proyecto, marcas o elenco salvo que la producción lo permita. <a href='terms.html?lang=es' target='_blank' rel='noopener'>Leer los términos completos</a>",
+      consent:"Tengo 18 años o más, la información es correcta y acepto los Términos de Registro de Rr.production's (diciembre de 2026) y el uso de mis datos descrito arriba.",
       submit:'Enviar registro',
       e_age:'Debes tener 18 años o más para registrarte. Es un requisito de producción, sin excepciones.',
       e_files:'Adjunta las cuatro imágenes: frente y reverso de la tarjeta de residencia, foto de rostro y foto de cuerpo entero.',
@@ -852,8 +853,8 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       o_male:'男性',o_female:'女性',o_other:'その他 / 未記入',
       o_none:'未経験',o_some:'少しあり',o_pro:'プロ',o_ref:'紹介 / 知人',
       opt:'（任意）',
-      consent_body:"個人情報の利用について：いただいた情報は、①キャスティング要件への照合、②選考された案件について制作会社が必要とする情報の提供、この2つの目的にのみ使用します。登録は活動中のあいだ保持し、ご希望があればいつでも削除します（メッセージをお送りください）。在留カードの画像は確認後に削除します。外見の系統を選択された場合は、制作側のキャスティング要件との照合のみに使用します。 撮影に参加する際は、現場での制作側の指示に従い、案件の秘密を守ることにも同意したものとします（現場での写真・動画の撮影、撮影についての SNS 投稿、作品名・ブランド名・出演者名の口外は、制作側の許可がない限り禁止）。",
-      consent:"18歳以上であること、記入内容に相違ないこと、上記の利用に同意することを確認します。また、上記の現場のルールを守ります。",
+      consent_body:"登録規約：登録すると、Rr.production's 登録規約（2026年12月版）に同意したことになります。要点：案件ごとの業務委託で、雇用ではありません。いただいた情報と写真は、案件の紹介と連絡・制作側への候補としての提案・報酬の支払い・在留資格の確認・法律で求められる書類の作成・参加の記録のためだけに使います。写真とプロフィールは、選考の前の候補の段階から制作側に見せることがあります。在留カードの画像は確認後に削除し、登録はいつでも削除を求められます（メッセージをお送りください）。外見の系統を選択された場合は、制作側のキャスティング要件との照合のみに使用します。現場では制作側の指示に従い、案件の秘密を守ります（現場での写真・動画の撮影、撮影についての SNS 投稿、作品名・ブランド名・出演者名の口外は、制作側の許可がない限り禁止）。<a href='terms.html?lang=ja' target='_blank' rel='noopener'>規約の全文を読む</a>",
+      consent:"18歳以上であること・記入内容に相違ないことを確認し、Rr.production's 登録規約（2026年12月版）と上記の個人情報の利用に同意します。",
       submit:'登録を送信',
       e_age:'登録は18歳以上に限ります。制作側の要件のため例外はありません。',
       e_files:'4枚すべてを添付してください：在留カード表面・裏面、顔写真、全身写真。',
@@ -1323,6 +1324,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     for (var sk2 in sizes){ if (sizes[sk2] !== '') data[sk2] = sizes[sk2]; else delete data[sk2]; }
     data.age     = age;
     data.consent = form.consent.checked;
+    data.termsVersion = form.consent.checked ? '2026-12' : '';   /* 規約の版（バックエンド v1.19 が Tracker「規約同意」に書く） */
     data.lang    = curLang;
     delete data.cardMyNumber;
     if (isMy) data.cardMyNumber = true;
