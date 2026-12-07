@@ -1324,7 +1324,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     for (var sk2 in sizes){ if (sizes[sk2] !== '') data[sk2] = sizes[sk2]; else delete data[sk2]; }
     data.age     = age;
     data.consent = form.consent.checked;
-    data.termsVersion = form.consent.checked ? '2026-12' : '';   /* 規約の版（バックエンド v1.19 が Tracker「規約同意」に書く） */
+    data.termsVersion = form.consent.checked ? '2026-12-08' : '';   /* 規約の版（バックエンド v1.19 が Tracker「規約同意」に書く） */
     data.lang    = curLang;
     delete data.cardMyNumber;
     if (isMy) data.cardMyNumber = true;
