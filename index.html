@@ -120,7 +120,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Archivo:wdth,wght@62..125,400;62..125,600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Archivo:wdth,wght@62..125,400;62..125,600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
 /* base tokens and components: DESIGN.md v3 "Dusk" (mock-up B2), pasted as given */
 :root{
@@ -507,6 +507,11 @@ footer{border-top:1px solid var(--rule)}
 :focus-visible{outline:1px solid var(--paper);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.seal svg,.band div,.side>*{animation:none}.stage img{transition:opacity .4s}}
 
+
+/* 12/10 Richard「英語・スペイン語の大きい字が読みにくい」：Bodoni の細い線を太く（小さい字用の形＋500） */
+h1,h2,.big,.stat b,.work-title,.cap b,.band div,.logo,.footer-logo,.seal b{font-optical-sizing:none;font-variation-settings:"opsz" 11}
+.hero h1,h2,.big,.work-title,.cap b,.band div{font-weight:500!important}
+.stat b{font-weight:500}
 </style>
 </head>
 <body>
