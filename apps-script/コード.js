@@ -1,5 +1,5 @@
 /**
- * Rr.production's — 応募フォーム 受信スクリプト v1.18
+ * Rr.production's — 応募フォーム 受信スクリプト v1.20（v1.20＝子ども用フォーム register-kids.html を受ける・2026-12）
  * 2026-08-26
  *
  * 置き場所: rcomp.productions@gmail.com のApps Script
@@ -38,7 +38,7 @@ var PF_MAX_BYTES = 9 * 1024 * 1024;
 /* ================= 入口 ================= */
 
 function doGet() {
-  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.19', portfolio: true, extras: 2, notify: true });}
+  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.20', portfolio: true, extras: 2, notify: true, kids: true });}
 
 /* 写真の種類 → 保存先フォルダと Tracker の列 */
 var PHOTO_MAP = {
@@ -524,6 +524,14 @@ function doPost(e) {
     var shiNote = shiteiNote(d);
     if (shiNote) notes = shiNote + ' / ' + notes;
     if (isJP)    notes = '日本国籍・パスポートで確認 / ' + notes;
+    if (isKids(d)) {
+      notes = minorLabel(d) + '（保護者が登録・連絡は保護者だけ）/ ' + notes;
+      put('未成年',          minorLabel(d));                                    /* 列は addMinorCols() で作る。無い間は書かずに飛ばす */
+      put('保護者',          String(d.guardianName || '').slice(0, 80) + '（' + jpRelation(d.guardianRelation) + '）');
+      put('付き添い',        jpAccompany(d.accompany));
+      put('親子で出られる',  jpParentAppear(d.parentAppear));
+      put('子どもの情報',    kidInfo(d));
+    }
     put('規約同意',            termsCell(d));   /* 列は addTermsCol() で作る。無い間は書かずに飛ばす */
     put('Notes',              notes);
 
@@ -578,9 +586,20 @@ function validate(d) {
   }
   if (!d.consent) return 'consent required';
 
+  var kids = isKids(d);
+  if (kids) {
+    var gneed = ['guardianName','guardianRelation','guardianSign','accompany','parentAppear','height','clothingSize','schoolGrade','weekday'];
+    for (var gi = 0; gi < gneed.length; gi++) {
+      if (!d[gneed[gi]] || String(d[gneed[gi]]).trim() === '') return 'missing field: ' + gneed[gi];
+    }
+  }
+
   var age = ageFrom(d.dob);
   if (age === null) return 'invalid date of birth';
-  if (age < 18) return 'applicants must be 18 or over';
+  if (kids) {
+    if (age < 0 || age >= 18) return 'the children form is for under 18 only';
+    if (beforeJHSGrad(d.dob) && d.accompany === 'None') return 'a child before junior high graduation must be accompanied';
+  } else if (age < 18) return 'applicants must be 18 or over';
 
   for (var b = 0; b < BANNED_VISA.length; b++) {
     if (String(d.visa).indexOf(BANNED_VISA[b]) >= 0) return 'this visa status cannot be registered';
@@ -602,9 +621,11 @@ function validate(d) {
   if (d.op === 'register') {
     /* photoCount＝これから op:'photo' で送る枚数。stage 済み（staged）と足して数える。
        通常は face・body・front・back の4枚。日本国籍（パスポート）・特定在留カード（表のみ）は3枚 */
-    if (Number(d.photoCount || 0) + validStagedKinds(d.staged).length < ((isJP || isMyNum) ? 3 : 4)) return 'missing images';
+    /* 子ども用で日本国籍：パスポートは任意＝顔・全身の2枚でよい */
+    var minImgs = (kids && isJP) ? 2 : ((isJP || isMyNum) ? 3 : 4);
+    if (Number(d.photoCount || 0) + validStagedKinds(d.staged).length < minImgs) return 'missing images';
   } else {
-    var imgs = (isJP || isMyNum) ? ['cardFront','photoFace','photoBody'] : ['cardFront','cardBack','photoFace','photoBody'];
+    var imgs = (kids && isJP) ? ['photoFace','photoBody'] : (isJP || isMyNum) ? ['cardFront','photoFace','photoBody'] : ['cardFront','cardBack','photoFace','photoBody'];
     for (var k = 0; k < imgs.length; k++) {
       var o = d[imgs[k]];
       if (!o || !o.dataUrl || String(o.dataUrl).indexOf('data:image') !== 0) return 'missing image: ' + imgs[k];
@@ -673,6 +694,7 @@ function shiteiMailLine(d) {
 function termsCell(d) {
   var v = String(d.termsVersion || '').trim();
   var now = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd HH:mm');
+  if (v && isKids(d)) return v + '｜フォーム ' + now + '｜親権者の署名（入力）: ' + String(d.guardianSign || '').slice(0, 80);
   if (v) return v + '｜フォーム ' + now;
   return '旧フォーム（現場ルールのみ）｜' + now;
 }
@@ -701,6 +723,50 @@ function addShiteishoCol() {
   sh.insertColumnAfter(after);
   sh.getRange(hRow, after + 1).setValue('指定書 URL').setFontWeight('bold');
   return '「指定書 URL」を列 ' + (after + 1) + ' に作りました';
+}
+
+/* ================= 子ども用（18歳未満・v1.20） 決まりの正＝rr-docs 20/20-10 ================= */
+function isKids(d) { return d && d.form === 'kids'; }
+
+/* 中学校を卒業する前か（満15歳になった日以後の最初の3月31日まで）。労基法56条 */
+function beforeJHSGrad(s) {
+  var b = new Date(s);
+  if (isNaN(b.getTime())) return false;
+  var y15 = new Date(b.getFullYear() + 15, b.getMonth(), b.getDate());
+  var gy = (y15.getMonth() < 3 || (y15.getMonth() === 3 && y15.getDate() === 1)) ? y15.getFullYear() : y15.getFullYear() + 1;
+  return new Date() <= new Date(gy, 2, 31, 23, 59, 59);
+}
+/* Tracker・Notes・メールに書く目印。中学卒業前＝労基署の許可・夜8時／16〜17歳＝夜10時 */
+function minorLabel(d) {
+  return beforeJHSGrad(d.dob) ? '👶未成年・中学卒業前（許可要・夜8時まで）' : '👶未成年・16〜17歳（夜10時まで）';
+}
+function jpRelation(v) { return ({ 'Mother':'母', 'Father':'父', 'Legal guardian':'その他の法定代理人' })[v] || String(v || ''); }
+function jpAccompany(v) { return ({ 'Parent':'保護者', 'Other adult':'保護者が決めた大人', 'None':'なし（16〜17歳）' })[v] || String(v || ''); }
+/* 「学年：小学1〜3年｜体重 22kg｜平日：はい｜きょうだい：◯◯」（身長・服サイズは今の列に書く。子どもは伸びる＝案件の前に聞き直す） */
+function kidInfo(d) {
+  var g = ({ 'Preschool':'未就学', 'Elementary 1-3':'小学1〜3年', 'Elementary 4-6':'小学4〜6年', 'Junior high':'中学生', 'High school / other':'高校生・その他' })[d.schoolGrade] || String(d.schoolGrade || '');
+  var w = ({ 'Yes':'はい', 'Holidays only':'土日・休みだけ' })[d.weekday] || String(d.weekday || '');
+  var out = ['学年：' + g];
+  if (d.weight) out.push('体重 ' + String(d.weight).slice(0, 6) + 'kg');
+  out.push('平日：' + w);
+  if (d.siblings) out.push('きょうだい：' + String(d.siblings).slice(0, 80));
+  out.push('サイズの記入日 ' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd'));
+  return out.join('｜');
+}
+function jpParentAppear(v) { return ({ 'Yes':'はい', 'Maybe':'案件による', 'No':'いいえ' })[v] || String(v || ''); }
+
+/* 手で1回だけ実行：Tracker に子ども用の5列が無ければ、いちばん右に足す（途中に差し込むと列の位置で読む物がずれる）。何度実行しても同じ */
+function addMinorCols() {
+  var ctx = openTracker(), sh = ctx.sheet, H = ctx.headers, hRow = ctx.headerRow, made = [];
+  ['未成年','保護者','付き添い','親子で出られる','子どもの情報'].forEach(function (name) {
+    if (H[name] != null) return;
+    var col = sh.getLastColumn() + 1;
+    if (col > sh.getMaxColumns()) sh.insertColumnAfter(sh.getMaxColumns());
+    sh.getRange(hRow, col).setValue(name).setFontWeight('bold');
+    H[name] = col - 1;
+    made.push(name + '＝列 ' + col);
+  });
+  return made.length ? '作りました：' + made.join('／') : '5列とも既にあります';
 }
 
 function isTrue(v) { return v === true || v === 'true' || v === 'on'; }
@@ -1072,7 +1138,7 @@ function jpLookName(v) {
 
 function notifyNewRegistration(d, row, faceUrl) {
   try {
-    var subject = '【新規登録】' + (d.fullName || '') + '（' + (d.nationality || '') + '／' + (d.visa || '') + '）';
+    var subject = (isKids(d) ? '【新規登録・子ども】' : '【新規登録】') + (d.fullName || '') + '（' + (d.nationality || '') + '／' + (d.visa || '') + '）';
     var lines = [
       '登録フォームから新しい登録がありました。',
       '',
@@ -1084,6 +1150,10 @@ function notifyNewRegistration(d, row, faceUrl) {
                           : (d.visa || '') + '（期限 ' + (d.visaExpiry || '') + '／資格外活動許可 ' + (d.permit || '') + '）'),
       shiteiMailLine(d),
       '規約　　　　: ' + termsMailText(d),
+      isKids(d) ? '未成年　　　: ' + minorLabel(d) : null,
+      isKids(d) ? '保護者　　　: ' + (d.guardianName || '') + '（' + jpRelation(d.guardianRelation) + '）／署名入力: ' + (d.guardianSign || '') : null,
+      isKids(d) ? '付き添い　　: ' + jpAccompany(d.accompany) + '／親子で出られる: ' + jpParentAppear(d.parentAppear) : null,
+      isKids(d) ? '子ども　　　: 身長 ' + (d.height || '') + 'cm／服 ' + (d.clothingSize || '') + '／' + kidInfo(d) : null,
       isTrue(d.cardMyNumber) ? '在留カード　: ' + MYNUM_FLAG : null,
       '3サイズ　　: ' + sizesLine(d),
       '最寄駅　　　: ' + (d.nearestStation || ''),
