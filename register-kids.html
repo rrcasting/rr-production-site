@@ -111,6 +111,20 @@
   .notice b{color:var(--accent-2);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.14em;margin-bottom:6px}
   .notice p{margin:0;color:var(--text);line-height:1.5}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:wght@400;600&family=Archivo:wght@600&display=swap" rel="stylesheet">
+<style>
+/* v6「Noir」：サイトと同じ色にそろえる（色と字体だけ・フォームの動きは変えない） */
+:root{--bg:#0c0c0c;--panel:#161616;--panel-2:#1c1c1c;--line:#2a2a2a;--text:#f2efe9;--muted:#bdb9b1;--accent:#c9b98f;--accent-2:#c9b98f}
+.brand{font:600 20px 'Bodoni Moda',serif;letter-spacing:0}
+.brand .dot{color:var(--text)}
+h1{font-family:'Bodoni Moda','Noto Sans JP',serif;font-weight:400;font-size:36px}
+h1 .em{color:var(--text);font-style:italic}
+.section h2,.notice b{font-family:Archivo,sans-serif;letter-spacing:.28em;color:var(--accent)}
+.lang button.on,.inapp .cp,.comm a.join,button.submit{background:var(--text);color:#0c0c0c;border-radius:0}
+button.submit:hover{background:#fff}
+form,.inapp,.notice,.comm{border-radius:0}
+.inapp,.notice{background:#161616}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -410,14 +424,45 @@
       <h2 data-i18n="s_optional">Optional details <span class="opt" data-i18n="s_optional_h">(speeds up casting decisions)</span></h2>
       <div class="row">
         <div class="field">
-          <label><span data-i18n="l_height">Height (cm)</span> <span class="opt-tag" data-i18n="opt">(optional)</span></label>
-          <input type="number" name="height" min="40" max="200">
+          <label><span data-i18n="l_height">Height (cm)</span> <span class="req">*</span></label>
+          <input type="number" name="height" min="40" max="200" required>
         </div>
         <div class="field">
-          <label><span data-i18n="l_clothing">Clothing size</span> <span class="opt-tag" data-i18n="opt">(optional)</span></label>
-          <input type="text" name="clothingSize" placeholder="S / M / L / XL">
+          <label><span data-i18n="l_clothing">Clothing size</span> <span class="req">*</span></label>
+          <input type="text" name="clothingSize" placeholder="100 / 110 / 120 / 130 / 140" required>
         </div>
       </div>
+      <div class="row">
+        <div class="field">
+          <label><span data-i18n="l_weight">Weight (kg)</span> <span class="opt-tag" data-i18n="opt">(optional)</span></label>
+          <input type="number" name="weight" min="2" max="150" step="0.5">
+        </div>
+        <div class="field">
+          <label><span data-i18n="l_grade">School year</span> <span class="req">*</span></label>
+          <select name="schoolGrade" required>
+            <option value="">—</option>
+            <option value="Preschool" data-i18n="o_g_pre">Not in school yet</option>
+            <option value="Elementary 1-3" data-i18n="o_g_e1">Elementary school, grades 1–3</option>
+            <option value="Elementary 4-6" data-i18n="o_g_e4">Elementary school, grades 4–6</option>
+            <option value="Junior high" data-i18n="o_g_jh">Junior high school</option>
+            <option value="High school / other" data-i18n="o_g_hs">High school / other</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label><span data-i18n="l_weekday">Can the child join shoots on weekdays?</span> <span class="req">*</span></label>
+        <select name="weekday" required>
+          <option value="">—</option>
+          <option value="Yes" data-i18n="o_wd_yes">Yes, weekdays are possible</option>
+          <option value="Holidays only" data-i18n="o_wd_no">Weekends and school holidays only</option>
+        </select>
+      </div>
+      <div class="field">
+        <label><span data-i18n="l_sib">Brothers or sisters also registering (twins?)</span> <span class="opt-tag" data-i18n="opt">(optional)</span></label>
+        <input type="text" name="siblings">
+        <div class="hint" data-i18n="h_sib">Productions sometimes look for siblings or twins. Please register each child separately and write their names here.</div>
+      </div>
+      <p class="hint" data-i18n="h_kidsize">Children grow fast. Before each project we will ask you again for the current height and clothing size.</p>
       <div class="row">
         <div class="field">
           <label><span data-i18n="l_shoe">Shoe size (cm)</span> <span class="opt-tag" data-i18n="opt">(optional)</span></label>
@@ -920,6 +965,12 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
   /* ---- 子ども用（18歳未満）の文。register.html の文を上書きする ---- */
   var KIDS = {
     en:{
+      s_optional:'Size, school &amp; more',s_optional_h:'',
+      l_clothing:'Clothing size (e.g. 110, 120)',l_weight:'Weight (kg)',l_grade:'School year',
+      o_g_pre:'Not in school yet',o_g_e1:'Elementary school, grades 1–3',o_g_e4:'Elementary school, grades 4–6',o_g_jh:'Junior high school',o_g_hs:'High school / other',
+      l_weekday:'Can the child join shoots on weekdays?',o_wd_yes:'Yes, weekdays are possible',o_wd_no:'Weekends and school holidays only',
+      l_sib:'Brothers or sisters also registering (twins?)',h_sib:'Productions sometimes look for siblings or twins. Please register each child separately and write their names here.',
+      h_kidsize:'Children grow fast. Before each project we will ask you again for the current height and clothing size.',
       hero:'Register your child for <span class="em">film &amp; TV in Japan</span>.',
       sub:'Children under 18 · Filled in by a parent or legal guardian · Film, TV, commercials.',
       b1:'No experience needed',b2:'Registered by a parent',b3:'Ages 0–17',b4:'Selection based',b5:'We contact the parent only',
@@ -957,6 +1008,12 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       comm_p:'Castings for children are announced in our WhatsApp community. Announcements only — other members cannot message you.'
     },
     es:{
+      s_optional:'Talla, escuela y más',s_optional_h:'',
+      l_clothing:'Talla de ropa (ej. 110, 120)',l_weight:'Peso (kg)',l_grade:'Año escolar',
+      o_g_pre:'Todavía no va a la escuela',o_g_e1:'Primaria, 1.º a 3.º',o_g_e4:'Primaria, 4.º a 6.º',o_g_jh:'Secundaria (chugakko)',o_g_hs:'Preparatoria / otro',
+      l_weekday:'¿El menor puede participar en rodajes entre semana?',o_wd_yes:'Sí, entre semana es posible',o_wd_no:'Solo fines de semana y vacaciones escolares',
+      l_sib:'Hermanos que también se registran (¿gemelos?)',h_sib:'A veces las producciones buscan hermanos o gemelos. Registra a cada menor por separado y escribe aquí sus nombres.',
+      h_kidsize:'Los niños crecen rápido. Antes de cada proyecto te volveremos a pedir la estatura y la talla de ropa actuales.',
       hero:'Registra a tu hijo/a para <span class="em">cine y TV en Japón</span>.',
       sub:'Menores de 18 años · Lo completa la madre, el padre o el tutor legal · Cine, TV y comerciales.',
       b1:'Sin experiencia',b2:'Lo registra un tutor',b3:'De 0 a 17 años',b4:'Casting por selección',b5:'Solo contactamos al tutor',
@@ -994,6 +1051,12 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       comm_p:'Las convocatorias para niños se anuncian en nuestra comunidad de WhatsApp. Solo anuncios: los demás miembros no pueden escribirte.'
     },
     ja:{
+      s_optional:'サイズ・学校など',s_optional_h:'',
+      l_clothing:'服のサイズ（例：110・120）',l_weight:'体重（kg）',l_grade:'学年',
+      o_g_pre:'未就学',o_g_e1:'小学1〜3年',o_g_e4:'小学4〜6年',o_g_jh:'中学生',o_g_hs:'高校生・その他',
+      l_weekday:'平日の撮影に参加できますか',o_wd_yes:'はい、平日も参加できる',o_wd_no:'土日・学校の休みだけ',
+      l_sib:'一緒に登録するきょうだい（双子など）',h_sib:'制作側がきょうだいや双子を探すことがあります。お子さまごとに1回ずつ登録し、ここに名前を書いてください。',
+      h_kidsize:'子どもはすぐに大きくなるため、案件の前に今の身長と服のサイズを改めてお聞きします。',
       hero:'お子さまも <span class="em">撮影に参加</span>。',
       sub:'18歳未満 · 保護者（親権者）が入力 · 映画・ドラマ・CM。',
       b1:'未経験OK',b2:'保護者が登録',b3:'0〜17歳',b4:'選考制',b5:'連絡は保護者だけ',

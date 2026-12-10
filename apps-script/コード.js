@@ -530,6 +530,7 @@ function doPost(e) {
       put('保護者',          String(d.guardianName || '').slice(0, 80) + '（' + jpRelation(d.guardianRelation) + '）');
       put('付き添い',        jpAccompany(d.accompany));
       put('親子で出られる',  jpParentAppear(d.parentAppear));
+      put('子どもの情報',    kidInfo(d));
     }
     put('規約同意',            termsCell(d));   /* 列は addTermsCol() で作る。無い間は書かずに飛ばす */
     put('Notes',              notes);
@@ -587,7 +588,7 @@ function validate(d) {
 
   var kids = isKids(d);
   if (kids) {
-    var gneed = ['guardianName','guardianRelation','guardianSign','accompany','parentAppear'];
+    var gneed = ['guardianName','guardianRelation','guardianSign','accompany','parentAppear','height','clothingSize','schoolGrade','weekday'];
     for (var gi = 0; gi < gneed.length; gi++) {
       if (!d[gneed[gi]] || String(d[gneed[gi]]).trim() === '') return 'missing field: ' + gneed[gi];
     }
@@ -741,12 +742,23 @@ function minorLabel(d) {
 }
 function jpRelation(v) { return ({ 'Mother':'母', 'Father':'父', 'Legal guardian':'その他の法定代理人' })[v] || String(v || ''); }
 function jpAccompany(v) { return ({ 'Parent':'保護者', 'Other adult':'保護者が決めた大人', 'None':'なし（16〜17歳）' })[v] || String(v || ''); }
+/* 「学年：小学1〜3年｜体重 22kg｜平日：はい｜きょうだい：◯◯」（身長・服サイズは今の列に書く。子どもは伸びる＝案件の前に聞き直す） */
+function kidInfo(d) {
+  var g = ({ 'Preschool':'未就学', 'Elementary 1-3':'小学1〜3年', 'Elementary 4-6':'小学4〜6年', 'Junior high':'中学生', 'High school / other':'高校生・その他' })[d.schoolGrade] || String(d.schoolGrade || '');
+  var w = ({ 'Yes':'はい', 'Holidays only':'土日・休みだけ' })[d.weekday] || String(d.weekday || '');
+  var out = ['学年：' + g];
+  if (d.weight) out.push('体重 ' + String(d.weight).slice(0, 6) + 'kg');
+  out.push('平日：' + w);
+  if (d.siblings) out.push('きょうだい：' + String(d.siblings).slice(0, 80));
+  out.push('サイズの記入日 ' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyy-MM-dd'));
+  return out.join('｜');
+}
 function jpParentAppear(v) { return ({ 'Yes':'はい', 'Maybe':'案件による', 'No':'いいえ' })[v] || String(v || ''); }
 
-/* 手で1回だけ実行：Tracker に子ども用の4列が無ければ、いちばん右に足す（途中に差し込むと列の位置で読む物がずれる）。何度実行しても同じ */
+/* 手で1回だけ実行：Tracker に子ども用の5列が無ければ、いちばん右に足す（途中に差し込むと列の位置で読む物がずれる）。何度実行しても同じ */
 function addMinorCols() {
   var ctx = openTracker(), sh = ctx.sheet, H = ctx.headers, hRow = ctx.headerRow, made = [];
-  ['未成年','保護者','付き添い','親子で出られる'].forEach(function (name) {
+  ['未成年','保護者','付き添い','親子で出られる','子どもの情報'].forEach(function (name) {
     if (H[name] != null) return;
     var col = sh.getLastColumn() + 1;
     if (col > sh.getMaxColumns()) sh.insertColumnAfter(sh.getMaxColumns());
@@ -754,7 +766,7 @@ function addMinorCols() {
     H[name] = col - 1;
     made.push(name + '＝列 ' + col);
   });
-  return made.length ? '作りました：' + made.join('／') : '4列とも既にあります';
+  return made.length ? '作りました：' + made.join('／') : '5列とも既にあります';
 }
 
 function isTrue(v) { return v === true || v === 'true' || v === 'on'; }
@@ -1141,6 +1153,7 @@ function notifyNewRegistration(d, row, faceUrl) {
       isKids(d) ? '未成年　　　: ' + minorLabel(d) : null,
       isKids(d) ? '保護者　　　: ' + (d.guardianName || '') + '（' + jpRelation(d.guardianRelation) + '）／署名入力: ' + (d.guardianSign || '') : null,
       isKids(d) ? '付き添い　　: ' + jpAccompany(d.accompany) + '／親子で出られる: ' + jpParentAppear(d.parentAppear) : null,
+      isKids(d) ? '子ども　　　: 身長 ' + (d.height || '') + 'cm／服 ' + (d.clothingSize || '') + '／' + kidInfo(d) : null,
       isTrue(d.cardMyNumber) ? '在留カード　: ' + MYNUM_FLAG : null,
       '3サイズ　　: ' + sizesLine(d),
       '最寄駅　　　: ' + (d.nearestStation || ''),
