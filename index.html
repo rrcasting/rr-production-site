@@ -120,7 +120,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Noto+Sans+JP:wght@400;700;900&family=Sora:wght@700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Archivo:wdth,wght@62..125,400;62..125,600&family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
 /* base tokens and components: DESIGN.md v3 "Dusk" (mock-up B2), pasted as given */
 :root{
@@ -365,6 +365,149 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
 :focus-visible{outline:2px solid var(--violet);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
+<style>
+/* ===== v6「Noir」(2026-12 Richard)：モデルのページ（ACQUA 風）に合わせる。上の Dusk を上書きする ===== */
+:root{--bg:#0c0c0c;--bg2:#161616;--paper:#f2efe9;--dim:#bdb9b1;--gray:#8d8a84;--rule:#2a2a2a;--gold:#c9b98f;
+  --ink:#f2efe9;--navy:#f2efe9;--mute:#bdb9b1;--label:#8d8a84;--violet:#f2efe9;--line:#2a2a2a;
+  --font-display:'Bodoni Moda',serif;--font-body:Inter,'Noto Sans JP',system-ui,sans-serif;--font-jp:'Noto Sans JP',sans-serif}
+body{background:var(--bg);color:var(--paper);font-family:var(--font-body);font-weight:400}
+.hero:before,.final:before{display:none}
+strong{color:var(--paper);font-weight:600}
+.wrap{max-width:1240px;padding:0 clamp(16px,4vw,48px)}
+.lb{font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase;color:var(--gray)}
+html[lang=ja] .lb{letter-spacing:.16em}
+/* 見出し */
+.eyebrow{background:none;border:0;border-radius:0;padding:0;font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;color:var(--gray);margin-bottom:22px}
+.eyebrow:before{content:"";display:inline-block;width:28px;height:1px;background:var(--gray);vertical-align:middle;margin-right:12px}
+h2{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(30px,4.2vw,54px);line-height:1.08;letter-spacing:-.01em;color:var(--paper)}
+html[lang=ja] h2{font-family:var(--font-jp);font-weight:500;font-size:clamp(24px,3vw,36px);line-height:1.4;letter-spacing:.02em}
+.h-sm,.card h3,.fit h3,.step strong,.card h4,.faq-q,.work-title{color:var(--paper)}
+.body-lg,.body,.card p,.card li,.fit li,.step p,.calls p,.faq-a,.hero-sub{color:var(--dim)}
+.caption,.note,.work-meta,.work-platform,.footer-copy,.cta-dm{color:var(--gray)}
+/* ボタン：白の線・塗り */
+.btn-primary,.btn-secondary,.btn-navy{border-radius:0;box-shadow:none;font-family:Archivo,'Noto Sans JP',sans-serif;font-weight:600;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:15px 24px;min-height:48px;transition:background .3s,color .3s,border-color .3s}
+html[lang=ja] .btn-primary,html[lang=ja] .btn-secondary,html[lang=ja] .btn-navy{letter-spacing:.06em}
+.btn-primary{background:var(--paper);color:#000;border:1px solid var(--paper)}
+.btn-primary:hover{background:transparent;color:var(--paper);filter:none}
+.btn-secondary{background:transparent;color:var(--paper);border:1px solid #5a5a5a}
+.btn-secondary:hover{border-color:var(--paper);color:var(--paper)}
+.btn-navy{background:var(--paper);color:#000;padding:10px 18px;min-height:40px}
+/* ナビ */
+#lang-bar{top:0;padding:0}
+.nav{max-width:none;border-radius:0;border:0;border-bottom:1px solid var(--rule);background:rgba(12,12,12,.86);box-shadow:none;padding:10px clamp(16px,4vw,48px)}
+.logo,.footer-logo{font-family:'Bodoni Moda',serif;font-weight:600;font-size:22px;letter-spacing:0;color:var(--paper)}
+.nav-link{color:var(--gray);font-weight:500;font-size:13px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.nav-link:hover{color:var(--paper);border-color:var(--paper)}
+.lang-btns{background:none;border:0}
+.lang-btn{color:var(--gray);border-radius:0;font-family:Archivo,sans-serif;border-bottom:1px solid transparent}
+.lang-btn:hover{color:var(--paper)}
+.lang-btn.active{background:none;color:var(--paper);border-color:var(--paper)}
+.hamburger{color:var(--paper)}
+.mobile-nav{background:rgba(12,12,12,.97);border:1px solid var(--rule);border-radius:0;margin-top:0}
+.mobile-nav a{color:var(--dim);border-color:var(--rule)}
+#sticky-cta{background:rgba(12,12,12,.92);border-color:var(--rule)}
+/* 表紙：左＝入れ替わる写真・右＝文字 */
+.hero{padding:0;margin-top:64px;height:min(88vh,840px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:#000;overflow:hidden}
+.stage{position:relative;overflow:hidden;background:#000}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.1);transition:opacity 1.4s ease,transform 7s ease-out}
+.stage img.on{opacity:1;transform:scale(1)}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85)),linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0) 38%)}
+.cap{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);z-index:2;display:flex;align-items:baseline;gap:14px}
+.cap b{font:italic 400 clamp(30px,3.4vw,50px)/1 'Bodoni Moda',serif}
+.cap span{color:var(--dim);font-size:13px}
+.dots{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(26px,4vh,46px);z-index:2;display:flex;gap:6px}
+.dots i{display:block;width:22px;height:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+.dots i.on:after{content:"";position:absolute;inset:0;background:#fff;animation:bar 5s linear forwards}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:none}}
+.side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(24px,4.5vw,64px)}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,5vw,78px);line-height:.98;letter-spacing:-.02em;color:var(--paper);text-wrap:balance}
+.hero h1 em{font-style:italic}
+html[lang=ja] .hero h1{font-family:var(--font-jp);font-weight:500;font-size:clamp(30px,3.4vw,50px);line-height:1.35}
+html[lang=ja] .hero h1 em{font-style:normal;font-family:'Noto Sans JP',sans-serif;border-bottom:1px solid var(--paper)}
+.hero-sub{font-size:15px;max-width:44ch}
+.hero .btn-row{justify-content:flex-start}
+.seal{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);width:112px;height:112px}
+.seal svg{width:100%;height:100%;animation:spin 24s linear infinite}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font:600 22px 'Bodoni Moda',serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+.side>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.side>*:nth-child(3){animation-delay:.12s}.side>*:nth-child(4){animation-delay:.24s}.side>*:nth-child(5){animation-delay:.36s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:860px){
+  .hero{grid-template-columns:1fr;height:auto}
+  .stage{height:62vh;min-height:380px}
+  .seal{width:76px;height:76px;top:22px;right:16px}
+  .side .lb{padding-right:86px}
+  .side{padding:28px 20px 40px}
+}
+/* 帯 */
+.band{border-block:1px solid var(--rule);overflow:hidden;white-space:nowrap;padding:20px 0}
+.band div{display:inline-block;animation:run 60s linear infinite;font:400 clamp(26px,3vw,40px)/1 'Bodoni Moda',serif}
+.band span{margin:0 24px;color:var(--gray);font-size:.45em;vertical-align:middle}
+@keyframes run{to{transform:translateX(-50%)}}
+/* 数字 */
+.statrow{padding:clamp(40px,6vw,72px) 0 0}
+.stats{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px);gap:0}
+.stat{background:none;border:0;border-left:1px solid var(--rule);border-radius:0;text-align:left;padding:6px 22px}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,4.6vw,64px);color:var(--paper)}
+.stat>span{color:var(--gray);font-size:12px}
+@media(max-width:767px){.stat{border-left:0;border-top:1px solid var(--rule);padding:16px 0}.stats{gap:0 20px}}
+.strip-note{max-width:1240px;text-align:left;padding:0 clamp(16px,4vw,48px);margin-top:36px;font-family:Archivo,sans-serif;font-weight:600;letter-spacing:.28em;color:var(--gray)}
+/* カード・面 */
+.sec{padding:clamp(64px,9vw,120px) 0 0}
+.card,.work-item{background:var(--bg2);border:1px solid var(--rule);border-radius:0;box-shadow:none}
+.work-item::before{background:var(--paper);height:1px}
+.work-type,.card .tag{color:var(--gold);border-color:var(--rule)}
+.work-title{font-family:'Bodoni Moda',serif;font-weight:400;font-size:24px}
+.checks li{color:var(--dim)}
+.checks li::before{content:'—';color:var(--gold);font-weight:400}
+.step-num{background:none;border:1px solid var(--paper);color:var(--paper);font-family:'Bodoni Moda',serif;font-weight:400;font-style:italic}
+.rule-icon{border-color:var(--gold);color:var(--gold)}
+.fit-good .mk,.fit-good h3 .mk{color:var(--gold)}
+.fit-bad .mk,.fit-bad h3 .mk{color:#d98a7a}
+.faq-icon{color:var(--gold)}
+.faq-q:hover,.sns-link:hover,.footer-links a:hover{color:var(--paper)}
+.sns-link{color:var(--dim)}
+.deep{background:var(--bg2);border:1px solid var(--rule);border-radius:0}
+.deep .eyebrow{background:none;color:var(--gold)}
+.deep-photo{border-radius:0}
+/* 写真：白い縁・傾きをやめ、黒地に写真だけ。近づくと少し寄る */
+.photo-card,.about-photo{background:none;padding:0;border-radius:0;box-shadow:none;overflow:hidden}
+.photo-card img,.about-photo img{border-radius:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .6s}
+.photo-card:nth-child(odd),.photo-card:nth-child(even){transform:none}
+.gallery{gap:4px}
+.gallery .photo-card:hover{transform:none;box-shadow:none}
+.gallery .photo-card img{filter:grayscale(.35)}
+@media(hover:hover){.gallery .photo-card:hover img,.about-photo:hover img{transform:scale(1.05);filter:none}}
+/* 下から浮かぶ */
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.visible{opacity:1;transform:none}
+/* モデル */
+.mod{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center;border-top:1px solid var(--rule);padding-top:clamp(40px,5vw,64px)}
+.big{font:400 clamp(64px,8.6vw,132px)/.86 'Bodoni Moda',serif;letter-spacing:-.02em;margin:18px 0 22px}
+html[lang=ja] .big{font:400 clamp(64px,8.6vw,132px)/.86 'Bodoni Moda',serif}
+.big em{display:block;font:600 12px Archivo,sans-serif;font-style:normal;letter-spacing:.9em;margin-top:18px;color:var(--gray)}
+.mod .btn-row{margin-top:26px}
+.is-soon{opacity:.55;cursor:default;pointer-events:none}
+.mod-p{display:grid;grid-template-columns:1.1fr .8fr 1fr;gap:2px;height:clamp(360px,40vw,560px);background:#000}
+.mod-p figure{overflow:hidden}
+.mod-p img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+@media(hover:hover){.mod-p:hover img{transform:scale(1.05)}}
+@media(max-width:860px){.mod{grid-template-columns:1fr}.mod-p{height:300px}}
+/* 子ども */
+.kids{border:1px solid var(--rule);background:var(--bg2);padding:clamp(28px,5vw,64px);display:grid}
+.kids h2{margin:14px 0 16px}
+.kids .lb{color:var(--gold)}
+/* 最後と足元 */
+.final{padding:clamp(72px,10vw,130px) 0;border-top:1px solid var(--rule);margin-top:clamp(64px,9vw,120px)}
+.final h2{font-size:clamp(36px,5vw,68px)}
+footer{border-top:1px solid var(--rule)}
+.footer-links a{color:var(--gray)}
+:focus-visible{outline:1px solid var(--paper);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.seal svg,.band div,.side>*{animation:none}.stage img{transition:opacity .4s}}
+
+</style>
 </head>
 <body>
 
@@ -380,6 +523,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
     <nav>
       <a href="#about" class="nav-link"><span data-lang="en" class="active">About</span><span data-lang="es">Nosotros</span><span data-lang="ja">会社について</span></a>
       <a href="#how" class="nav-link"><span data-lang="en" class="active">How It Works</span><span data-lang="es">Cómo funciona</span><span data-lang="ja">登録から撮影まで</span></a>
+      <a href="#models" class="nav-link"><span data-lang="en" class="active">Models</span><span data-lang="es">Modelos</span><span data-lang="ja">モデル</span></a>
+      <a href="#kids" class="nav-link"><span data-lang="en" class="active">Kids</span><span data-lang="es">Niños</span><span data-lang="ja">子ども</span></a>
       <a href="#works" class="nav-link"><span data-lang="en" class="active">Past Works</span><span data-lang="es">Trabajos</span><span data-lang="ja">実績</span></a>
       <a href="#gallery" class="nav-link"><span data-lang="en" class="active">Gallery</span><span data-lang="es">Galería</span><span data-lang="ja">ギャラリー</span></a>
       <a href="productions.html" class="nav-link"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
@@ -398,6 +543,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
   <div class="mobile-nav" id="mobile-nav">
     <a href="#about" onclick="toggleMenu()"><span data-lang="en" class="active">About</span><span data-lang="es">Nosotros</span><span data-lang="ja">会社について</span></a>
     <a href="#how" onclick="toggleMenu()"><span data-lang="en" class="active">How It Works</span><span data-lang="es">Cómo funciona</span><span data-lang="ja">登録から撮影まで</span></a>
+    <a href="#models" onclick="toggleMenu()"><span data-lang="en" class="active">Models</span><span data-lang="es">Modelos</span><span data-lang="ja">モデル</span></a>
+    <a href="#kids" onclick="toggleMenu()"><span data-lang="en" class="active">Kids</span><span data-lang="es">Niños</span><span data-lang="ja">子ども</span></a>
     <a href="#works" onclick="toggleMenu()"><span data-lang="en" class="active">Past Works</span><span data-lang="es">Trabajos</span><span data-lang="ja">実績</span></a>
     <a href="#gallery" onclick="toggleMenu()"><span data-lang="en" class="active">Gallery</span><span data-lang="es">Galería</span><span data-lang="ja">ギャラリー</span></a>
     <a href="productions.html" onclick="toggleMenu()"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
@@ -407,31 +554,36 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
 
 <!-- §2 hero -->
 <section class="hero" id="hero">
-  <div class="wrap">
-    <div class="hero-inner">
-      <p class="eyebrow"><span data-lang="en" class="active">FOREIGN TALENT CASTING · TOKYO · JAPAN</span><span data-lang="es">CASTING DE TALENTO EXTRANJERO · TOKIO · JAPÓN</span><span data-lang="ja">外国人キャスティング · 東京 · 日本</span></p>
-      <h1><span data-lang="en" class="active">International <span class="accent">Faces</span> for Japan's Screens</span><span data-lang="es"><span class="accent">Rostros</span> internacionales para la pantalla japonesa</span><span data-lang="ja">日本の映像に、<span class="accent">世界の顔</span>を。</span></h1>
-      <p class="hero-sub"><span data-lang="en" class="active">Rr.production's is a Tokyo-based casting company placing international extras, models and actors in Japanese films, TV dramas, commercials and music videos. Productions: contact us directly. Talent: register once on our form — no experience needed, selection-based.</span><span data-lang="es">Rr.production's es una empresa de casting con base en Tokio que coloca extras, modelos y actores internacionales en películas, dramas, comerciales y videos musicales japoneses. Productoras: contáctenos directamente. Talento: regístrate una vez en nuestro formulario — sin experiencia, por selección.</span><span data-lang="ja">Rr.production's は東京を拠点に、日本の映画・ドラマ・CM・MVへ外国人のエキストラ・モデル・役者を手配するキャスティング会社です。制作会社の方は下記よりお問い合わせください。参加を希望される方は登録フォームから一度だけご登録ください。未経験歓迎・選考制です。</span></p>
-      <div class="btn-row">
+  <div class="stage" id="stage" aria-hidden="true">
+      <img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member1.jpeg" alt="" class="on" fetchpriority="high" />
+      <img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member4.jpeg" alt="" loading="lazy" />
+      <img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member2.jpeg" alt="" loading="lazy" />
+      <img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member8.jpeg" alt="" loading="lazy" />
+      <img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member7.jpeg" alt="" loading="lazy" />
+      <img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member14.jpeg" alt="" loading="lazy" />
+    <div class="cap"><b id="capn">01</b><span><span data-lang="en" class="active">On location · past productions</span><span data-lang="es">En el set · producciones anteriores</span><span data-lang="ja">現場から・過去の参加作品</span></span></div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+  <div class="side">
+    <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text fill="#8d8a84" font-family="Archivo,sans-serif" font-size="9.5"><textPath href="#cir" textLength="284" lengthAdjust="spacing">CASTING · TOKYO · Rr.production's · </textPath></text></svg><b>Rr</b></div>
+    <p class="lb"><span data-lang="en" class="active">Foreign talent casting · Tokyo</span><span data-lang="es">Casting de talento extranjero · Tokio</span><span data-lang="ja">外国人キャスティング · 東京</span></p>
+    <h1><span data-lang="en" class="active">International <em>Faces</em> for Japan's Screens</span><span data-lang="es"><em>Rostros</em> internacionales para la pantalla japonesa</span><span data-lang="ja">日本の映像に、<em>世界の顔</em>を。</span></h1>
+    <p class="hero-sub"><span data-lang="en" class="active">Rr.production's is a Tokyo-based casting company placing international extras, models and actors in Japanese films, TV dramas, commercials and music videos. Productions: contact us directly. Talent: register once on our form — no experience needed, selection-based.</span><span data-lang="es">Rr.production's es una empresa de casting con base en Tokio que coloca extras, modelos y actores internacionales en películas, dramas, comerciales y videos musicales japoneses. Productoras: contáctenos directamente. Talento: regístrate una vez en nuestro formulario — sin experiencia, por selección.</span><span data-lang="ja">Rr.production's は東京を拠点に、日本の映画・ドラマ・CM・MVへ外国人のエキストラ・モデル・役者を手配するキャスティング会社です。制作会社の方は下記よりお問い合わせください。参加を希望される方は登録フォームから一度だけご登録ください。未経験歓迎・選考制です。</span></p>
+    <div class="btn-row">
         <a href="register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register as Talent</span><span data-lang="es">Registrarse como talento</span><span data-lang="ja">タレント登録</span></a>
         <a href="productions.html" class="btn-secondary"><span data-lang="en" class="active">For Productions → Contact</span><span data-lang="es">Productoras → Contacto</span><span data-lang="ja">制作会社の方 → お問い合わせ</span></a>
       </div>
-    </div>
   </div>
-  <div class="photo-strip">
-    <figure class="photo-card"><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member1.jpeg" alt="" width="1600" height="1200" loading="eager" fetchpriority="high" /></figure>
-    <figure class="photo-card"><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member2.jpeg" alt="" width="1200" height="1600" loading="lazy" /></figure>
-    <figure class="photo-card"><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member3.jpeg" alt="" width="1599" height="899" loading="lazy" /></figure>
-    <figure class="photo-card"><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member4.jpeg" alt="" width="1200" height="1600" loading="lazy" /></figure>
-    <figure class="photo-card"><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member5.jpeg" alt="" width="1600" height="1200" loading="lazy" /></figure>
-    <figure class="photo-card"><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member6.jpeg" alt="" width="2048" height="1536" loading="lazy" /></figure>
-  </div>
+</section>
+<div class="band" aria-hidden="true"><div><em>Film</em><span>◆</span>TV Drama<span>◆</span><em>Commercials</em><span>◆</span>Music Videos<span>◆</span><em>Models</em><span>◆</span>Actors<span>◆</span><em>Kids</em><span>◆</span>Extras<span>◆</span><em>Film</em><span>◆</span>TV Drama<span>◆</span><em>Commercials</em><span>◆</span>Music Videos<span>◆</span><em>Models</em><span>◆</span>Actors<span>◆</span><em>Kids</em><span>◆</span>Extras<span>◆</span><em>Film</em><span>◆</span>TV Drama<span>◆</span><em>Commercials</em><span>◆</span>Music Videos<span>◆</span><em>Models</em><span>◆</span>Actors<span>◆</span><em>Kids</em><span>◆</span>Extras<span>◆</span><em>Film</em><span>◆</span>TV Drama<span>◆</span><em>Commercials</em><span>◆</span>Music Videos<span>◆</span><em>Models</em><span>◆</span>Actors<span>◆</span><em>Kids</em><span>◆</span>Extras<span>◆</span></div></div>
+<section class="statrow">
   <div class="stats">
     <div class="stat"><b>650+</b><span><span data-lang="en" class="active">Extras placed since 2024</span><span data-lang="es">Extras colocados desde 2024</span><span data-lang="ja">2024年からの延べ参加者数</span></span></div>
     <div class="stat"><b>30+</b><span><span data-lang="en" class="active">Nationalities on our roster</span><span data-lang="es">Nacionalidades en el roster</span><span data-lang="ja">登録タレントの国籍数</span></span></div>
     <div class="stat"><b>100+</b><span><span data-lang="en" class="active">Extras coordinated on a single shoot day</span><span data-lang="es">Extras coordinados en un solo día de rodaje</span><span data-lang="ja">1日の最大手配人数</span></span></div>
     <div class="stat"><b>3</b><span><span data-lang="en" class="active">Languages on set — EN · ES · JA</span><span data-lang="es">Idiomas en el set — EN · ES · JA</span><span data-lang="ja">現場対応言語 — 英・西・日</span></span></div>
   </div>
+  
   <p class="strip-note"><span data-lang="en" class="active">PAST PROJECTS HAVE AIRED ON — Netflix · ABEMA · NHK · Fuji TV · Theaters</span><span data-lang="es">PROYECTOS ANTERIORES EMITIDOS EN — Netflix · ABEMA · NHK · Fuji TV · Cines</span><span data-lang="ja">過去参加作品の放映先 — Netflix · ABEMA · NHK · フジテレビ · 劇場</span></p>
 </section>
 
@@ -563,6 +715,44 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
   </div>
 </section>
 
+<!-- v6 models -->
+<section class="sec" id="models">
+  <div class="wrap">
+    <div class="mod">
+      <div class="mod-t reveal">
+        <p class="lb"><span data-lang="en" class="active">New · Model page</span><span data-lang="es">Nuevo · Página de modelos</span><span data-lang="ja">新しく・モデルのページ</span></p>
+        <h2 class="big"><span data-lang="en" class="active">Models</span><span data-lang="es">Modelos</span><span data-lang="ja">Models</span><em>TOKYO</em></h2>
+        <p class="body-lg"><span data-lang="en" class="active">Our new model page: faces from our roster for commercials, fashion, print and brand work. Production teams can browse profiles and send a shortlist straight to us.</span><span data-lang="es">Nuestra nueva página de modelos: rostros de nuestro roster para comerciales, moda, impresos y marcas. Las productoras pueden ver los perfiles y enviarnos su selección directamente.</span><span data-lang="ja">モデルのページを新しく作りました。CM・ファッション・広告・ブランドのお仕事向けに、登録者の中からプロフィールを見て、そのまま候補を送っていただけます。</span></p>
+        <div class="btn-row"><span class="btn-primary is-soon" id="models-link" aria-disabled="true"><span data-lang="en" class="active">Model page · coming soon</span><span data-lang="es">Página de modelos · muy pronto</span><span data-lang="ja">モデルのページ・近日公開</span></span><a href="register.html" target="_blank" rel="noopener" class="btn-secondary"><span data-lang="en" class="active">Want to be on it? Register</span><span data-lang="es">¿Quieres aparecer? Regístrate</span><span data-lang="ja">載りたい方は登録へ</span></a></div>
+      </div>
+      <div class="mod-p reveal" aria-hidden="true">
+        <figure><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member7.jpeg" alt="" loading="lazy" /></figure>
+        <figure><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member14.jpeg" alt="" loading="lazy" /></figure>
+        <figure><img src="https://rrcasting.github.io/rr-production-site/assets/cast/cast_member8.jpeg" alt="" loading="lazy" /></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- v6 kids -->
+<section class="sec" id="kids">
+  <div class="wrap">
+    <div class="kids reveal">
+      <div>
+        <p class="lb"><span data-lang="en" class="active">For parents &amp; guardians</span><span data-lang="es">Para padres y tutores</span><span data-lang="ja">保護者の方へ</span></p>
+        <h2><span data-lang="en" class="active">Kids registration is now open.</span><span data-lang="es">Registro de niños abierto.</span><span data-lang="ja">お子さまの登録を始めました。</span></h2>
+        <p class="body-lg"><span data-lang="en" class="active">Have a child under 18 who would like to take part in Japanese films, dramas or commercials? A parent or guardian registers them on a separate form. All contact goes to the guardian only, and a guardian accompanies children on every shoot.</span><span data-lang="es">¿Tienes un hijo o hija menor de 18 años que quiera participar en películas, dramas o comerciales japoneses? El padre, la madre o el tutor lo registra en un formulario aparte. Todo el contacto es solo con el tutor, y un adulto responsable acompaña al niño en cada rodaje.</span><span data-lang="ja">18歳未満のお子さまの登録は、保護者の方が専用のフォームから行います。ご連絡はすべて保護者の方だけにお送りし、撮影には保護者の方が付き添います。</span></p>
+        <ul class="checks">
+          <li><span><span data-lang="en" class="active">Registered by a parent or guardian</span><span data-lang="es">Registro hecho por padre, madre o tutor</span><span data-lang="ja">保護者の方が登録</span></span></li>
+          <li><span><span data-lang="en" class="active">Guardian consent for every project</span><span data-lang="es">Consentimiento del tutor en cada proyecto</span><span data-lang="ja">案件ごとに保護者の同意</span></span></li>
+          <li><span><span data-lang="en" class="active">Children's photos are shared only with productions, never posted without permission</span><span data-lang="es">Las fotos solo se comparten con productoras, nunca se publican sin permiso</span><span data-lang="ja">お子さまの写真は制作側への提案だけに使い、許可なく公開しません</span></span></li>
+        </ul>
+        <div class="btn-row" style="margin-top:24px"><a href="register-kids.html" class="btn-primary"><span data-lang="en" class="active">Register a child</span><span data-lang="es">Registrar a un niño</span><span data-lang="ja">お子さまを登録する</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- §9 track record -->
 <section class="sec" id="works">
   <div class="wrap">
@@ -572,6 +762,13 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
       <p class="body-lg"><span data-lang="en" class="active">Past projects only — not current openings. Rr.production's has placed international extras in the following productions.</span><span data-lang="es">Solo proyectos pasados — no son convocatorias actuales. Rr.production's ha colocado extras internacionales en las siguientes producciones.</span><span data-lang="ja">過去に参加した作品の一部です。現在の募集案件ではありません。以下の作品にエキストラを手配しています。</span></p>
     </div>
     <div class="works">
+
+      <div class="work-item">
+        <span class="work-type">Drama</span>
+        <div class="work-title">kiDnap GAME</div>
+        <div class="work-platform">Fuji TV</div>
+        <div class="work-meta">2026 · Aichi</div>
+      </div>
 
       <div class="work-item">
         <span class="work-type">Drama</span>
@@ -765,6 +962,8 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
     <div class="footer-links">
       <a href="#about"><span data-lang="en" class="active">About</span><span data-lang="es">Nosotros</span><span data-lang="ja">会社について</span></a>
       <a href="#how"><span data-lang="en" class="active">How It Works</span><span data-lang="es">Cómo funciona</span><span data-lang="ja">登録から撮影まで</span></a>
+      <a href="#models"><span data-lang="en" class="active">Models</span><span data-lang="es">Modelos</span><span data-lang="ja">モデル</span></a>
+      <a href="#kids"><span data-lang="en" class="active">Kids</span><span data-lang="es">Niños</span><span data-lang="ja">子ども</span></a>
       <a href="#works"><span data-lang="en" class="active">Past Works</span><span data-lang="es">Trabajos</span><span data-lang="ja">実績</span></a>
       <a href="#gallery"><span data-lang="en" class="active">Gallery</span><span data-lang="es">Galería</span><span data-lang="ja">ギャラリー</span></a>
       <a href="productions.html"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
@@ -885,5 +1084,22 @@ footer{border-top:1px solid var(--line);padding:32px 0 104px}
   })();
 </script>
 
+<script>
+/* v6：表紙の写真を5秒ごとに入れ替える（触ると次へ） */
+(function(){
+  var st=document.getElementById('stage'); if(!st) return;
+  var im=st.querySelectorAll('img'), dt=document.querySelectorAll('#dots i'), cn=document.getElementById('capn'), k=0, t;
+  function go(n){
+    im[k].classList.remove('on'); dt[k].classList.remove('on');
+    k=(n+im.length)%im.length;
+    im[k].classList.add('on'); void dt[k].offsetWidth; dt[k].classList.add('on');
+    cn.textContent=('0'+(k+1)).slice(-2);
+  }
+  function loop(){ clearInterval(t); t=setInterval(function(){go(k+1)},5000); }
+  st.addEventListener('click',function(){go(k+1);loop();});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
+})();
+
+</script>
 </body>
 </html>
