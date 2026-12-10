@@ -160,11 +160,11 @@ JA: 過去参加作品の放映先 — Netflix · ABEMA · NHK · フジテレ�
 
 \*\*セリフの一文\*\*
 
-EN: A casting company, not an extras agency — we cast the faces a scene needs.
+EN: The faces your production needs, from casting to the set.（12/10 Richard が選んだ）
 
-ES: Una empresa de casting, no una agencia de extras — elegimos los rostros que cada escena necesita.
+ES: Los rostros que tu producción necesita, del casting al set.
 
-JA: エキストラ事務所ではなく、キャスティング会社。作品が必要とする「顔」を選んで届けます。
+JA: 作品の顔を、選ぶところから現場まで。
 
 
 
