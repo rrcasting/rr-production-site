@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Models | Rr.production's</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400&family=Archivo:wdth,wght@62..125,400;62..125,600&family=Inter:wght@400;500&family=Noto+Sans+JP:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* v2.0（12/10 Richard）：ACQUA のような暗い色・BRAVO のような動き・表紙は顔が入れ替わる。
+   黒 #0c0c0c・紙の白 #f2efe9・灰。名前は Bodoni Moda、ラベルは字間を空けた Archivo。
+   表紙 → 名前の帯 → 注目のモデル → 絞り込み → 一覧 → 足元。公開しない下書き。 */
+:root{--bg:#0c0c0c;--bg2:#161616;--ink:#f2efe9;--mute:#8d8a84;--line:#2a2a2a;--gold:#c9b98f}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:15px/1.6 Inter,"Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body.ja{font-family:"Noto Sans JP",Inter,system-ui,sans-serif}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+a{color:inherit}
+.lb{font-family:Archivo,sans-serif;font-weight:600;font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+body.ja .lb{letter-spacing:.16em}
+.draft{display:none;background:#3a3220;color:#e9d9a6;font-size:12px;padding:5px 20px;text-align:center}
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:22px;padding:10px clamp(16px,4vw,48px);background:rgba(12,12,12,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font:600 22px/1 "Bodoni Moda",serif;margin-right:auto;white-space:nowrap}
+.logo i{font:600 10px Archivo,sans-serif;font-style:normal;letter-spacing:.42em;color:var(--mute);margin-left:10px;vertical-align:middle}
+.nav,.lang{display:flex;gap:18px}
+.nav button,.lang button{min-height:44px;color:var(--mute);border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+.nav button[aria-pressed=true],.lang button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.nav button:hover,.lang button:hover{color:var(--ink)}
+/* 表紙 */
+.hero{position:relative;height:min(90vh,860px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);background:#000;overflow:hidden}
+.stage{position:relative;overflow:hidden;cursor:pointer;background:#000}
+.stage .sl{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;overflow:hidden}
+.stage .sl.on{opacity:1}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(26px) brightness(.42);transform:scale(1.15);transition:transform 8s ease-out;pointer-events:none}
+.stage .sl.on .bg{transform:scale(1.25)}
+.fg{position:relative;display:block;width:100%;height:100%;object-fit:contain}
+.ph img,.fp img{transform:scale(calc(var(--z,1) * var(--hz,1)))}
+.fg{transform:scale(var(--z,1))}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.8)),linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 35%)}
+.cap{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);z-index:2;display:flex;align-items:baseline;gap:14px}
+.cap b{font:italic 400 clamp(30px,3.4vw,50px)/1 "Bodoni Moda",serif}
+.cap span{color:#bdb9b1}
+.dots{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(26px,4vh,46px);z-index:2;display:flex;gap:6px}
+.dots i{display:block;width:22px;height:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
+.dots i.on:after{content:"";position:absolute;inset:0;background:#fff;animation:bar 5s linear forwards}
+@keyframes bar{from{transform:translateX(-100%)}to{transform:none}}
+.side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:26px;padding:clamp(24px,5vw,72px)}
+.side h1{font:400 clamp(64px,8.6vw,140px)/.86 "Bodoni Moda",serif;letter-spacing:-.02em}
+.side h1 em{display:block;font:600 12px Archivo,sans-serif;font-style:normal;letter-spacing:.9em;margin-top:20px;color:var(--mute)}
+.side p{color:#bdb9b1;max-width:36ch}
+.ctas{display:flex;gap:10px;flex-wrap:wrap}
+.cta{display:inline-block;border:1px solid var(--ink);padding:14px 22px;min-height:46px;transition:background .3s,color .3s}
+.cta:hover,.cta.p{background:var(--ink);color:#000}
+.cta.p:hover{background:transparent;color:var(--ink)}
+.seal{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);width:116px;height:116px}
+.seal svg{width:100%;height:100%;animation:spin 24s linear infinite}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font:600 22px "Bodoni Moda",serif}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero .side>*{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.hero .side>*:nth-child(3){animation-delay:.15s}.hero .side>*:nth-child(4){animation-delay:.3s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+/* 名前の帯 */
+.band{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:20px 0}
+.band div{display:inline-block;animation:run 70s linear infinite;font:400 clamp(26px,3vw,40px)/1 "Bodoni Moda",serif}
+.band span{margin:0 24px;color:var(--mute);font-size:.5em;vertical-align:middle}
+.band em{font-style:italic}
+@keyframes run{to{transform:translateX(-50%)}}
+/* 見出し */
+.wrap{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,48px)}
+.sec{padding-top:clamp(56px,8vw,110px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:26px}
+.head h2{font:400 clamp(38px,5vw,66px)/1 "Bodoni Moda",serif}
+body.ja .head h2{font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:clamp(28px,3.6vw,44px)}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* 注目 */
+.feat{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.8fr) minmax(0,1fr);gap:2px;height:clamp(460px,46vw,680px);background:#000;cursor:pointer;outline-offset:4px}
+.feat .fp{overflow:hidden;height:100%}
+.feat .fp img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.feat:hover .fp img{--hz:1.05}
+.feat .ft{background:var(--bg2);padding:clamp(24px,3vw,44px);display:flex;flex-direction:column;gap:16px}
+.feat .tag{color:var(--gold)}
+.feat h3{font:italic 400 clamp(52px,6vw,96px)/.9 "Bodoni Moda",serif;overflow-wrap:anywhere}
+.feat p{color:#bdb9b1;font-size:14px;max-width:34ch}
+.feat .fs{margin-top:auto;font-size:13px;color:var(--mute)}
+.feat .go{align-self:flex-start}
+.feat+.feat{margin-top:2px}.feat.alt{grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr)}.feat.alt .ft{order:-1}
+.feat[hidden]{display:none}
+/* 絞り込み */
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{border:1px solid #3a3a3a;border-radius:999px;padding:9px 16px;min-height:42px;color:#cfcbc3;font-size:13px;transition:all .25s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.count{color:var(--mute);font-size:13px;margin-left:auto}
+/* 一覧 */
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:46px 16px;padding:28px 0 110px}
+.card{position:relative;cursor:pointer;outline-offset:4px;opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.card.in{opacity:1;transform:none}
+.ph{aspect-ratio:3/4;overflow:hidden;background:#1a1a1a;position:relative}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .5s,transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.ph .b{opacity:0}
+@media(hover:hover){.card:hover .ph .b{opacity:1}.card:hover .ph img{--hz:1.05}}
+.ph .v{position:absolute;left:12px;bottom:12px;z-index:2;opacity:0;transform:translateY(8px);transition:all .4s}
+.card:hover .ph .v{opacity:1;transform:none}
+.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.6),rgba(0,0,0,0) 40%);opacity:0;transition:opacity .4s}
+.card:hover .ph:after{opacity:1}
+.nm{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:14px}
+.nm h3{font:400 clamp(22px,2vw,28px)/1 "Bodoni Moda",serif}
+.nm span{font-size:12px;color:var(--mute);white-space:nowrap}
+.st{font-size:12.5px;color:var(--mute);margin-top:5px}
+.pick{position:absolute;top:10px;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(12,12,12,.7);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;font-size:20px;line-height:1;opacity:0;transition:opacity .25s,background .25s}
+.card:hover .pick,.pick.on,.card:focus-within .pick{opacity:1}
+@media(hover:none){.pick{opacity:1}.ph .v{display:none}}
+.pick.on{background:var(--ink);color:#000;border-color:var(--ink)}
+.empty{grid-column:1/-1;color:var(--mute);padding:40px 0}
+/* 候補リスト */
+.dock{position:fixed;left:50%;bottom:16px;transform:translate(-50%,160%);transition:transform .45s cubic-bezier(.2,.7,.2,1);z-index:30;background:var(--ink);color:#000;border-radius:999px;display:flex;align-items:center;gap:10px;padding:7px 7px 7px 22px;box-shadow:0 14px 40px rgba(0,0,0,.6);max-width:calc(100vw - 24px)}
+.dock.show{transform:translate(-50%,0)}
+.dock b{font-weight:600;font-size:14px;white-space:nowrap}
+.dock button{border-radius:999px;padding:12px 18px;min-height:44px;font-weight:600;font-size:14px;white-space:nowrap}
+.dock #dks{background:#000;color:var(--ink)}
+.dock .clr{color:#666;padding:12px 6px}
+/* カード */
+dialog{border:0;padding:0;width:min(1200px,100vw);max-width:100vw;max-height:100vh;height:100%;margin:auto;background:var(--bg);color:var(--ink)}
+@media(min-width:901px){dialog{height:min(92vh,860px)}}
+dialog::backdrop{background:rgba(0,0,0,.85)}
+dialog[open]{animation:pop .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(18px)}}
+#dc{height:100%}
+.cc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);height:100%}
+.shots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;overflow-x:auto;scroll-snap-type:x mandatory;background:#000;height:100%}
+.sw{position:relative;min-height:0;height:100%}
+.shots.many{grid-auto-columns:46%}
+.sh{position:relative;overflow:hidden;scroll-snap-align:start;height:100%;background:#111;cursor:zoom-in}
+/* 大きく見る */
+#lb{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;background:#000;overflow:hidden}
+#lb::backdrop{background:#000}
+#lb[open]{animation:none}
+#lbi{width:100%;height:100%;object-fit:contain;display:block}
+#lb .sa{display:block}
+#lb .sa[hidden]{display:none}
+#lbc{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);font-size:13px;color:var(--mute);background:rgba(0,0,0,.6);padding:2px 12px;border-radius:99px}
+.sa{position:absolute;top:50%;z-index:2;width:44px;height:44px;margin-top:-22px;border-radius:50%;background:rgba(12,12,12,.75);border:1px solid rgba(255,255,255,.35);font-size:18px}
+.sa.l{left:12px}.sa.r{right:12px}
+@media(hover:none){.sa{display:none}}
+.shots{scrollbar-width:none}.shots::-webkit-scrollbar{display:none}
+.info{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:22px;overflow:auto}
+.info h2{font:italic 400 clamp(48px,5.5vw,84px)/.9 "Bodoni Moda",serif}
+.no{color:var(--mute);font-size:13px}
+.stats{display:grid;grid-template-columns:auto 1fr;gap:11px 26px;border-top:1px solid var(--line);padding-top:20px;font-size:14px}
+.stats dt{color:var(--mute)}
+.big{margin-top:auto;background:var(--ink);color:#000;padding:16px 20px;font-weight:600;min-height:52px;text-align:center;border:1px solid var(--ink);transition:all .3s}
+.big.on{background:transparent;color:var(--ink)}
+.pn{display:flex;justify-content:space-between;gap:10px}
+.pn button{border:1px solid var(--line);padding:10px 14px;min-height:44px;color:#cfcbc3;font-size:13px}
+.pn button:hover{border-color:var(--ink)}
+.x{position:absolute;top:12px;right:12px;z-index:3;width:44px;height:44px;border-radius:50%;background:rgba(12,12,12,.8);border:1px solid rgba(255,255,255,.3);font-size:22px}
+.sheet{padding:clamp(24px,4vw,48px)}
+.sheet h2{font:400 44px/1 "Bodoni Moda",serif;margin-bottom:16px}
+.sheet textarea{width:100%;min-height:220px;font:15px/1.6 Inter,"Noto Sans JP",sans-serif;padding:14px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);margin:14px 0}
+.sheet .row{display:flex;flex-wrap:wrap;gap:10px}
+.sheet .row a,.sheet .row button{border:1px solid var(--ink);padding:12px 18px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+.sheet .row a.p{background:var(--ink);color:#000}
+footer{border-top:1px solid var(--line);padding:64px clamp(16px,4vw,48px) 96px}
+footer .in{max-width:1440px;margin:auto;display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;align-items:end}
+footer h2{font:400 clamp(44px,7vw,104px)/.9 "Bodoni Moda",serif}
+footer p{color:var(--mute)}
+@media(max-width:900px){.hero{grid-template-columns:1fr;height:auto}.stage{height:70vh}.side{padding-top:28px}.seal{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{grid-template-columns:1fr 1fr;height:auto}.feat .fp{aspect-ratio:3/4;height:auto}.feat .ft{grid-column:1/-1}.cc{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:100%}.shots.many{grid-auto-columns:88%}.shots{grid-auto-columns:88%}}
+@media(max-width:600px){.dots{top:16px;bottom:auto}.top{gap:10px;flex-wrap:wrap}.nav{order:3;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}.side h1{font-size:72px}.count{width:100%;margin-left:0}}
+/* 本人に送るプレビュー（?page=models&preview=番号）＝その人の写真全部と数字だけを1画面に */
+#pv{display:none}
+body.pv>*:not(#pv):not(script){display:none!important}
+body.pv #pv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:24px;padding:24px;min-height:100vh;background:var(--bg)}
+#pv .pi{display:flex;flex-direction:column;gap:18px}
+#pv .pi .lb{color:var(--mute)}
+#pv h2{font:italic 400 64px/.9 "Bodoni Moda",serif}
+#pv .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-content:start}
+#pv .pg div{aspect-ratio:3/4;overflow:hidden;background:#111;position:relative}
+#pv .pg img{width:100%;height:100%;object-fit:cover}
+#pv .pg.r1 div{aspect-ratio:auto;height:calc(100vh - 48px)}
+#pv .pg.r2 div{aspect-ratio:auto;height:calc(50vh - 28px)}
+#pv .pg span{position:absolute;left:6px;top:6px;background:#000b;font-size:12px;padding:0 7px;border-radius:99px}
+#pv .ft2{margin-top:auto;color:var(--mute);font-size:12px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card,.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="draft" id="dr">DRAFT · Rr only · not public</div>
+<div class="top">
+ <div class="logo">Rr.production's<i>MODELS</i></div>
+ <div class="nav lb" role="group" aria-label="Board">
+  <button data-f="all" aria-pressed="true" data-t="all">All</button>
+  <button data-f="F" aria-pressed="false" data-t="women">Women</button>
+  <button data-f="M" aria-pressed="false" data-t="men">Men</button>
+ </div>
+ <div class="lang lb" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ja" aria-pressed="false">日本語</button></div>
+</div>
+<section class="hero">
+ <div class="stage" id="stg"><div class="cap"><b id="capn"></b><span class="lb" id="capi"></span></div><div class="dots" id="dots"></div></div>
+ <div class="side">
+  <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text fill="#8d8a84" font-family="Archivo,sans-serif" font-size="9.5"><textPath href="#cir" textLength="284" lengthAdjust="spacing">MODELS · TOKYO · Rr.production's · </textPath></text></svg><b>Rr</b></div>
+  <h1>Models<em>TOKYO</em></h1>
+  <p data-t="coverTag">International talent based in Japan, for advertising, fashion, catalogue, web and editorial.</p>
+  <div class="ctas lb"><button class="cta p" data-go="F" data-t="seeW">See women</button><button class="cta" data-go="M" data-t="seeM">See men</button></div>
+ </div>
+</section>
+<div class="band" aria-hidden="true"><div id="band"></div></div>
+<section class="wrap sec" id="fsec"><div class="head rv"><h2 data-t="featH">Featured</h2><span class="lb" style="color:var(--gold)" data-t="featTag">This season</span></div><div class="feat rv" id="ft" tabindex="0"></div><div class="feat alt rv" id="ft2" tabindex="0" hidden></div></section>
+<section class="wrap sec" id="board">
+ <div class="head rv"><h2 data-t="boardH">The board</h2></div>
+ <div class="tools" role="group" aria-label="Filters">
+  <button class="chip" data-c="ja" aria-pressed="false" data-t="cJa">Speaks Japanese</button>
+  <button class="chip" data-c="es" aria-pressed="false" data-t="cEs">Speaks Spanish</button>
+  <button class="chip" data-c="tall" aria-pressed="false" data-t="cTall">170 cm and over</button>
+  <button class="chip" data-c="notat" aria-pressed="false" data-t="cNoTat">No tattoos</button>
+  <span class="count" id="ct"></span>
+ </div>
+ <main class="grid" id="g"></main>
+</section>
+<footer><div class="in"><h2 class="rv">Rr.production's</h2><p><span data-t="foot">Casting and model booking in Tokyo.</span><br>rcomp.productions@gmail.com · WhatsApp +81 70-8510-1040</p></div></footer>
+<div class="dock" id="dk"><b id="dkn"></b><button class="clr" id="dkc" data-t="clear">Clear</button><button id="dks" data-t="send">Send list</button></div>
+<script>window.addEventListener("error",function(e){var d=document.getElementById("dr");if(d)d.textContent="Script error: "+e.message+" (line "+e.lineno+")"});</script>
+<div id="pv"></div>
+<dialog id="d"><button class="x" aria-label="Close">×</button><div id="dc"></div></dialog>
+<dialog id="lb"><img id="lbi" alt=""><button class="x" aria-label="Close">×</button><button class="sa l" data-g="-1" aria-label="Previous photo">‹</button><button class="sa r" data-g="1" aria-label="Next photo">›</button><span id="lbc"></span></dialog>
+<script>window.google={script:{run:(function mk(ok,ng){return new Proxy({},{get:function(t,k){if(k==="withSuccessHandler")return function(f){return mk(f,ng)};if(k==="withFailureHandler")return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);fetch("https://script.google.com/macros/s/AKfycbzNIiHL2-gCadDCVRXNrmsl5cd8wwL2kQS62x97-0NCEORbeHbARplfUIy7BbIwLthn/exec?api="+k+"&a="+encodeURIComponent(JSON.stringify(a)),{credentials:"omit"}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);ok&&ok(j.r)}).catch(function(e){ng&&ng(e)})}}})})()}};</script>
+<script>
+{
+let P=[];
+/* 番号 → [服, 靴cm, バスト, ウエスト, ヒップ, 髪, 目, タトゥー(1=あり 0=なし 空=不明)]（Tracker 12/10・プレビューで本人の OK） */
+let S={};
+const CJ={Black:"黒",Blonde:"金",Brown:"茶","Light brown":"明るい茶","Dark brown":"濃い茶",Green:"緑",Blue:"青",Amber:"琥珀",Hazel:"ヘーゼル"};
+let FEAT=0; /* 特別枠（12/10 Richard） */
+let FEAT2=0,FP2={en:"",ja:""}; /* 特別枠の2人目（12/11 Richard「Xiomara と Rahul の2人」） */
+let ROT=[]; /* 表紙で入れ替わる顔の順（Richard と選び直す） */
+const LJ={English:"英語",Japanese:"日本語",Russian:"ロシア語",Portuguese:"ポルトガル語",Nepali:"ネパール語",Hindi:"ヒンディー語",Spanish:"スペイン語",French:"フランス語",German:"ドイツ語",Arabic:"アラビア語",Swahili:"スワヒリ語",Kikuyu:"キクユ語",Lithuanian:"リトアニア語",Ukrainian:"ウクライナ語",Polish:"ポーランド語",Chinese:"中国語",Korean:"韓国語"};
+const TX={
+ en:{all:"All",women:"Women",men:"Men",coverTag:"International talent based in Japan, for advertising, fashion, catalogue, web and editorial.",seeW:"See women",seeM:"See men",featH:"Featured",featTag:"This season",featP:"Our featured model this season. Fashion, commercial and Peruvian marinera dance.",view:"View card",boardH:"The board",cJa:"Speaks Japanese",cTall:"170 cm and over",cEs:"Speaks Spanish",cNoTat:"No tattoos",none:"No models match these filters.",foot:"Casting and model booking in Tokyo.",clear:"Clear",send:"Send list",height:"Height",langs:"Languages",number:"No.",bwh:"Bust / Waist / Hips",shoes:"Shoes",size:"Size",hair:"Hair",eyes:"Eyes",tat:"Tattoos",yes:"Yes",no:"No",prev:"← Previous",next:"Next →",add:"Add to my list",added:"In my list",n:k=>k+" models",sel:k=>k+" in your list",listH:"Your list",listP:"Send this list by email or WhatsApp, or copy it. Please add the date, the kind of shoot and where it will be used.",copy:"Copy",copied:"Copied",wa:"Send by WhatsApp",mail:"Send by email",subj:"Model availability request",msg:"Hello Rr.production's, we would like to check availability for these models:",msgEnd:"Shoot date:\nType of shoot:\nUse (web, print, TV…):"},
+ ja:{all:"すべて",women:"女性",men:"男性",coverTag:"日本在住の外国人モデル。広告・ファッション・カタログ・Web・雑誌に。",seeW:"女性を見る",seeM:"男性を見る",featH:"注目のモデル",featTag:"今季",featP:"今季の注目モデル。ファッション・広告・ペルーの踊りマリネラ。",view:"カードを見る",boardH:"モデル一覧",cJa:"日本語が話せる",cTall:"身長170cm以上",cEs:"スペイン語が話せる",cNoTat:"タトゥーなし",none:"条件に合うモデルがいません。",foot:"東京のキャスティング・モデル手配。",clear:"クリア",send:"リストを送る",height:"身長",langs:"言語",number:"番号",bwh:"B / W / H",shoes:"靴",size:"服のサイズ",hair:"髪",eyes:"目",tat:"タトゥー",yes:"あり",no:"なし",prev:"← 前へ",next:"次へ →",add:"リストに入れる",added:"リストに入っています",n:k=>k+"名",sel:k=>"リストに"+k+"名",listH:"候補リスト",listP:"このリストをメールか WhatsApp でお送りください（コピーもできます）。撮影日・撮影の種類・使い道を書き添えてください。",copy:"コピー",copied:"コピーしました",wa:"WhatsApp で送る",mail:"メールで送る",subj:"モデルの空き状況の確認",msg:"Rr.production's 御中\n次のモデルの空き状況を確認させてください。",msgEnd:"撮影日：\n撮影の種類：\n使い道（Web・印刷・TV など）："}
+};
+const WA="817085101040",MAIL="rcomp.productions@gmail.com";
+const TH={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const T=id=>TH[id]||BL;
+let f="all",L="en",pick=[],chips={},shown=[],ri=0;
+try{pick=JSON.parse(localStorage.getItem("rrPick")||"[]")}catch(e){}
+const $=s=>document.querySelector(s),g=$("#g"),d=$("#d"),dc=$("#dc");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ftin=cm=>{const i=Math.round(cm/2.54);return Math.floor(i/12)+"'"+(i%12)+'"'};
+const t=k=>TX[L][k];
+const langs=p=>p[4]?(L==="ja"?p[4].split(", ").map(x=>LJ[x]||x).join("・"):p[4]):"";
+const reduce=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const byN=n=>P.find(x=>x[0]==n);
+let rot=ROT.map(byN).filter(Boolean),PH={},CR={};
+const cs=f=>{const c=CR[f];return c?` style="object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;--z:${c.z}"`:""};
+const IM=(f,a)=>f?`<img ${a||""} src="${T(f)}" data-id="${f}"${cs(f)}>`:"";
+const B=p=>p[6]||p[5];
+function save(){try{localStorage.setItem("rrPick",JSON.stringify(pick))}catch(e){}}
+function words(){document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});document.body.classList.toggle("ja",L==="ja");document.documentElement.lang=L}
+function ok(p){const z=S[p[0]]||[];
+ if(f!=="all"&&p[2]!==f)return false;
+ if(chips.ja&&!/Japanese/.test(p[4]))return false;
+ if(chips.es&&!/Spanish/.test(p[4]))return false;
+ if(chips.tall&&!(p[3]>=170))return false;
+ if(chips.notat&&z[7]!==0)return false;
+ return true}
+function draw(){
+ shown=P.filter(ok).sort((a,b)=>((b[0]===FEAT)*2+(b[0]===FEAT2))-((a[0]===FEAT)*2+(a[0]===FEAT2)));
+ $("#ct").textContent=t("n")(shown.length);
+ g.innerHTML=shown.length?shown.map((p,i)=>{const z=S[p[0]]||[],on=pick.includes(p[0]);return `<article class="card" data-n="${p[0]}" tabindex="0" style="transition-delay:${(i%4)*90}ms">
+ <div class="ph">${IM(p[5],`alt="${esc(p[1])}"`)}${p[6]?IM(p[6],`class="b" alt=""`):""}<span class="v lb">${t("view")} →</span></div>
+ <button class="pick${on?" on":""}" data-p="${p[0]}" aria-label="${t("add")}">${on?"✓":"+"}</button>
+ <div class="nm"><h3>${esc(p[1])}</h3><span>No. ${p[0]}</span></div>
+ <p class="st">${[+p[3]>0?p[3]+" cm":"",z[2]?z[2]+"/"+z[3]+"/"+z[4]:""].filter(Boolean).join(" · ")}</p></article>`}).join(""):`<p class="empty">${t("none")}</p>`;
+ watch(g.querySelectorAll(".card"));dock();
+}
+let io=null;
+function watch(els){if(reduce||!("IntersectionObserver" in window)){els.forEach(c=>c.classList.add("in"));return}
+ if(!io)io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -6% 0px"});
+ els.forEach(c=>io.observe(c))}
+function hero(){const st=$("#stg");st.querySelectorAll(".sl").forEach(x=>x.remove());ri=0;
+ rot.forEach((p,i)=>{st.insertAdjacentHTML("afterbegin",`<div class="sl${i===0?" on":""}">${IM(p[5],'class="bg" alt=""')}${IM(p[5],'class="fg" alt=""')}</div>`)});
+ $("#dots").innerHTML=rot.map((p,i)=>`<i class="${i===0?"on":""}"></i>`).join("");
+ cap()}
+function cap(){const p=rot[ri];if(!p)return;$("#capn").textContent=p[1];$("#capi").textContent="No. "+p[0];$("#stg").dataset.n=p[0]}
+function step(){const ims=[...$("#stg").querySelectorAll(".sl")].reverse(),ds=$("#dots").children;if(ims.length<2)return;
+ ims[ri].classList.remove("on");ds[ri].classList.remove("on");ri=(ri+1)%ims.length;ims[ri].classList.add("on");void ds[ri].offsetWidth;ds[ri].classList.add("on");cap()}
+function band(){const one=P.map(p=>`<em>${esc(p[1])}</em>`).join("<span>✦</span>")+"<span>✦</span>";$("#band").innerHTML=one+one}
+function feat(){const p=byN(FEAT),q=byN(FEAT2)&&FEAT2!==FEAT?byN(FEAT2):null;$("#fsec").hidden=!p&&!q;$("#ft").hidden=!p;$("#ft2").hidden=!q;if(p)feat1($("#ft"),p,t("featP"));if(q)feat1($("#ft2"),q,FP2[L]||"")}
+function feat1(el,p,tx){const z=S[p[0]]||[];
+ el.innerHTML=`<div class="fp">${IM(p[5],`alt="${esc(p[1])}"`)}</div><div class="fp">${IM(B(p),`alt=""`)}</div>
+ <div class="ft"><span class="lb tag">${t("featTag")}</span><h3>${esc(p[1])}</h3>${tx?`<p>${esc(tx)}</p>`:""}<p class="fs">${[+p[3]>0?p[3]+" cm":"",z[2]?z[2]+"/"+z[3]+"/"+z[4]:"","No. "+p[0]].filter(Boolean).join(" · ")}</p><span class="cta lb go">${t("view")} →</span></div>`}
+function dock(){$("#dk").classList.toggle("show",pick.length>0);$("#dkn").textContent=t("sel")(pick.length)}
+function toggle(n){n=+n;pick=pick.includes(n)?pick.filter(x=>x!==n):pick.concat(n);save();
+ g.querySelectorAll(`.pick[data-p="${n}"]`).forEach(b=>{const on=pick.includes(n);b.classList.toggle("on",on);b.textContent=on?"✓":"+"});dock();
+ if(d.open&&dc.dataset.n==n)card(n)}
+function stats(p){const z=S[p[0]]||[],c=v=>L==="ja"?(CJ[v]||v):v,r=+p[3]>0?[[t("height"),p[3]+" cm / "+ftin(p[3])]]:[];
+ if(z[2]&&z[3]&&z[4])r.push([t("bwh"),z[2]+" / "+z[3]+" / "+z[4]+" cm"]);
+ if(z[1])r.push([t("shoes"),z[1]+" cm"]);if(z[0])r.push([t("size"),z[0]]);
+ if(z[5])r.push([t("hair"),c(z[5])]);if(z[6])r.push([t("eyes"),c(z[6])]);
+ if(z[7]===0||z[7]===1)r.push([t("tat"),z[7]?t("yes"):t("no")]);
+ if(langs(p))r.push([t("langs"),langs(p)]);
+ return r.map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join("")}
+function card(n){
+ const list=shown.length?shown:P;let i=list.findIndex(x=>x[0]==n);const p=i<0?byN(n):list[i];if(!p)return;
+ dc.dataset.n=p[0];const on=pick.includes(p[0]);
+ let pn="";if(i>=0&&list.length>1){const pv=list[(i-1+list.length)%list.length],nx=list[(i+1)%list.length];pn=`<div class="pn"><button data-j="${pv[0]}">${t("prev")}</button><button data-j="${nx[0]}">${t("next")}</button></div>`}
+ const fs=(PH[p[0]]||[]).map(x=>x.f);if(!fs.length){fs.push(p[5]);if(p[6])fs.push(p[6])}
+ dc.innerHTML=`<div class="cc"><div class="sw"><div class="shots${fs.length>2?" many":""}">${fs.map((f,k)=>`<div class="sh" data-k="${k}">${IM(f,'class="bg" alt=""')}${IM(f,`class="fg" id="bp${k}" alt="${k?"":esc(p[1])}"`)}</div>`).join("")}</div>${fs.length>2?'<button class="sa l" data-s="-1" aria-label="Previous photo">‹</button><button class="sa r" data-s="1" aria-label="Next photo">›</button>':""}</div>
+ <div class="info"><div><p class="lb no">${t("number")} ${p[0]}</p><h2>${esc(p[1])}</h2></div>
+ <dl class="stats">${stats(p)}</dl>
+ <button class="big${on?" on":""}" data-p="${p[0]}">${on?t("added")+" ✓":t("add")}</button>${pn}</div></div>`;
+ if(!d.open)d.showModal();
+ fs.forEach((f,k)=>big(f,"bp"+k));
+}
+function sheet(){
+ const ns=pick.map(byN).filter(Boolean);
+ const body=t("msg")+"\n\n"+ns.map(p=>"No. "+p[0]+" "+p[1]+(+p[3]>0?" ("+p[3]+" cm)":"")).join("\n")+"\n\n"+t("msgEnd");
+ dc.dataset.n="";
+ dc.innerHTML=`<div class="sheet"><h2>${t("listH")}</h2><p class="no">${t("listP")}</p><textarea id="ta">${esc(body)}</textarea>
+ <div class="row lb"><a class="p" href="mailto:${MAIL}?subject=${encodeURIComponent(t("subj"))}&body=${encodeURIComponent(body)}" target="_blank" rel="noopener">${t("mail")}</a><a href="https://wa.me/${WA}?text=${encodeURIComponent(body)}" target="_blank" rel="noopener">${t("wa")}</a><button id="cp">${t("copy")}</button></div><p class="no" style="margin-top:14px">${MAIL} · WhatsApp +81 70-8510-1040</p></div>`;
+ if(!d.open)d.showModal();
+}
+const HI={};
+function big(id,el){const put=u=>{const i=document.getElementById(el);if(u&&i&&i.dataset.id===id){i.src=u;i.dataset.hi=1}};if(HI[id]){put(HI[id]);return}if(!window.google||!google.script)return;google.script.run.withSuccessHandler(u=>{if(u)HI[id]=u;put(u)}).apiPhoto(id)}
+function fill(){document.querySelectorAll("img[data-id]").forEach(i=>{if(!i.dataset.hi&&TH[i.dataset.id])i.src=TH[i.dataset.id]})}
+let LB=[],lk=0;const lb=$("#lb"),lbi=$("#lbi");
+function lbShow(){const f=LB[lk];lbi.dataset.id=f;delete lbi.dataset.hi;lbi.src=HI[f]||T(f);big(f,"lbi");$("#lbc").textContent=LB.length>1?(lk+1)+" / "+LB.length:"";lb.querySelectorAll(".sa").forEach(b=>b.hidden=LB.length<2)}
+function lbOpen(fs,k){LB=fs;lk=k;lbShow();if(!lb.open)lb.showModal()}
+function lbGo(n){if(LB.length<2)return;lk=(lk+n+LB.length)%LB.length;lbShow()}
+function setF(v){f=v;document.querySelectorAll(".nav button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===v));draw()}
+document.querySelector(".nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;setF(b.dataset.f);$("#board").scrollIntoView({behavior:"smooth"})});
+document.querySelector(".ctas").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;setF(b.dataset.go);$("#board").scrollIntoView({behavior:"smooth"})});
+document.querySelector(".tools").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b)return;chips[b.dataset.c]=!chips[b.dataset.c];b.setAttribute("aria-pressed",!!chips[b.dataset.c]);draw()});
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;L=b.dataset.l;document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",x===b));words();feat();draw();fill()});
+g.addEventListener("click",e=>{const pk=e.target.closest(".pick");if(pk){e.stopPropagation();toggle(pk.dataset.p);return}const c=e.target.closest(".card");if(c)card(c.dataset.n)});
+g.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.classList.contains("card"))card(e.target.dataset.n)});
+$("#stg").addEventListener("click",()=>{const n=$("#stg").dataset.n;if(n)card(n)});
+$("#ft").addEventListener("click",()=>card(FEAT));
+$("#ft").addEventListener("keydown",e=>{if(e.key==="Enter")card(FEAT)});
+$("#ft2").addEventListener("click",()=>card(FEAT2));
+$("#ft2").addEventListener("keydown",e=>{if(e.key==="Enter")card(FEAT2)});
+dc.addEventListener("click",e=>{const sa=e.target.closest("[data-s]");if(sa){const sh=dc.querySelector(".shots");sh.scrollBy({left:sa.dataset.s*sh.clientWidth*.5,behavior:"smooth"});return}const so=e.target.closest(".sh");if(so){lbOpen([...dc.querySelectorAll(".sh .fg")].map(i=>i.dataset.id),+so.dataset.k);return}const j=e.target.closest("[data-j]");if(j){card(j.dataset.j);return}const b=e.target.closest("[data-p]");if(b)toggle(b.dataset.p);if(e.target.id==="cp"){const ta=$("#ta");ta.select();try{navigator.clipboard.writeText(ta.value)}catch(x){document.execCommand("copy")}e.target.textContent=t("copied")}});
+document.addEventListener("keydown",e=>{if(!d.open||!dc.dataset.n)return;if(e.key==="ArrowRight"||e.key==="ArrowLeft"){const b=dc.querySelectorAll("[data-j]");if(b.length)card(b[e.key==="ArrowRight"?1:0].dataset.j)}});
+let sx=0;dc.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});
+dc.addEventListener("touchend",e=>{if(e.target.closest(".shots"))return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)<60)return;const b=dc.querySelectorAll("[data-j]");if(b.length)card(b[dx<0?1:0].dataset.j)});
+d.querySelector(".x").addEventListener("click",()=>d.close());
+lb.addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(b){lbGo(+b.dataset.g);return}lb.close()});
+let lx=0;lb.addEventListener("touchstart",e=>{lx=e.touches[0].clientX},{passive:true});
+lb.addEventListener("touchend",e=>{if(e.touches.length)return;const dx=e.changedTouches[0].clientX-lx;if(Math.abs(dx)>50)lbGo(dx<0?1:-1)});
+document.addEventListener("keydown",e=>{if(lb.open&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){e.stopImmediatePropagation();lbGo(e.key==="ArrowRight"?1:-1)}},true);
+d.addEventListener("click",e=>{if(e.target===d)d.close()});
+$("#dks").addEventListener("click",sheet);
+$("#dkc").addEventListener("click",()=>{pick=[];save();draw()});
+function apply(dt){const m=dt.main||{},pp=dt.people||{};
+ P=(m.order||[]).filter(n=>pp[n]).map(n=>{const x=pp[n],ph=x.ph||[];return [+n,x.nm,x.g,+x.h||0,x.l||"",ph[0]&&ph[0].f,ph[1]&&ph[1].f]}).filter(p=>p[5]);
+ S={};PH={};CR={};P.forEach(p=>{const x=pp[p[0]];S[p[0]]=[x.c,x.s,x.b,x.w,x.hp,x.hr,x.ey,x.t];PH[p[0]]=x.ph||[];(x.ph||[]).forEach(c=>{CR[c.f]=c})});
+ FEAT=+m.feat||0;FEAT2=+m.feat2||0;{const b=m.featP2||((m.featBy||{})[FEAT2])||{};FP2={en:b.en||(FEAT2===324?TX.en.featP:""),ja:b.ja||(FEAT2===324?TX.ja.featP:"")}}ROT=(m.cover||[]).map(Number);rot=ROT.map(byN).filter(Boolean);if(!rot.length)rot=P.slice(0,6);
+ if(m.featP){const x=+m.feat===324;TX.en.featP=m.featP.en||(x?TX.en.featP:"");TX.ja.featP=m.featP.ja||(x?TX.ja.featP:"")}}
+function preview(n){const p=byN(n);if(!p){$("#pv").innerHTML='<p>No. '+n+' not found</p>';document.body.classList.add("pv");return}
+ const fs=(PH[p[0]]||[]).map(x=>x.f);
+ $("#pv").innerHTML=`<div class="pi"><div><p class="lb">Rr.production's · Model page preview · No. ${p[0]}</p><h2>${esc(p[1])}</h2></div><dl class="stats">${stats(p)}</dl><p class="ft2">Not public yet. Photos ${fs.length}.</p></div><div class="pg ${fs.length<=4?"r1":"r2"}" style="grid-template-columns:repeat(${Math.min(Math.max(fs.length,1),4)},${fs.length<=2?"calc((100vh - 48px) * .75)":"minmax(0,1fr)"})">${fs.map((f,k)=>`<div>${IM(f,'alt=""')}<span>${k+1}</span></div>`).join("")}</div>`;
+ document.body.classList.add("pv");fs.forEach((f,k)=>{});
+ const ids=fs.slice();for(let i=0;i<ids.length;i+=12)google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill()}).apiModelThumbs(ids.slice(i,i+12))}
+function render(){words();hero();band();feat();draw();watch(document.querySelectorAll(".rv"))}
+function thumbs(){const ids=[];rot.concat(P).forEach(p=>{if(!ids.includes(p[5]))ids.push(p[5])});P.forEach(p=>{if(p[6]&&!ids.includes(p[6]))ids.push(p[6])});
+ const dr=$("#dr"),base="DRAFT · Rr only · not public";let left=0;dr.textContent=base+" · loading photos…";
+ for(let i=0;i<ids.length;i+=12){left++;google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill();if(--left===0)dr.textContent=base}).withFailureHandler(er=>{dr.textContent=base+" · photos failed: "+er.message+" (reload)"}).apiModelThumbs(ids.slice(i,i+12))}}
+if(!reduce)setInterval(()=>{if(!document.hidden)step()},5000);
+if(window.google&&google.script){
+ google.script.run.withSuccessHandler(dt=>{try{if(dt&&dt.main)apply(dt)}catch(x){$("#dr").textContent="Data error: "+x.message}
+  const go=pv=>{if(pv){preview(+pv);return}render();thumbs()};
+  try{google.script.url.getLocation(l=>go(null))}catch(x){go(null)}}).withFailureHandler(er=>{$("#dr").textContent="Data failed: "+er.message;render();thumbs()}).apiModelsData(false);
+}else render();
+}
+</script>
+</body>
+</html>
