@@ -166,7 +166,7 @@ footer{border-top:1px solid var(--line);padding:64px clamp(16px,4vw,48px) 96px}
 footer .in{max-width:1440px;margin:auto;display:flex;flex-wrap:wrap;gap:24px 64px;justify-content:space-between;align-items:end}
 footer h2{font:400 clamp(44px,7vw,104px)/.9 "Bodoni Moda",serif}
 footer p{color:var(--mute)}
-@media(max-width:900px){.hero{grid-template-columns:1fr;height:auto}.stage{height:70vh}.side{padding-top:28px}.seal{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{grid-template-columns:1fr 1fr;height:auto}.feat .fp{aspect-ratio:3/4;height:auto}.feat .ft{grid-column:1/-1}.cc{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:100%}.shots.many{grid-auto-columns:88%}.shots{grid-auto-columns:88%}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;height:auto}.stage{height:70vh}.side{padding-top:28px}.seal{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{grid-template-columns:1fr 1fr;height:auto}.feat .fp{aspect-ratio:3/4;height:auto}.feat .ft{grid-column:1/-1}.feat.alt{grid-template-columns:1fr 1fr}.cc{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:100%}.shots.many{grid-auto-columns:88%}.shots{grid-auto-columns:88%}}
 @media(max-width:600px){.dots{top:16px;bottom:auto}.top{gap:10px;flex-wrap:wrap}.nav{order:3;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}.side h1{font-size:72px}.count{width:100%;margin-left:0}}
 /* 本人に送るプレビュー（?page=models&preview=番号）＝その人の写真全部と数字だけを1画面に */
 #pv{display:none}
@@ -283,7 +283,9 @@ function hero(){const st=$("#stg");st.querySelectorAll(".sl").forEach(x=>x.remov
  $("#dots").innerHTML=rot.map((p,i)=>`<i class="${i===0?"on":""}"></i>`).join("");
  cap()}
 function cap(){const p=rot[ri];if(!p)return;$("#capn").textContent=p[1];$("#capi").textContent="No. "+p[0];$("#stg").dataset.n=p[0]}
+let heroT=0;const HOK=i=>rot[i]&&TH[rot[i][5]];
 function step(){const ims=[...$("#stg").querySelectorAll(".sl")].reverse(),ds=$("#dots").children;if(ims.length<2)return;
+ if(window.google&&google.script){if(!HOK(ri))return;if(!heroT){heroT=Date.now();ds[ri].classList.remove("on");void ds[ri].offsetWidth;ds[ri].classList.add("on");return}if(Date.now()-heroT<5000)return;let j=(ri+1)%ims.length;while(j!==ri&&!HOK(j))j=(j+1)%ims.length;if(j===ri)return;heroT=Date.now();ims[ri].classList.remove("on");ds[ri].classList.remove("on");ri=j;ims[ri].classList.add("on");void ds[ri].offsetWidth;ds[ri].classList.add("on");cap();return}
  ims[ri].classList.remove("on");ds[ri].classList.remove("on");ri=(ri+1)%ims.length;ims[ri].classList.add("on");void ds[ri].offsetWidth;ds[ri].classList.add("on");cap()}
 function band(){const one=P.map(p=>`<em>${esc(p[1])}</em>`).join("<span>✦</span>")+"<span>✦</span>";$("#band").innerHTML=one+one}
 function feat(){const p=byN(FEAT),q=byN(FEAT2)&&FEAT2!==FEAT?byN(FEAT2):null;$("#fsec").hidden=!p&&!q;$("#ft").hidden=!p;$("#ft2").hidden=!q;if(p)feat1($("#ft"),p,t("featP"));if(q)feat1($("#ft2"),q,FP2[L]||"")}
@@ -365,8 +367,9 @@ function preview(n){const p=byN(n);if(!p){$("#pv").innerHTML='<p>No. '+n+' not f
 function render(){words();hero();band();feat();draw();watch(document.querySelectorAll(".rv"))}
 function thumbs(){const ids=[];rot.concat(P).forEach(p=>{if(!ids.includes(p[5]))ids.push(p[5])});P.forEach(p=>{if(p[6]&&!ids.includes(p[6]))ids.push(p[6])});
  const dr=$("#dr"),base="DRAFT · Rr only · not public";let left=0;dr.textContent=base+" · loading photos…";
- for(let i=0;i<ids.length;i+=12){left++;google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill();if(--left===0)dr.textContent=base}).withFailureHandler(er=>{dr.textContent=base+" · photos failed: "+er.message+" (reload)"}).apiModelThumbs(ids.slice(i,i+12))}}
-if(!reduce)setInterval(()=>{if(!document.hidden)step()},5000);
+ const hn=Math.min(12,new Set(rot.map(p=>p[5])).size)||12,ch=[ids.slice(0,hn)];for(let i=hn;i<ids.length;i+=12)ch.push(ids.slice(i,i+12));
+ for(const c of ch){left++;google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill();if(--left===0)dr.textContent=base}).withFailureHandler(er=>{dr.textContent=base+" · photos failed: "+er.message+" (reload)"}).apiModelThumbs(c)}}
+if(!reduce)setInterval(()=>{if(!document.hidden)step()},(window.google&&google.script)?500:5000);
 if(window.google&&google.script){
  google.script.run.withSuccessHandler(dt=>{try{if(dt&&dt.main)apply(dt)}catch(x){$("#dr").textContent="Data error: "+x.message}
   const go=pv=>{if(pv){preview(+pv);return}render();thumbs()};
