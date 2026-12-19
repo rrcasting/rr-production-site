@@ -520,7 +520,7 @@ function doPost(e) {
     if (isJP) put('在留カード番号下4桁', 'JPN');   /* 列があれば */
     var notes = 'フォーム登録 / 表示言語: ' + (d.lang || '') + ' / 同意: ' + (d.consent ? 'yes' : 'no');
     if (sz.bad.length) notes += ' / 3サイズ入力値エラー（原文: ' + sz.bad.join(', ') + '）';
-    if (isMyNum) notes = MYNUM_FLAG + ' / ' + notes;
+    if (isMyNum) notes = MYNUM_FLAG + '（本人入力の交付日 ' + (d.cardIssued || '') + '）/ ' + notes;
     var shiNote = shiteiNote(d);
     if (shiNote) notes = shiNote + ' / ' + notes;
     if (isJP)    notes = '日本国籍・パスポートで確認 / ' + notes;
@@ -616,6 +616,12 @@ function validate(d) {
     }
   }
   var isMyNum = isTrue(d.cardMyNumber);
+  /* 特定在留カード（裏なし）は 2025/6/14 以降の交付だけ。交付日が無い・それより前＝ふつうのカードの誤選択（12/19 Nilupul） */
+  if (isMyNum && !isJP) {
+    var iss = String(d.cardIssued || '');
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(iss)) return 'missing card issue date (uncheck 特定在留カード and upload the back)';
+    if (iss < MYNUM_START) return 'card issued before 2025-06-14 is not a 特定在留カード: uncheck it and upload the back';
+  }
 
   /* 写真は別リクエストで1枚ずつ送るので、op:'register' のときは枚数だけ確かめる */
   if (d.op === 'register') {
@@ -660,6 +666,7 @@ function cleanSizes(d) {
 }
 
 /* 特定在留カードの誤選択を見つけるための目印（Notes の先頭と通知メール）。2025/6/14 より前に交付されたカードは特定在留カードではない */
+var MYNUM_START = '2025-06-14';   /* 特定在留カードの交付開始日 */
 var MYNUM_FLAG = '⚠️特定在留カード（表のみ）＝交付日を確認・2025/6/14 より前なら誤選択 → 裏面を依頼';
 
 /* ワーホリ・特定活動の指定書。'has'（staged か photoKinds に shiteisho がある）／'none'（photoKinds があり shiteisho が無い）／
@@ -1154,7 +1161,7 @@ function notifyNewRegistration(d, row, faceUrl) {
       isKids(d) ? '保護者　　　: ' + (d.guardianName || '') + '（' + jpRelation(d.guardianRelation) + '）／署名入力: ' + (d.guardianSign || '') : null,
       isKids(d) ? '付き添い　　: ' + jpAccompany(d.accompany) + '／親子で出られる: ' + jpParentAppear(d.parentAppear) : null,
       isKids(d) ? '子ども　　　: 身長 ' + (d.height || '') + 'cm／服 ' + (d.clothingSize || '') + '／' + kidInfo(d) : null,
-      isTrue(d.cardMyNumber) ? '在留カード　: ' + MYNUM_FLAG : null,
+      isTrue(d.cardMyNumber) ? '在留カード　: ' + MYNUM_FLAG + '（本人入力の交付日 ' + (d.cardIssued || '') + '）' : null,
       '3サイズ　　: ' + sizesLine(d),
       '最寄駅　　　: ' + (d.nearestStation || ''),
       '外見　　　　: ' + (jpLookName(d.appearance) || '（未選択）'),
