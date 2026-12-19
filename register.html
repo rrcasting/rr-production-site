@@ -240,6 +240,10 @@ form,.inapp,.notice,.comm{border-radius:0}
           <input type="checkbox" name="cardMyNumber" id="cardMyNumber" style="margin-top:3px;accent-color:var(--accent)">
           <span data-i18n="l_mynum">Only if your residence card and My Number card are ONE single card (特定在留カード — issued since June 2025). Most people do NOT have this. If you have a separate My Number card, leave this unchecked.</span>
         </label>
+        <div id="fMyNumDate" hidden style="margin-top:10px">
+          <label for="cardIssued" style="display:block;font-size:13px;color:var(--text);font-weight:600;margin-bottom:6px"><span data-i18n="l_mynum_date">Issue date printed on the FRONT of your card (交付年月日)</span> <span class="req">*</span></label>
+          <input type="date" name="cardIssued" id="cardIssued">
+        </div>
         <div class="hint" id="hMyNum" data-i18n="h_mynum" hidden>Please check: the front of a 特定在留カード shows an issue date of June 2025 or later. If your card was issued before that, uncheck this and upload the back. Send the FRONT only. Do not send the back — it shows your My Number.</div>
       </details>
       <div class="hint" id="fCard28" data-i18n="h_card_28">If you hold a Student or Dependent visa, the 28-hour weekly limit counts all of your work together. Staying within it is your responsibility — check that a shooting day will not take you over.</div>
@@ -675,6 +679,9 @@ sending:'Sending…',h_send_wait:'Uploading your photos. This can take up to 3 m
       e_img_type:"This image format can't be read on this device. Please choose a JPG or PNG photo, or take a screenshot of the photo and choose that.",
       e_img_read:"We couldn't open this photo. Please try again, or choose a different photo.",
       e_files_jp:"Please attach all three images: passport photo page, face photo, full body photo.",
+      l_mynum_date:"Issue date printed on the FRONT of your card (交付年月日)",
+      e_mynum_date:"Your card was issued before 14 June 2025, so it is a regular residence card, not a 特定在留カード. Please uncheck the 特定在留カード box and upload the BACK of your card.",
+      e_mynum_nodate:"Please enter the issue date printed on the front of your card (交付年月日). If you are not sure, uncheck the 特定在留カード box and upload the back of your card.",
       e_files_my:"Please attach all three images: residence card front, face photo, full body photo.",
       up_note:"Photos are uploaded as soon as you choose them and are used only for your registration (identity and work-permission check, casting profile). If you do not complete registration, they are deleted automatically within 24 hours.",
       st_up:"Uploading…",
@@ -786,6 +793,9 @@ sending:'Enviando…',h_send_wait:'Estamos subiendo tus fotos. Puede tardar hast
       e_img_type:"Este formato de imagen no se puede leer en este dispositivo. Elige una foto JPG o PNG, o haz una captura de pantalla de la foto y elígela.",
       e_img_read:"No pudimos abrir esta foto. Inténtalo de nuevo o elige otra foto.",
       e_files_jp:"Adjunta las tres imágenes: página con foto del pasaporte, foto de rostro y foto de cuerpo entero.",
+      l_mynum_date:"Fecha de emisión impresa en el FRENTE de tu tarjeta (交付年月日)",
+      e_mynum_date:"Tu tarjeta se emitió antes del 14 de junio de 2025, así que es una tarjeta de residencia normal, no una 特定在留カード. Desmarca la casilla 特定在留カード y sube el REVERSO de tu tarjeta.",
+      e_mynum_nodate:"Escribe la fecha de emisión impresa en el frente de tu tarjeta (交付年月日). Si no estás seguro/a, desmarca la casilla 特定在留カード y sube el reverso de tu tarjeta.",
       e_files_my:"Adjunta las tres imágenes: frente de la tarjeta de residencia, foto de rostro y foto de cuerpo entero.",
       up_note:"Las fotos se suben en cuanto las eliges y se usan solo para tu registro (verificación de identidad y permiso de trabajo, perfil de casting). Si no completas el registro, se eliminan automáticamente en un plazo de 24 horas.",
       st_up:"Subiendo…",
@@ -897,6 +907,9 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       e_img_type:"この端末ではこの画像形式を読み込めません。JPG か PNG の写真を選ぶか、写真のスクリーンショットを撮ってそれを選んでください。",
       e_img_read:"この写真を開けませんでした。もう一度選ぶか、別の写真を選んでください。",
       e_files_jp:"3枚すべてを添付してください：パスポートの顔写真ページ、顔写真、全身写真。",
+      l_mynum_date:"カード表面の交付年月日",
+      e_mynum_date:"交付年月日が2025年6月14日より前なので、このカードは特定在留カードではなく、ふつうの在留カードです。特定在留カードのチェックを外して、カードの裏面をアップしてください。",
+      e_mynum_nodate:"カード表面の交付年月日を入れてください。分からない場合は、特定在留カードのチェックを外して、裏面をアップしてください。",
       e_files_my:"3枚すべてを添付してください：在留カード表面、顔写真、全身写真。",
       up_note:"写真は選んだ時点で送信され、登録のため（本人確認・就労資格の確認・キャスティング用プロフィール）にだけ使います。登録を完了しなかった場合、24時間以内に自動で削除します。",
       st_up:"送信中…",
@@ -1230,6 +1243,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
   /* 日本国籍・特定在留カードで表示を切り替える。隠した欄は required を外す */
   var visaSel = document.getElementById('visa');
   var myNumCb = document.getElementById('cardMyNumber');
+  var MYNUM_START = '2025-06-14';   /* 特定在留カードの交付開始日。これより前の交付日＝ふつうの在留カード＝裏面が要る */
   function $(id){ return document.getElementById(id); }
   function applyVisa(){
     var jp = (visaSel.value === 'Japanese National');
@@ -1241,6 +1255,9 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     document.querySelector('[name=cardBack]').required = !(jp || my);
     $('fMyNum').hidden = jp;
     $('hMyNum').hidden = !my;
+    $('fMyNumDate').hidden = !my;   /* 特定在留カードは 2025/6/14 から。交付日で誤選択を止める（12/19 Nilupul の件） */
+    if (!my) $('cardIssued').value = '';
+    if (my) $('fMyNum').open = true;
     $('fCard28').hidden = jp;
     $('fPassport').hidden = !jp;   document.querySelector('[name=passport]').required = jp;
     /* 指定書：ワーホリ・特定活動のときだけ出して必須にする */
@@ -1320,6 +1337,12 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
 
     if (!isJP && (v === 'Student' || v === 'Dependent') && p !== 'Yes'){ fail(t('e_permit')); return; }
 
+    if (isMy){
+      var iss = $('cardIssued').value;
+      if (!iss){ fail(t('e_mynum_nodate')); return; }
+      if (iss < MYNUM_START){ fail(t('e_mynum_date')); return; }
+    }
+
     var idFront = isJP ? blobs.passport : blobs.cardFront;   /* 日本国籍はパスポートを front として送る */
     if (!idFront || (!isJP && !isMy && !blobs.cardBack) || !blobs.photoFace || !blobs.photoBody){ fail(t(isJP ? 'e_files_jp' : isMy ? 'e_files_my' : 'e_files')); return; }
     if (needShitei && !blobs.shiteisho){ fail(t('e_files_shitei')); return; }
@@ -1343,6 +1366,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     data.lang    = curLang;
     delete data.cardMyNumber;
     if (isMy) data.cardMyNumber = true;
+    if (!isMy) delete data.cardIssued;
     if (isJP){ data.visaExpiry = '2099-12-31'; data.permit = 'N/A'; }
     data.cardFront = idFront;
     if (!isJP && !isMy) data.cardBack = blobs.cardBack;
