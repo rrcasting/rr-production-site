@@ -709,6 +709,7 @@ sending:'Sending…',h_send_wait:'Uploading your photos. This can take up to 3 m
       consent_body:"Registration Terms: by registering, you agree to the Rr.production's Registration Terms (December 2026). In short: each project is a contract for services, not employment. We use your details and photos only to offer you projects and contact you, propose you to productions as a candidate, pay you, check your residence status, prepare documents required by law and keep a record of your participation. Your photos and profile may be shown to productions at the candidate stage, before selection. Your residence card images are deleted once checked, and you can ask us to delete your registration at any time — just message us. If you choose an appearance type, we record it solely to match the casting requirements of productions. On set, you follow the production's instructions and keep the project confidential: no photos or videos on set, no social media posts about the shoot, and no sharing of project, brand or cast names unless the production allows it. <a href='terms.html?lang=en' target='_blank' rel='noopener'>Read the full terms</a>",
       consent:"I am 18 or over, the information above is accurate, and I agree to the Rr.production's Registration Terms (December 2026) and the use of my information described above.",
       submit:'Submit registration',
+      e_wa_cc:'Please check your WhatsApp number. It looks like your Japanese number with a different country code, so we changed it to {n} (Japan +81). If your WhatsApp really uses another number, change it and press "Submit registration" again.',
       e_age:'You must be 18 or over to register. This is a production requirement with no exceptions.',
       e_files:'Please attach all four images: residence card front, residence card back, face photo, full body photo.',
       e_permit:'Student and Dependent visas require the Permission to Engage in Activity Other Than That Permitted (資格外活動許可). We cannot register you without it.',
@@ -823,6 +824,7 @@ sending:'Enviando…',h_send_wait:'Estamos subiendo tus fotos. Puede tardar hast
       consent_body:"Términos de Registro: al registrarte, aceptas los Términos de Registro de Rr.production's (diciembre de 2026). En resumen: cada proyecto es un contrato de prestación de servicios, no un empleo. Usamos tus datos y fotos solo para ofrecerte proyectos y contactarte, proponerte a las producciones como candidato/a, pagarte, verificar tu estatus de residencia, preparar los documentos que exige la ley y llevar un registro de tu participación. Tus fotos y tu perfil pueden mostrarse a las producciones en la etapa de candidatos, antes de la selección. Las imágenes de tu tarjeta de residencia se eliminan una vez verificadas, y puedes pedir que eliminemos tu registro en cualquier momento — solo escríbenos. Si eliges un tipo de apariencia, lo registramos únicamente para responder a los requisitos de casting de las producciones. En el set, sigues las indicaciones de la producción y mantienes la confidencialidad del proyecto: no tomar fotos ni videos en el set, no publicar sobre el rodaje en redes sociales y no compartir nombres del proyecto, marcas o elenco salvo que la producción lo permita. <a href='terms.html?lang=es' target='_blank' rel='noopener'>Leer los términos completos</a>",
       consent:"Tengo 18 años o más, la información es correcta y acepto los Términos de Registro de Rr.production's (diciembre de 2026) y el uso de mis datos descrito arriba.",
       submit:'Enviar registro',
+      e_wa_cc:'Revisa tu número de WhatsApp. Parece tu número japonés con el código de otro país, así que lo cambiamos a {n} (Japón +81). Si tu WhatsApp de verdad usa otro número, cámbialo y pulsa «Enviar registro» otra vez.',
       e_age:'Debes tener 18 años o más para registrarte. Es un requisito de producción, sin excepciones.',
       e_files:'Adjunta las cuatro imágenes: frente y reverso de la tarjeta de residencia, foto de rostro y foto de cuerpo entero.',
       e_permit:'Las visas de estudiante y de dependiente requieren el Permiso para Realizar Actividades No Autorizadas (資格外活動許可). Sin él no podemos registrarte.',
@@ -937,6 +939,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       consent_body:"登録規約：登録すると、Rr.production's 登録規約（2026年12月版）に同意したことになります。要点：案件ごとの業務委託で、雇用ではありません。いただいた情報と写真は、案件の紹介と連絡・制作側への候補としての提案・報酬の支払い・在留資格の確認・法律で求められる書類の作成・参加の記録のためだけに使います。写真とプロフィールは、選考の前の候補の段階から制作側に見せることがあります。在留カードの画像は確認後に削除し、登録はいつでも削除を求められます（メッセージをお送りください）。外見の系統を選択された場合は、制作側のキャスティング要件との照合のみに使用します。現場では制作側の指示に従い、案件の秘密を守ります（現場での写真・動画の撮影、撮影についての SNS 投稿、作品名・ブランド名・出演者名の口外は、制作側の許可がない限り禁止）。<a href='terms.html?lang=ja' target='_blank' rel='noopener'>規約の全文を読む</a>",
       consent:"18歳以上であること・記入内容に相違ないことを確認し、Rr.production's 登録規約（2026年12月版）と上記の個人情報の利用に同意します。",
       submit:'登録を送信',
+      e_wa_cc:'WhatsApp の番号を確かめてください。日本の電話番号に別の国の番号が付いた形だったため、{n}（日本 +81）に直しました。WhatsApp が本当に別の番号なら、直してからもう一度「登録を送信」を押してください。',
       e_age:'登録は18歳以上に限ります。制作側の要件のため例外はありません。',
       e_files:'4枚すべてを添付してください：在留カード表面・裏面、顔写真、全身写真。',
       e_permit:'留学・家族滞在の方は資格外活動許可が必要です。ない場合は登録できません。',
@@ -1514,10 +1517,25 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     donep.classList.add('show');
   }
 
+  var waSeen = {};
+  function waSuggest(wa, jp){
+    var d = String(wa || '').replace(/\D/g, ''), j = String(jp || '').replace(/\D/g, '');
+    var jn = /^0[1-9]\d{8,9}$/.test(j) ? j.slice(1) : '';
+    if (/^0[789]0\d{8}$/.test(d)) return '+81' + d.slice(1);
+    if (/^810[789]0\d{8}$/.test(d)) return '+81' + d.slice(3);
+    if (jn && d !== '81' + jn && d.length > jn.length && d.length <= jn.length + 3 && d.slice(-jn.length) === jn) return '+81' + jn;
+    return '';
+  }
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     gerr.classList.remove('show'); gerr.textContent = '';
     if (!form.checkValidity()){ form.reportValidity(); return; }
+    var waFix = waSuggest(form.whatsapp.value, form.jpPhone.value);
+    if (waFix && !waSeen[form.whatsapp.value]){
+      waSeen[form.whatsapp.value] = 1;
+      form.whatsapp.value = waFix;
+      fail(t('e_wa_cc').replace('{n}', waFix)); form.whatsapp.focus(); return;
+    }
 
     var age = ageFrom(form.dob.value);
     if (age === null || age < 0 || age >= 18){ fail(t('e_age')); return; }

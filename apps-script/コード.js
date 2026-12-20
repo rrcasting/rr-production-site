@@ -1143,6 +1143,17 @@ function jpLookName(v) {
   return m[k] || '';
 }
 
+/* WhatsApp の国番号と番号の形が合わない時の注意（12/20・例 +380 のあとに日本の 80… が続く）。
+   フォーム側で一度 +81 に直して止めるが、本人がそのまま送り直した時・古い画面から来た時にメールで気づけるように。
+   値は書き換えない（本当に海外の番号の人がいるため）。 */
+function waCcWarn(d) {
+  var w = String(d.whatsapp || '').replace(/\D/g, ''), j = String(d.jpPhone || '').replace(/\D/g, '');
+  var jn = /^0[1-9]\d{8,9}$/.test(j) ? j.slice(1) : '';
+  var bad = /^0[789]0\d{8}$/.test(w) || /^810[789]0\d{8}$/.test(w) ||
+            (jn && w !== '81' + jn && w.length > jn.length && w.length <= jn.length + 3 && w.slice(-jn.length) === jn);
+  return bad ? '⚠ WhatsApp　: 国番号と番号の形が合わない（日本の番号なら +81' + (jn || w.replace(/^(81)?0/, '')) + '）→ Tracker の WhatsApp # を確かめる' : null;
+}
+
 function notifyNewRegistration(d, row, faceUrl) {
   try {
     var subject = (isKids(d) ? '【新規登録・子ども】' : '【新規登録】') + (d.fullName || '') + '（' + (d.nationality || '') + '／' + (d.visa || '') + '）';
@@ -1166,6 +1177,7 @@ function notifyNewRegistration(d, row, faceUrl) {
       '最寄駅　　　: ' + (d.nearestStation || ''),
       '外見　　　　: ' + (jpLookName(d.appearance) || '（未選択）'),
       'WhatsApp　　: ' + (d.whatsapp || ''),
+      waCcWarn(d),
       '日本の電話　: ' + (d.jpPhone || ''),
       '言語　　　　: ' + (d.languages || ''),
       '経験　　　　: ' + (d.actingExp || '') + (d.expDetail ? ' / ' + d.expDetail : ''),
