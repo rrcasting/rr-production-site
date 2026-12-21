@@ -248,6 +248,9 @@ const WA="817085101040",MAIL="rcomp.productions@gmail.com";
 const TH={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const T=id=>TH[id]||BL;
 let f="all",L="en",pick=[],chips={},shown=[],ri=0;
+/* 共有リンク：?lang=ja&g=F&pick=353,307,195 で、その状態で開く（付けない時は今のまま） */
+const Q=new URLSearchParams(location.search),UP=(Q.get("pick")||"").split(",").map(x=>+x).filter(x=>x>0);let QD=0;
+if(Q.get("lang")==="ja")L="ja";if(Q.get("g")==="F"||Q.get("g")==="M")f=Q.get("g");
 try{pick=JSON.parse(localStorage.getItem("rrPick")||"[]")}catch(e){}
 const $=s=>document.querySelector(s),g=$("#g"),d=$("#d"),dc=$("#dc");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -270,7 +273,8 @@ function ok(p){const z=S[p[0]]||[];
  if(chips.notat&&z[7]!==0)return false;
  return true}
 function draw(){
- shown=P.filter(ok).sort((a,b)=>((b[0]===FEAT)*2+(b[0]===FEAT2))-((a[0]===FEAT)*2+(a[0]===FEAT2)));
+ const up=n=>{const i=UP.indexOf(n);return i<0?1e9:i};
+ shown=P.filter(ok).sort((a,b)=>(up(a[0])-up(b[0]))||(((b[0]===FEAT)*2+(b[0]===FEAT2))-((a[0]===FEAT)*2+(a[0]===FEAT2))));
  $("#ct").textContent=t("n")(shown.length);
  g.innerHTML=shown.length?shown.map((p,i)=>{const z=S[p[0]]||[],on=pick.includes(p[0]);return `<article class="card" data-n="${p[0]}" tabindex="0" style="transition-delay:${(i%4)*90}ms">
  <div class="ph">${IM(p[5],`alt="${esc(p[1])}"`)}${p[6]?IM(p[6],`class="b" alt=""`):""}<span class="v lb">${t("view")} →</span></div>
@@ -369,7 +373,9 @@ function preview(n){const p=byN(n);if(!p){$("#pv").innerHTML='<p>No. '+n+' not f
  $("#pv").innerHTML=`<div class="pi"><div><p class="lb">Rr.production's · Model page preview · No. ${p[0]}</p><h2>${esc(p[1])}</h2></div><dl class="stats">${stats(p)}</dl><p class="ft2">Not public yet. Photos ${fs.length}.</p></div><div class="pg ${fs.length<=4?"r1":"r2"}" style="grid-template-columns:repeat(${Math.min(Math.max(fs.length,1),4)},${fs.length<=2?"calc((100vh - 48px) * .75)":"minmax(0,1fr)"})">${fs.map((f,k)=>`<div>${IM(f,'alt=""')}<span>${k+1}</span></div>`).join("")}</div>`;
  document.body.classList.add("pv");fs.forEach((f,k)=>{});
  const ids=fs.slice();for(let i=0;i<ids.length;i+=12)google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill()}).apiModelThumbs(ids.slice(i,i+12))}
-function render(){words();hero();band();feat();draw();watch(document.querySelectorAll(".rv"))}
+function render(){words();hero();band();feat();draw();watch(document.querySelectorAll(".rv"));
+ if(!QD){QD=1;document.querySelectorAll(".lang button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.l===L));document.querySelectorAll(".nav button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.f===f));
+  if(UP.length||Q.get("g"))setTimeout(()=>$("#board").scrollIntoView({behavior:"auto"}),300)}}
 function thumbs(){const ids=[];rot.concat(P).forEach(p=>{if(!ids.includes(p[5]))ids.push(p[5])});P.forEach(p=>{if(p[6]&&!ids.includes(p[6]))ids.push(p[6])});
  const dr=$("#dr"),base="DRAFT · Rr only · not public";let left=0;dr.textContent=base+" · loading photos…";
  const hn=Math.min(12,new Set(rot.map(p=>p[5])).size)||12,ch=[ids.slice(0,hn)];for(let i=hn;i<ids.length;i+=12)ch.push(ids.slice(i,i+12));
