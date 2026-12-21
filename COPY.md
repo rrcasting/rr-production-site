@@ -224,7 +224,7 @@ JA: 未経験歓迎 ／ 選考制（信頼性を重視） ／ 登録無料（費
 
 \*\*注記\*\*: ご参加をご希望の方（タレント）のお問い合わせはこちらではなく、登録フォームからお願いいたします。「登録フォーム」は `register.html` へのリンク。
 
-\*\*リンク先\*\*: ナビ（デスクトップ・モバイル）の「制作会社の方へ」・ヒーローの枠線ボタン・フッターナビは、すべて `productions.html`（見た目はほかの項目と同じ。強調しない）。`productions.html` の title は「制作会社の方へ｜外国人キャスティング Rr.production's」、canonical は `https://rrcasting.github.io/rr-production-site/productions.html`、noindex は付けない、言語切替ボタンは置かない（常に日本語）
+\*\*リンク先\*\*: ナビ（デスクトップ・モバイル）の「制作会社の方へ」・ヒーローの枠線ボタン・フッターナビは、すべて `productions.html`（見た目はほかの項目と同じ。強調しない）。`productions.html` の title は「制作会社の方へ｜外国人キャスティング Rr.production's」、canonical は `https://rrcasting.jp/productions.html`、noindex は付けない、言語切替ボタンは置かない（常に日本語）
 
 
 
