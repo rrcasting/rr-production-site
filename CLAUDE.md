@@ -6,9 +6,9 @@ Rr.production's SNS運用ルール
 外国人向けのエキストラ募集を増やす
 
 固定リンク：
-サイト：https://rrcasting.github.io/rr-production-site/
+サイト：https://rrcasting.jp/
 
-登録フォーム：https://rrcasting.github.io/rr-production-site/register.html
+登録フォーム：https://rrcasting.jp/register.html
 
 WhatsApp：https://wa.me/817085101040
 
