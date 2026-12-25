@@ -35,10 +35,59 @@ var BANNED_VISA = ['Tourist','Temporary Visitor','短期滞在','観光'];
 /* ポートフォリオの上限（Base64前の実バイト目安）。クライアント側でも8MBで弾いている */
 var PF_MAX_BYTES = 9 * 1024 * 1024;
 
+/* ================= 守り（v1.23・2026-12-25 の安全点検で足した） ================= */
+var IMG_MAX_BYTES    = 14 * 1024 * 1024;   /* 1枚の上限。フォーム側の上限 12MB より少し大きくしておく */
+var CELL_MAX_CHARS   = 2000;               /* 1つの欄に書く最大の文字数 */
+var REG_MAX_PER_HOUR = 60;                 /* 1時間に受ける登録の上限（いたずらの大量送信よけ） */
+
+/* 応募者が入れた文字を、式として動かない形にしてからシートに書く。
+   シートは = などで始まる文字を式として扱うため。
+   電話など TEXT_COLS は +81… で始まるので、= だけを止める。 */
+function safeCell(name, val) {
+  if (typeof val === 'number' || typeof val === 'boolean') return val;
+  var s = String(val).slice(0, CELL_MAX_CHARS);
+  var bad = TEXT_COLS.indexOf(name) >= 0 ? /^\s*=/ : /^\s*[=+\-@]/;
+  return bad.test(s) ? "'" + s : s;
+}
+
+/* 写真の送り先の行が、本当にその登録の行かを確かめる。
+   ①submissionId の控えがあれば行番号が同じこと ②行の Full Name が base の名前と同じこと
+   ③控えが消えている時は、base の日付が2日以内であること。
+   行の並べ替えなどで番号がずれた時は書かない。 */
+function photoRowOk(d, sh, H, row, base) {
+  if (row !== Math.floor(row) || row < 1 || row > sh.getLastRow()) return false;
+  var m = String(base || '').match(/^(\d{4})(\d{2})(\d{2})-\d{6}_(.*)$/);
+  if (!m || H['Full Name'] == null) return false;
+  var sid = cleanSid(d.submissionId), rec = null;
+  if (sid) { try { rec = JSON.parse(CacheService.getScriptCache().get('sub_' + sid) || 'null'); } catch (e) { rec = null; } }
+  if (rec && rec.row) {
+    if (Number(rec.row) !== row || rec.base !== String(d.base || '')) return false;
+  } else {
+    var sent = new Date(m[1] + '-' + m[2] + '-' + m[3] + 'T00:00:00+09:00').getTime();
+    var gap = new Date().getTime() - sent;
+    if (!(gap >= -3600000 && gap < 2 * 86400000)) return false;
+  }
+  var nm = String(sh.getRange(row, H['Full Name'] + 1).getValue());
+  return baseName(nm).trim() === m[4].trim();
+}
+function baseName(v) { return String(v || 'unknown').replace(/[^\w぀-ヿ一-龯 -]/g, '').slice(0, 40); }
+
+/* 1時間の登録数。上限を超えたら true。最初に超えた時だけメールで知らせる */
+function tooManyRegs() {
+  try {
+    var c = CacheService.getScriptCache();
+    var key = 'regs_' + Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMddHH');
+    var n = Number(c.get(key) || 0) + 1;
+    c.put(key, String(n), 3700);
+    if (n === REG_MAX_PER_HOUR + 1) MailApp.sendEmail(NOTIFY_TO, '【注意】登録フォームに大量の送信', '1時間に ' + REG_MAX_PER_HOUR + ' 件を超えたので、この1時間は新しい登録を止めています。');
+    return n > REG_MAX_PER_HOUR;
+  } catch (e) { return false; }
+}
+
 /* ================= 入口 ================= */
 
 function doGet() {
-  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.20', portfolio: true, extras: 2, notify: true, kids: true });}
+  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.23', portfolio: true, extras: 2, notify: true, kids: true });}
 
 /* 写真の種類 → 保存先フォルダと Tracker の列 */
 var PHOTO_MAP = {
@@ -70,6 +119,7 @@ function handlePhoto(d) {
 
   var ctx = openTracker(), sh = ctx.sheet, H = ctx.headers;
   var base = String(d.base || 'photo').replace(/[^\w\- ぀-ヿ一-龯]/g, '').slice(0, 60);
+  if (!photoRowOk(d, sh, H, row, base)) return json({ success:false, error:'row does not match' });
   var url;
   if (d.kind === 'portfolio') {
     url = savePortfolio({ dataUrl: d.dataUrl }, base);
@@ -430,6 +480,7 @@ function doPost(e) {
       }
       cache.put('sub_' + sid, 'pending', 21600);   /* 6時間。行ができたら row/base に書き換える */
     }
+    if (tooManyRegs()) { if (sid) cache.remove('sub_' + sid); return json({ success:false, error:'busy, please retry later' }); }
     var t0 = new Date().getTime();
     var isJP    = (d.visa === 'Japanese National');
     var isMyNum = isTrue(d.cardMyNumber);
@@ -439,7 +490,7 @@ function doPost(e) {
     var sh   = ctx.sheet, H = ctx.headers, hRow = ctx.headerRow;
     var row  = firstEmptyRow(sh, H, hRow);
     var stamp = Utilities.formatDate(new Date(), 'Asia/Tokyo', 'yyyyMMdd-HHmmss');
-    var safe  = String(d.fullName || 'unknown').replace(/[^\w぀-ヿ一-龯 -]/g, '').slice(0, 40);
+    var safe  = baseName(d.fullName);
     var base  = stamp + '_' + safe;
 
     /* 写真は別リクエストで1枚ずつ受け取る（op:'photo'）。ここでは保存しない */
@@ -464,7 +515,7 @@ function doPost(e) {
       if (H[name] == null || val === '' || val == null) return;
       var idx = H[name];
       if (idx >= width) return;
-      rowVals[idx] = val;
+      rowVals[idx] = safeCell(name, val);
       if (TEXT_COLS.indexOf(name) >= 0) rowFmt[idx] = '@';
       touched = true;
     };
@@ -851,6 +902,9 @@ function saveImage(o, folderId, filename) {
   var parts = String(o.dataUrl).split(',');
   if (parts.length < 2) return '';
   var type = (parts[0].match(/data:([^;]+);/) || [])[1] || 'image/jpeg';
+  var isPf = /_portfolio\.pdf$/.test(filename);
+  if (!(isPf && type === 'application/pdf') && !/^image\/(jpeg|png|webp|heic|heif|gif)$/i.test(type)) return '';   /* 画像と PDF だけ */
+  if (parts[1].length * 0.75 > IMG_MAX_BYTES) return '';
   if (type === 'image/png') filename = String(filename).replace(/\.jpg$/i, '.png');   /* 中身が PNG なら拡張子も PNG */
   var blob = Utilities.newBlob(Utilities.base64Decode(parts[1]), type, filename);
   return DriveApp.getFolderById(folderId).createFile(blob).getUrl();
