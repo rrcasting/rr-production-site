@@ -87,7 +87,7 @@ function tooManyRegs() {
 /* ================= 入口 ================= */
 
 function doGet() {
-  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.23', portfolio: true, extras: 2, notify: true, kids: true });}
+  return json({ success: true, service: "Rr.production's registration endpoint", version: '1.24', portfolio: true, extras: 2, notify: true, kids: true });}
 
 /* 写真の種類 → 保存先フォルダと Tracker の列 */
 var PHOTO_MAP = {
@@ -584,6 +584,7 @@ function doPost(e) {
       put('子どもの情報',    kidInfo(d));
     }
     put('規約同意',            termsCell(d));   /* 列は addTermsCol() で作る。無い間は書かずに飛ばす */
+    put('コミュニティ希望',     communityCell(d));   /* 列は addCommunityCols() で作る。無い間は書かずに飛ばす */
     put('Notes',              notes);
 
     if (touched) {
@@ -759,6 +760,27 @@ function termsCell(d) {
 function termsMailText(d) {
   var v = String(d.termsVersion || '').trim();
   return v ? v + ' に同意' : '旧フォームのため規約の同意なし（参加が決まった時に知らせる）';
+}
+
+/* WhatsApp コミュニティの希望（v1.24・2026-12）。大人のフォームだけが community を送る。
+   古い画面（キャッシュ）・子ども用は空欄のまま＝登録完了の文は今までどおり。登録は止めない */
+function communityCell(d) {
+  if (isKids(d)) return '';
+  return d.community === 'Yes' ? 'はい' : d.community === 'No' ? 'いいえ' : '';
+}
+
+/* 手で1回だけ実行：Tracker に「コミュニティ希望」「コミュニティ追加日」の2列が無ければ、いちばん右に足す。何度実行しても同じ */
+function addCommunityCols() {
+  var ctx = openTracker(), sh = ctx.sheet, H = ctx.headers, hRow = ctx.headerRow, made = [];
+  ['コミュニティ希望','コミュニティ追加日'].forEach(function (name) {
+    if (H[name] != null) return;
+    var col = sh.getLastColumn() + 1;
+    if (col > sh.getMaxColumns()) sh.insertColumnAfter(sh.getMaxColumns());
+    sh.getRange(hRow, col).setValue(name).setFontWeight('bold');
+    H[name] = col - 1;
+    made.push(name + '＝列 ' + col);
+  });
+  return made.length ? '作りました：' + made.join('／') : '2列とも既にあります';
 }
 
 /* 手で1回だけ実行：Tracker に「規約同意」列が無ければ、いちばん右の列のさらに右に1列足す
@@ -1222,6 +1244,7 @@ function notifyNewRegistration(d, row, faceUrl) {
                           : (d.visa || '') + '（期限 ' + (d.visaExpiry || '') + '／資格外活動許可 ' + (d.permit || '') + '）'),
       shiteiMailLine(d),
       '規約　　　　: ' + termsMailText(d),
+      isKids(d) ? null : 'コミュニティ: ' + (communityCell(d) || '（答えなし・古い画面）'),
       isKids(d) ? '未成年　　　: ' + minorLabel(d) : null,
       isKids(d) ? '保護者　　　: ' + (d.guardianName || '') + '（' + jpRelation(d.guardianRelation) + '）／署名入力: ' + (d.guardianSign || '') : null,
       isKids(d) ? '付き添い　　: ' + jpAccompany(d.accompany) + '／親子で出られる: ' + jpParentAppear(d.parentAppear) : null,
