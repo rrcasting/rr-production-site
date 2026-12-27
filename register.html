@@ -4,8 +4,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Rr.production's — Foreign Extras casting registration. Film & TV in Japan.">
-<title>Rr.production's — Register / Extras Casting</title>
+<meta name="description" content="Register once as a foreign extra, model or actor for films, TV dramas and commercials in Japan. No experience needed, free to register. Registro en español disponible.">
+<link rel="canonical" href="https://rrcasting.jp/register.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Rr.production's">
+<meta property="og:title" content="Register as a foreign extra in Japan / Registro de extras">
+<meta property="og:description" content="Register once as a foreign extra, model or actor for films, TV dramas and commercials in Japan. No experience needed, free to register. Registro en español disponible.">
+<meta property="og:url" content="https://rrcasting.jp/register.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://rrcasting.jp/assets/cast/cast_member1.jpeg">
+<meta property="og:image:alt" content="Rr.production&#39;s cast on set">
+<meta name="twitter:card" content="summary_large_image">
+<title>Register as a Foreign Extra, Model or Actor in Japan | Rr.production's</title>
 <style>
   :root{
     --bg:#0a0a0a; --panel:#141414; --panel-2:#1c1c1c; --line:#2a2a2a;
@@ -955,6 +965,17 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
   var INAPP_RE = /Instagram|FBAN|FBAV|FB_IAB|Messenger|Line\/|musical_ly|BytedanceWebview/i;
   function isInApp(ua){ return INAPP_RE.test(ua || ''); }
   var IN_APP = isInApp(navigator.userAgent);
+  /* 「どこで知った」が未記入の時の推定。?src=ig / fb / wa → 参照元 → アプリ内ブラウザの順。分からなければ空（サーバーが Website と書く） */
+  function guessSource(ua, ref, qs){
+    var m = /[?&]src=(ig|fb|wa)(?:&|$)/.exec(qs || '');
+    if (m) return { ig:'Instagram', fb:'Facebook', wa:'WhatsApp Community' }[m[1]];
+    var h = ((/^https?:\/\/([^\/]+)/i.exec(ref || '') || [])[1] || '').toLowerCase();
+    if (/(^|\.)instagram\.com$/.test(h)) return 'Instagram';
+    if (/(^|\.)(facebook\.com|fb\.com)$/.test(h)) return 'Facebook';
+    if (/Instagram/i.test(ua || '')) return 'Instagram';
+    if (/FBAN|FBAV/.test(ua || '')) return 'Facebook';
+    return '';
+  }
   function applyInApp(ua){ document.getElementById('inapp').hidden = !isInApp(ua); }
   applyInApp(navigator.userAgent);
   document.getElementById('inappX').addEventListener('click', function(){ document.getElementById('inapp').hidden = true; });
@@ -1377,6 +1398,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       if (['cardFront','cardBack','passport','shiteisho','photoFace','photoBody','portfolio',
            'photoExtra1','photoExtra2'].indexOf(key) < 0) data[key] = val;
     });
+    if (!data.source) data.source = guessSource(navigator.userAgent, document.referrer, location.search);   /* 「どこで知った」が空の時だけ。本人の答えは変えない */
     for (var sk2 in sizes){ if (sizes[sk2] !== '') data[sk2] = sizes[sk2]; else delete data[sk2]; }
     data.age     = age;
     data.consent = form.consent.checked;
