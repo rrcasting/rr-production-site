@@ -188,6 +188,10 @@ JA: 未経験歓迎 ／ 選考制（信頼性を重視） ／ 登録無料（費
 
 
 
+\## 4-M. トップのモデル欄（2026-12-29 Richard 決定）
+
+\- 写真は、モデルのページに公開中の人から、開くたびにランダムで3人（名前つき）。モデルのページに載る OK＝トップに出る OK と同じ扱い。手で写真を選ばない。公開をやめた人は自動で出なくなる。
+
 \## 5-EN. For productions（英語版・2026-12-29）
 
 \- `productions-en.html`。EN・ES で見ている人の「For Productions／Para productoras」はここへ、JA は `productions.html` へ（index.html の setLang がリンク先を切り替える）。
