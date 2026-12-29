@@ -188,6 +188,16 @@ JA: 未経験歓迎 ／ 選考制（信頼性を重視） ／ 登録無料（費
 
 
 
+\## 5-EN. For productions（英語版・2026-12-29）
+
+\- `productions-en.html`。EN・ES で見ている人の「For Productions／Para productoras」はここへ、JA は `productions.html` へ（index.html の setLang がリンク先を切り替える）。
+
+\- 書いてよい範囲は日本語版と同じ。片方を直したら、もう片方も同じ日に直す（数字の帯・質問・見積の5つ・作品）。
+
+\- 数字の帯は2ページともある。数字の決まりは index.html と同じ。
+
+\- `index.html?lang=ja`／`?lang=es`／`?lang=en` で言語を指定して開ける。
+
 \## 5. 制作会社の方へ（\*\*日本語のみ\*\*・Richard 決定 2026-09-20。言語切替に関係なく常に日本語で表示。2026-10-26 から別ページ `productions.html` に移した。index.html には区画を置かない）
 
 
