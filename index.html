@@ -407,27 +407,21 @@ html[lang=ja] .btn-primary,html[lang=ja] .btn-secondary,html[lang=ja] .btn-navy{
 .mobile-nav{background:rgba(12,12,12,.97);border:1px solid var(--rule);border-radius:0;margin-top:0}
 .mobile-nav a{color:var(--dim);border-color:var(--rule)}
 #sticky-cta{background:rgba(12,12,12,.92);border-color:var(--rule)}
-/* 表紙：左＝入れ替わる写真・右＝文字 */
-.hero{padding:0;margin-top:64px;height:min(88vh,840px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);background:#000;overflow:hidden}
-.stage{position:relative;overflow:hidden;background:#000}
-.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:0;transform:scale(1.1);transition:opacity 1.4s ease,transform 7s ease-out}
-.stage img.on{opacity:1;transform:scale(1)}
-.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.85)),linear-gradient(0deg,rgba(0,0,0,.65),rgba(0,0,0,0) 38%)}
-.cap{position:absolute;left:clamp(16px,3vw,40px);bottom:clamp(20px,4vh,40px);z-index:2;display:flex;align-items:baseline;gap:14px}
-.cap b{font:italic 400 clamp(30px,3.4vw,50px)/1 'Bodoni Moda',serif}
-.cap span{color:var(--dim);font-size:13px}
-.dots{position:absolute;right:clamp(16px,3vw,40px);bottom:clamp(26px,4vh,46px);z-index:2;display:flex;gap:6px}
-.dots i{display:block;width:22px;height:2px;background:rgba(255,255,255,.25);overflow:hidden;position:relative}
-.dots i.on:after{content:"";position:absolute;inset:0;background:#fff;animation:bar 5s linear forwards}
-@keyframes bar{from{transform:translateX(-100%)}to{transform:none}}
-.side{position:relative;display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(24px,4.5vw,64px)}
-.hero h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(44px,5vw,78px);line-height:.98;letter-spacing:-.02em;color:var(--paper);text-wrap:balance}
+/* 表紙：画面いっぱいの1枚（イメージ画像）・左に文字。スマホは画像が上・文字が下（2026-12-29） */
+.hero{padding:0;margin-top:64px;height:min(92vh,900px);min-height:640px;background:#000;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden;background:#000}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 62%}
+@media(min-width:861px) and (max-width:1100px){.stage img{object-position:22% 62%}}
+.stage:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%)}
+.concept{position:absolute;right:clamp(16px,2vw,28px);bottom:14px;z-index:2;margin:0;font-size:11px;color:var(--dim)}
+.side{position:relative;z-index:2;box-sizing:border-box;height:100%;width:min(47%,680px);display:flex;flex-direction:column;justify-content:center;gap:24px;padding:clamp(24px,4.5vw,64px)}
+.hero h1{font-family:'Bodoni Moda',serif;font-weight:400;font-size:clamp(40px,4.3vw,70px);max-width:8em;line-height:.98;letter-spacing:-.02em;color:var(--paper);text-wrap:balance}
 .hero h1 em{font-style:italic}
 html[lang=ja] .hero h1{font-family:var(--font-jp);font-weight:500;font-size:clamp(30px,3.4vw,50px);line-height:1.35}
 html[lang=ja] .hero h1 em{font-style:normal;font-family:'Noto Sans JP',sans-serif;border-bottom:1px solid var(--paper)}
 .hero-sub{font-size:15px;max-width:44ch}
 .hero .btn-row{justify-content:flex-start}
-.seal{position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);width:112px;height:112px}
+.seal{display:none;position:absolute;right:clamp(16px,3vw,40px);top:clamp(16px,3vw,40px);width:112px;height:112px}
 .seal svg{width:100%;height:100%;animation:spin 24s linear infinite}
 .seal b{position:absolute;inset:0;display:grid;place-items:center;font:600 22px 'Bodoni Moda',serif}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -435,9 +429,12 @@ html[lang=ja] .hero h1 em{font-style:normal;font-family:'Noto Sans JP',sans-seri
 .side>*:nth-child(3){animation-delay:.12s}.side>*:nth-child(4){animation-delay:.24s}.side>*:nth-child(5){animation-delay:.36s}
 @keyframes up{from{opacity:0;transform:translateY(24px)}}
 @media(max-width:860px){
-  .hero{grid-template-columns:1fr;height:auto}
-  .stage{height:62vh;min-height:380px}
-  .seal{width:76px;height:76px;top:22px;right:16px}
+  .hero{height:auto;min-height:0}
+  .stage{position:relative;height:52vh;min-height:360px}
+  .stage img{object-position:45% 50%}
+  .hero h1{font-size:clamp(40px,11.5vw,64px)}
+  .side{width:auto;height:auto}
+  .seal{display:block;width:76px;height:76px;top:22px;right:16px}
   .side .lb{padding-right:86px}
   .side{padding:28px 20px 40px}
 }
@@ -506,12 +503,12 @@ html[lang=ja] .big{font:400 clamp(64px,8.6vw,132px)/.86 'Bodoni Moda',serif}
 footer{border-top:1px solid var(--rule)}
 .footer-links a{color:var(--gray)}
 :focus-visible{outline:1px solid var(--paper);outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.seal svg,.band div,.side>*{animation:none}.stage img{transition:opacity .4s}}
+@media(prefers-reduced-motion:reduce){.seal svg,.band div,.side>*{animation:none}}
 
 
 /* 12/10 Richard「英語・スペイン語の大きい字が読みにくい」：Bodoni の細い線を太く（小さい字用の形＋500） */
-h1,h2,.big,.stat b,.work-title,.cap b,.band div,.logo,.footer-logo,.seal b{font-optical-sizing:none;font-variation-settings:"opsz" 11}
-.hero h1,h2,.big,.work-title,.cap b,.band div{font-weight:500!important}
+h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical-sizing:none;font-variation-settings:"opsz" 11}
+.hero h1,h2,.big,.work-title,.band div{font-weight:500!important}
 .stat b{font-weight:500}
 </style>
 </head>
@@ -561,14 +558,11 @@ h1,h2,.big,.stat b,.work-title,.cap b,.band div,.logo,.footer-logo,.seal b{font-
 <!-- §2 hero -->
 <section class="hero" id="hero">
   <div class="stage" id="stage" aria-hidden="true">
-      <img src="https://rrcasting.jp/assets/cast/cast_member1.jpeg" alt="Rr.production's foreign talent on set in Japan" class="on" fetchpriority="high" />
-      <img src="https://rrcasting.jp/assets/cast/cast_member4.jpeg" alt="Rr.production's foreign talent on set in Japan" loading="lazy" />
-      <img src="https://rrcasting.jp/assets/cast/cast_member2.jpeg" alt="Rr.production's foreign talent on set in Japan" loading="lazy" />
-      <img src="https://rrcasting.jp/assets/cast/cast_member8.jpeg" alt="Rr.production's foreign talent on set in Japan" loading="lazy" />
-      <img src="https://rrcasting.jp/assets/cast/cast_member7.jpeg" alt="Rr.production's foreign talent on set in Japan" loading="lazy" />
-      <img src="https://rrcasting.jp/assets/cast/cast_member14.jpeg" alt="Rr.production's foreign talent on set in Japan" loading="lazy" />
-    <div class="cap"><b id="capn">01</b><span><span data-lang="en" class="active">On location · past productions</span><span data-lang="es">En el set · producciones anteriores</span><span data-lang="ja">現場から・過去の参加作品</span></span></div>
-    <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div>
+    <picture>
+      <source media="(max-width:860px)" srcset="https://rrcasting.jp/assets/cover/cover-phone.jpg" />
+      <img src="https://rrcasting.jp/assets/cover/cover-wide.jpg" alt="" width="2400" height="1351" fetchpriority="high" />
+    </picture>
+    <p class="concept"><span data-lang="en" class="active">Concept image</span><span data-lang="es">Imagen conceptual</span><span data-lang="ja">イメージ画像</span></p>
   </div>
   <div class="side">
     <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text fill="#8d8a84" font-family="Archivo,sans-serif" font-size="9.5"><textPath href="#cir" textLength="284" lengthAdjust="spacing">CASTING · TOKYO · Rr.production's · </textPath></text></svg><b>Rr</b></div>
@@ -1090,22 +1084,5 @@ h1,h2,.big,.stat b,.work-title,.cap b,.band div,.logo,.footer-logo,.seal b{font-
   })();
 </script>
 
-<script>
-/* v6：表紙の写真を5秒ごとに入れ替える（触ると次へ） */
-(function(){
-  var st=document.getElementById('stage'); if(!st) return;
-  var im=st.querySelectorAll('img'), dt=document.querySelectorAll('#dots i'), cn=document.getElementById('capn'), k=0, t;
-  function go(n){
-    im[k].classList.remove('on'); dt[k].classList.remove('on');
-    k=(n+im.length)%im.length;
-    im[k].classList.add('on'); void dt[k].offsetWidth; dt[k].classList.add('on');
-    cn.textContent=('0'+(k+1)).slice(-2);
-  }
-  function loop(){ clearInterval(t); t=setInterval(function(){go(k+1)},5000); }
-  st.addEventListener('click',function(){go(k+1);loop();});
-  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches) loop();
-})();
-
-</script>
 </body>
 </html>
