@@ -569,12 +569,12 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
   <div class="nav">
     <div class="logo">Rr.production's</div>
     <nav>
-      <a href="index.html?lang=ja#about" class="nav-link">会社について</a>
-      <a href="index.html?lang=ja#how" class="nav-link">登録から撮影まで</a>
-      <a href="index.html?lang=ja#works" class="nav-link">実績</a>
-      <a href="index.html?lang=ja#gallery" class="nav-link">ギャラリー</a>
+      <a href="./#about" class="nav-link">会社について</a>
+      <a href="./#how" class="nav-link">登録から撮影まで</a>
+      <a href="./#works" class="nav-link">実績</a>
+      <a href="./#gallery" class="nav-link">ギャラリー</a>
       <a href="productions.html" class="nav-link">制作会社の方へ</a>
-      <a href="index.html?lang=ja#faq" class="nav-link">よくある質問</a>
+      <a href="./#faq" class="nav-link">よくある質問</a>
     </nav>
     <div class="bar-right">
       <a href="productions-en.html" class="lang-link" lang="en">English</a>
@@ -583,12 +583,12 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav">
-    <a href="index.html?lang=ja#about" onclick="toggleMenu()">会社について</a>
-    <a href="index.html?lang=ja#how" onclick="toggleMenu()">登録から撮影まで</a>
-    <a href="index.html?lang=ja#works" onclick="toggleMenu()">実績</a>
-    <a href="index.html?lang=ja#gallery" onclick="toggleMenu()">ギャラリー</a>
+    <a href="./#about" onclick="toggleMenu()">会社について</a>
+    <a href="./#how" onclick="toggleMenu()">登録から撮影まで</a>
+    <a href="./#works" onclick="toggleMenu()">実績</a>
+    <a href="./#gallery" onclick="toggleMenu()">ギャラリー</a>
     <a href="productions.html" onclick="toggleMenu()">制作会社の方へ</a>
-    <a href="index.html?lang=ja#faq" onclick="toggleMenu()">よくある質問</a>
+    <a href="./#faq" onclick="toggleMenu()">よくある質問</a>
   </div>
 </div>
 
@@ -683,12 +683,12 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
     <p class="footer-copy">外国人キャスティング会社 | 関東中心・全国対応</p>
     <p class="footer-copy">Rr.production's ｜ 〒107-0062 東京都港区南青山3丁目1番36号 青山丸竹ビル6F</p>
     <div class="footer-links">
-      <a href="index.html?lang=ja#about">会社について</a>
-      <a href="index.html?lang=ja#how">登録から撮影まで</a>
-      <a href="index.html?lang=ja#works">実績</a>
-      <a href="index.html?lang=ja#gallery">ギャラリー</a>
+      <a href="./#about">会社について</a>
+      <a href="./#how">登録から撮影まで</a>
+      <a href="./#works">実績</a>
+      <a href="./#gallery">ギャラリー</a>
       <a href="productions.html">制作会社の方へ</a>
-      <a href="index.html?lang=ja#faq">よくある質問</a>
+      <a href="./#faq">よくある質問</a>
       <a href="register.html" target="_blank" rel="noopener">登録する</a>
       <a href="https://www.instagram.com/rrproduction_casting?igsh=MWg0dWI1MWdtd3AyaQ==" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/share/18HoJeMUm5/" target="_blank" rel="noopener">Facebook</a>
@@ -698,6 +698,10 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
 </footer>
 
 <script>
+  /* ── Links to the top page keep one clean URL; the language travels in rr_lang, not in ?lang= ── */
+  document.querySelectorAll('a[href^="./"]').forEach(function (a) {
+    a.addEventListener('click', function () { try { localStorage.setItem('rr_lang', 'ja'); } catch (e) {} });
+  });
   /* ── Mobile nav ── */
   function toggleMenu() {
     document.getElementById('mobile-nav').classList.toggle('open');
