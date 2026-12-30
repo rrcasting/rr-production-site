@@ -1,0 +1,62 @@
+name: site
+# サイトを公開する。モデルの写真はここで読み取って成果物にだけ入れる（リポジトリには残さない）。
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '7,37 * * * *'   # 「公開に反映」の後、写しを新しくする（変わっていない時は何もしない）
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      go: ${{ steps.models.outputs.go }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q opencv-python-headless==4.12.0.88 numpy==2.2.6
+      - name: models
+        id: models
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          rm -rf /tmp/m
+          if [ "$EVENT" = schedule ]; then
+            # 定期：変わった時だけ公開し直す。読み取りに失敗したら止まる＝今の公開中の物が残る
+            python3 tools/build_models.py /tmp/m --if-changed https://rrcasting.jp/m/data.json
+            [ -f /tmp/m/data.json ] && echo go=1 >> "$GITHUB_OUTPUT" || echo go=0 >> "$GITHUB_OUTPUT"
+          else
+            # サイトの直し：写真が読めなくても公開は止めない（ページは元の口から読む）
+            python3 tools/build_models.py /tmp/m || rm -rf /tmp/m
+            echo go=1 >> "$GITHUB_OUTPUT"
+          fi
+      - name: collect
+        if: steps.models.outputs.go == '1'
+        run: |
+          mkdir -p /tmp/site
+          rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude tools --exclude '*.md' ./ /tmp/site/
+          if [ -d /tmp/m ]; then cp -r /tmp/m /tmp/site/m; fi
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.models.outputs.go == '1'
+        with:
+          path: /tmp/site
+  deploy:
+    needs: build
+    if: needs.build.outputs.go == '1'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - id: d
+        uses: actions/deploy-pages@v4

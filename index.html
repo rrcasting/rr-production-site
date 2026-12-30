@@ -493,16 +493,16 @@ html[lang=ja] .big{font:400 clamp(64px,8.6vw,132px)/.86 'Bodoni Moda',serif}
 .big em{display:block;font:600 12px Archivo,sans-serif;font-style:normal;letter-spacing:.9em;margin-top:18px;color:var(--gray)}
 .mod .btn-row{margin-top:26px}
 .is-soon{opacity:.55;cursor:default;pointer-events:none}
-.mod-p{display:grid;grid-template-columns:1.1fr .8fr 1fr;gap:2px;height:clamp(360px,40vw,560px);background:#000}
-.mod-p figure{overflow:hidden}
-.mod-p img{width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
-@media(hover:hover){.mod-p:hover img{transform:scale(1.05)}}
-@media(max-width:860px){.mod{grid-template-columns:1fr}.mod-p{height:300px}}
-/* 2026-12-29 モデル欄：モデルのページに公開中の人から毎回ランダムに3人 */
-.mod-p figure{position:relative;margin:0;background:#141414}
-.mod-p img{opacity:0;transition:opacity .9s ease,transform 1.6s cubic-bezier(.2,.7,.2,1)}
-.mod-p img.on{opacity:1}
-.mod-p figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;font-family:'Bodoni Moda',serif;font-style:italic;font-size:clamp(17px,1.8vw,25px);line-height:1.1;color:var(--paper);background:linear-gradient(transparent,rgba(12,12,12,.72))}
+.mod-p{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.mod-p a{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#161616;text-decoration:none;color:var(--paper)}
+.mod-p img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.mod-p span.n{position:absolute;left:0;right:0;bottom:0;padding:22px 8px 7px;font:italic 400 16px/1.1 'Bodoni Moda',serif;background:linear-gradient(transparent,rgba(12,12,12,.8));opacity:0;transition:opacity .3s}
+@media(hover:hover){.mod-p a:hover img{transform:scale(1.05)}.mod-p a:hover span.n{opacity:1}}
+.mod-p a:focus-visible{outline:2px solid var(--paper);outline-offset:2px}.mod-p a:focus-visible span.n{opacity:1}
+.mod-p .all{border:1px solid var(--rule);display:grid;place-content:center;text-align:center;gap:4px}
+.mod-p .all b{font:400 clamp(24px,2.6vw,38px)/1 'Bodoni Moda',serif}
+.mod-p .all small{font-size:12px;color:var(--dim)}
+@media(max-width:860px){.mod{display:flex;flex-direction:column;align-items:stretch;gap:0}.mod-t{display:contents}.mod .big{margin:12px 0 22px}.mod-p{order:1}.mod-t .body-lg{order:2;margin-top:22px}.mod-t .btn-row{order:3}.mod-p{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}.mod-p a:nth-child(n+16):not(.all){display:none}}
 /* 子ども */
 .kids{border:1px solid var(--rule);background:var(--bg2);padding:clamp(28px,5vw,64px);display:grid}
 .kids h2{margin:14px 0 16px}
@@ -748,11 +748,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
         <p class="body-lg"><span data-lang="en" class="active">Our new model page: faces from our roster for commercials, fashion, print and brand work. Production teams can browse profiles and send a shortlist straight to us.</span><span data-lang="es">Nuestra nueva página de modelos: rostros de nuestro roster para comerciales, moda, impresos y marcas. Las productoras pueden ver los perfiles y enviarnos su selección directamente.</span><span data-lang="ja">モデルのページを新しく作りました。CM・ファッション・広告・ブランドのお仕事向けに、登録者の中からプロフィールを見て、そのまま候補を送っていただけます。</span></p>
         <div class="btn-row"><a href="models.html" class="btn-primary" id="models-link"><span data-lang="en" class="active">View the models</span><span data-lang="es">Ver modelos</span><span data-lang="ja">モデルを見る</span></a><a href="register.html" target="_blank" rel="noopener" class="btn-secondary"><span data-lang="en" class="active">Want to be on it? Register</span><span data-lang="es">¿Quieres aparecer? Regístrate</span><span data-lang="ja">載りたい方は登録へ</span></a></div>
       </div>
-      <a class="mod-p reveal" id="mod-p" href="models.html" aria-label="Models">
-        <figure data-fb="cast_member7.jpeg"></figure>
-        <figure data-fb="cast_member14.jpeg"></figure>
-        <figure data-fb="cast_member8.jpeg"></figure>
-      </a>
+      <div class="mod-p" id="mod-p"></div>
     </div>
   </div>
 </section>
@@ -1148,37 +1144,62 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
 </script>
 
 <script>
-/* モデル欄：モデルのページに公開している人（本人の OK 済み）から、開くたびにランダムで3人。
-   名簿は models.html と同じ所から読む＝公開をやめた人はここにも出ない。読めない時は今までの写真。 */
+/* モデル欄：モデルのページに公開している人（本人の OK 済み）の顔を小さく並べる。並びは開くたびに変わる。押すとその人のカードが開く。
+   ① サイトに置いた写し（/m/・自動で作る）からすぐ出す ② 裏で今の名簿を見て、公開をやめた人を外す ③ 写しが無い時は元の口から読む */
 (function () {
   var box = document.getElementById('mod-p'); if (!box) return;
-  var figs = [].slice.call(box.querySelectorAll('figure'));
-  var API = 'https://script.google.com/macros/s/AKfycbzNIiHL2-gCadDCVRXNrmsl5cd8wwL2kQS62x97-0NCEORbeHbARplfUIy7BbIwLthn/exec?api=';
+  var N = 17, API = 'https://script.google.com/macros/s/AKfycbzNIiHL2-gCadDCVRXNrmsl5cd8wwL2kQS62x97-0NCEORbeHbARplfUIy7BbIwLthn/exec?api=';
   function get(fn, a) {
     return fetch(API + fn + '&a=' + encodeURIComponent(JSON.stringify(a)), { credentials: 'omit' })
       .then(function (r) { return r.json(); }).then(function (j) { if (j.error) throw new Error(j.error); return j.r; });
   }
-  function put(fig, src, name, pos) {
-    var im = new Image(); im.alt = name || "Rr.production's foreign talent on set in Japan";
-    if (pos) im.style.objectPosition = pos;
-    im.onload = function () { im.classList.add('on'); };
-    im.src = src; fig.textContent = ''; fig.appendChild(im);
-    if (name) { var c = document.createElement('figcaption'); c.textContent = name; fig.appendChild(c); }
-  }
-  function back(fig) { put(fig, 'https://rrcasting.jp/assets/cast/' + fig.dataset.fb); }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
-  function load() {
-    get('apiModelsData', [false]).then(function (d) {
-      var all = shuffle(d.main.order.map(function (n) { return d.people[n]; }).filter(function (p) { return p && p.ph && p.ph[0]; }));
-      if (all.length < figs.length) throw new Error('few');
-      var three = all.slice(0, figs.length);
-      return get('apiModelThumbs', [three.map(function (p) { return p.ph[0].f; })]).then(function (th) {
-        three.forEach(function (p, i) { var c = p.ph[0]; if (th[c.f]) put(figs[i], th[c.f], p.nm, c.x + '% ' + c.y + '%'); else back(figs[i]); });
-      });
-    }).catch(function () { figs.forEach(back); });
+  function list(d) { return d.main.order.filter(function (n) { var p = d.people[n]; return p && p.ph && p.ph[0]; }); }
+  function link(n) { return 'models.html' + (document.documentElement.lang === 'ja' ? '?lang=ja' : '') + (n ? '#no-' + n : ''); }
+  function tile(n, p, src) {
+    var a = document.createElement('a'), im = new Image(), c = document.createElement('span');
+    a.dataset.n = n; a.href = link(n); im.alt = p.nm; im.width = 300; im.height = 400; im.decoding = 'async';
+    if (src) im.src = src; c.className = 'n'; c.textContent = p.nm; a.appendChild(im); a.appendChild(c); return a;
   }
+  function all(k) {
+    var a = document.createElement('a'); a.className = 'all'; a.href = link();
+    a.innerHTML = '<b>' + k + '</b><small><span data-lang="en">View all</span><span data-lang="es">Ver todos</span><span data-lang="ja">全員を見る</span></small>';
+    a.querySelectorAll('[data-lang]').forEach(function (e) { e.classList.toggle('active', e.dataset.lang === (document.documentElement.lang || 'en')); });
+    return a;
+  }
+  // 言語を切り替えた後に押しても合うように、押した時に決め直す
+  box.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) a.href = link(a.dataset.n); });
+  function fast() {
+    return fetch('m/data.json').then(function (r) { if (!r.ok) throw new Error('no copy'); return r.json(); }).then(function (d) {
+      var ids = shuffle(list(d).filter(function (n) { return d.files[d.people[n].ph[0].f]; })), rest = ids.slice(N);
+      function add(n) { return tile(n, d.people[n], 'm/t/' + d.files[d.people[n].ph[0].f]); }
+      box.textContent = ''; ids.slice(0, N).forEach(function (n) { box.appendChild(add(n)); }); box.appendChild(all(list(d).length));
+      get('apiModelsData', [false]).then(function (now) {
+        var ok = {}; list(now).forEach(function (n) { ok[n] = now.people[n].ph.map(function (x) { return x.f; }); });
+        function live(n) { return ok[n] && ok[n].indexOf(d.people[n].ph[0].f) >= 0; }
+        box.querySelectorAll('a[data-n]').forEach(function (a) {
+          if (live(a.dataset.n)) return;
+          var n; do { n = rest.shift(); } while (n && !live(n));
+          if (n) box.replaceChild(add(n), a); else a.remove();
+        });
+        box.querySelector('.all b').textContent = list(now).length;
+      }).catch(function () {});
+    });
+  }
+  function slow() {
+    return get('apiModelsData', [false]).then(function (d) {
+      var ids = shuffle(list(d)).slice(0, N);
+      box.textContent = ''; ids.forEach(function (n) { box.appendChild(tile(n, d.people[n])); }); box.appendChild(all(list(d).length));
+      [ids.slice(0, 9), ids.slice(9)].forEach(function (g) {
+        if (g.length) get('apiModelThumbs', [g.map(function (n) { return d.people[n].ph[0].f; })]).then(function (th) {
+          g.forEach(function (n) { var c = d.people[n].ph[0], im = box.querySelector('a[data-n="' + n + '"] img'); if (th[c.f]) { im.style.objectPosition = c.x + '% ' + c.y + '%'; im.src = th[c.f]; } });
+        }).catch(function () {});
+      });
+    });
+  }
+  function load() { fast().catch(slow).catch(function () { box.style.display = 'none'; }); }
   if (!('IntersectionObserver' in window)) { load(); return; }
-  var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '900px 0px' });
+  var io = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { io.disconnect(); load(); } }, { rootMargin: '1500px 0px' });
   io.observe(box);
 })();
 </script>
