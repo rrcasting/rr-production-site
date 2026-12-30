@@ -753,7 +753,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
         <p class="body-lg"><span data-lang="en" class="active">Our new model page: faces from our roster for commercials, fashion, print and brand work. Production teams can browse profiles and send a shortlist straight to us.</span><span data-lang="es">Nuestra nueva página de modelos: rostros de nuestro roster para comerciales, moda, impresos y marcas. Las productoras pueden ver los perfiles y enviarnos su selección directamente.</span><span data-lang="ja">モデルのページを新しく作りました。CM・ファッション・広告・ブランドのお仕事向けに、登録者の中からプロフィールを見て、そのまま候補を送っていただけます。</span></p>
         <div class="btn-row"><a href="/models.html" class="btn-primary" id="models-link"><span data-lang="en" class="active">View the models</span><span data-lang="es">Ver modelos</span><span data-lang="ja">モデルを見る</span></a><a href="/register.html" target="_blank" rel="noopener" class="btn-secondary"><span data-lang="en" class="active">Want to be on it? Register</span><span data-lang="es">¿Quieres aparecer? Regístrate</span><span data-lang="ja">載りたい方は登録へ</span></a></div>
       </div>
-      <div class="mod-p" id="mod-p"></div>
+      <div class="mod-p" id="mod-p" data-nosnippet></div>
     </div>
   </div>
 </section>
@@ -1050,7 +1050,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
     document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'es' ? 'es' : 'en';
     /* Production page: Japanese for ja, English for en / es. Model page: open in Japanese for ja */
     document.querySelectorAll('a[href^="/productions"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? '/productions.html' : '/productions-en.html'); });
-    document.querySelectorAll('a[href^="/models.html"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? '/models.html?lang=ja' : '/models.html'); });
+    document.querySelectorAll('a[href^="/models"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? '/models-ja.html' : '/models.html'); });
     try { localStorage.setItem('rr_lang', lang); } catch (e) {}
   }
 
@@ -1160,7 +1160,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function list(d) { return d.main.order.filter(function (n) { var p = d.people[n]; return p && p.ph && p.ph[0]; }); }
-  function link(n) { return '/models.html' + (document.documentElement.lang === 'ja' ? '?lang=ja' : '') + (n ? '#no-' + n : ''); }
+  function link(n) { return (document.documentElement.lang === 'ja' ? '/models-ja.html' : '/models.html') + (n ? '#no-' + n : ''); }
   function tile(n, p, src) {
     var a = document.createElement('a'), im = new Image(), c = document.createElement('span');
     a.dataset.n = n; a.href = link(n); im.alt = p.nm; im.width = 300; im.height = 400; im.decoding = 'async';
