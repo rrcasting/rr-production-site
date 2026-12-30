@@ -135,7 +135,17 @@ h1 .em{color:var(--text);font-style:italic}
 button.submit:hover{background:#fff}
 form,.inapp,.notice,.comm{border-radius:0}
 .inapp,.notice{background:#161616}
+/* 足りない・直してほしい欄を赤で知らせる */
+.need-msg{color:#ff6b6b;font-size:13px;font-weight:600;line-height:1.5;margin-top:6px}
+.need-box.file,input.need-box,select.need-box,textarea.need-box{border:2px solid #ff6b6b}
+.consent.need-box{border:2px solid #ff6b6b}
+.need-list{border:2px solid #ff6b6b;background:rgba(239,68,68,.08);color:#ff6b6b;padding:12px 14px;margin:0 0 12px;font-size:14px;line-height:1.5}
+.need-list b{display:block;margin-bottom:6px}
+.need-list ul{margin:0;padding-left:20px}
+.need-list button{background:none;border:0;padding:5px 0;color:#ff6b6b;font:inherit;text-align:left;text-decoration:underline;cursor:pointer}
+.need-list p{margin:8px 0 0;color:var(--text)}
 </style>
+
 </head>
 <body>
 <div class="wrap">
@@ -587,8 +597,9 @@ form,.inapp,.notice,.comm{border-radius:0}
       </div>
     </div>
 
+    <div class="need-list" id="need" role="alert" hidden></div>
     <button class="submit" type="submit" data-i18n="submit">Submit registration</button>
-    <div class="hint" style="text-align:center;margin-top:8px" data-i18n="h_send_wait">Uploading your photos. This can take up to 3 minutes — please keep this page open.</div>
+    <div class="hint" id="sendWait" style="text-align:center;margin-top:8px" data-i18n="h_send_wait" hidden>Uploading your photos. This can take up to 3 minutes — please keep this page open.</div>
     <div class="global-err" id="gerr"></div>
   </form>
 
@@ -749,7 +760,16 @@ sending:'Sending…',h_send_wait:'Uploading your photos. This can take up to 3 m
       st_up:"Uploading…",
       st_ok:"✓ Received",
       st_fail:"Upload failed",
-      st_retry:"Retry"
+      st_retry:"Retry",
+      e_need_t:"Not sent yet. Please complete these items (tap one to go to it):",
+      e_need_photo:"This photo is missing. Please add it here.",
+      e_need_item:"This item is required.",
+      e_need_extra:"Extra photos are optional and do not replace these. Please also add your photos in the \"Face photo\" and \"Full body photo\" boxes.",
+      e_fmt_url:"Please enter the full link, starting with https://, or leave it blank.",
+      e_fmt_email:"Please check this email address.",
+      e_fmt_range:"Please enter a number from {a} to {b}.",
+      e_fmt:"Please check this entry.",
+      l_consent_s:"Agreement to the Registration Terms (checkbox)"
     },
     es:{
       hero:'Únete a una producción <span class="em">en Japón</span>.',
@@ -864,7 +884,16 @@ sending:'Enviando…',h_send_wait:'Estamos subiendo tus fotos. Puede tardar hast
       st_up:"Subiendo…",
       st_ok:"✓ Recibida",
       st_fail:"No se pudo subir",
-      st_retry:"Reintentar"
+      st_retry:"Reintentar",
+      e_need_t:"Aún no se ha enviado. Completa estos puntos (toca uno para ir a él):",
+      e_need_photo:"Falta esta foto. Añádela aquí.",
+      e_need_item:"Este dato es obligatorio.",
+      e_need_extra:"Las fotos adicionales son opcionales y no sustituyen a estas. Añade también tus fotos en las casillas \"Foto de rostro\" y \"Foto de cuerpo entero\".",
+      e_fmt_url:"Escribe el enlace completo, empezando por https://, o déjalo en blanco.",
+      e_fmt_email:"Revisa este correo electrónico.",
+      e_fmt_range:"Escribe un número entre {a} y {b}.",
+      e_fmt:"Revisa este dato.",
+      l_consent_s:"Aceptación de los Términos de Registro (casilla)"
     },
     ja:{
       hero:'日本の映像制作に <span class="em">参加</span>。',
@@ -979,7 +1008,16 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
       st_up:"送信中…",
       st_ok:"✓ 届きました",
       st_fail:"送信に失敗しました",
-      st_retry:"再送"
+      st_retry:"再送",
+      e_need_t:"まだ送信されていません。次の項目を入れてください（タップするとその欄に移動します）：",
+      e_need_photo:"この写真が入っていません。ここに入れてください。",
+      e_need_item:"この項目は必須です。",
+      e_need_extra:"追加写真は任意のため、代わりにはなりません。「顔写真」と「全身写真」の欄にも写真を入れてください。",
+      e_fmt_url:"https:// から始まるリンクを入れるか、空欄にしてください。",
+      e_fmt_email:"メールアドレスを確認してください。",
+      e_fmt_range:"{a}〜{b} の数字を入れてください。",
+      e_fmt:"入力内容を確認してください。",
+      l_consent_s:"登録規約への同意（チェック）"
     }
   };
 
@@ -1142,6 +1180,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     if (xb) xb.setAttribute('aria-label', t('inapp_close'));
     if (inappCopied) document.getElementById('inappCopy').textContent = t('inapp_copied');
     renderAllStages();
+    if (marks) needRender();
   }
   var langBtns = document.querySelectorAll('.lang button');
   for (var b=0;b<langBtns.length;b++){
@@ -1435,7 +1474,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
           if (!isPdf && !/^image\//i.test(f.type)){ alert(t('e_pftype')); input.value=''; return; }
           if (f.size > PF_MAX){ alert(t('e_pfsize')); input.value=''; return; }
         } else {
-          if (f.size > MAX_BYTES){ alert(t('e_img_size')); input.value=''; return; }
+          if (f.size > MAX_BYTES){ alert(t('e_img_size')); input.value=''; needMark(input, 'e_img_size', true); needRender(); return; }
         }
 
         meta.textContent = '…';
@@ -1453,7 +1492,9 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
           box.classList.remove('has');
           input.value = '';
           delete blobs[input.name];
-          alert(t(err && err.code === 'type' ? 'e_img_type' : 'e_img_read'));
+          var ek = (err && err.code === 'type') ? 'e_img_type' : 'e_img_read';
+          needMark(input, ek, true); needRender();   /* 知らせを閉じた後も、欄の下に理由を残す */
+          alert(t(ek));
         });
       });
     })(boxes[q]);
@@ -1507,7 +1548,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
   var donep = document.getElementById('donep');
   var gerr = document.getElementById('gerr');
 
-  function fail(msg){ gerr.textContent = msg; gerr.classList.add('show'); window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); }
+  function fail(msg){ $('sendWait').hidden = true; gerr.textContent = msg; gerr.classList.add('show'); window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); }
 
   /* 写真の種類 → 画面に出す名前（既存の辞書キーを使い回す） */
   var KIND_KEY = { face:'l_photo_face', body:'l_photo_body', front:'l_card_f', back:'l_card_b',
@@ -1542,9 +1583,111 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     if (jn && d !== '81' + jn && d.length > jn.length && d.length <= jn.length + 3 && d.slice(-jn.length) === jn) return '+81' + jn;
     return '';
   }
+  /* ---- 足りない欄・形の違う欄を赤で知らせる ----
+     ブラウザの吹き出し（reportValidity）は、写真の欄が透明なため見えない事がある。欄の下と送信ボタンの上に、選んでいる言語で出す。
+     marks = [{ el, key, own }]。own = true は写真が読めなかった時の知らせ（その欄を選び直すまで消さない） */
+  var marks = [], needSum = false;
+  function isHiddenField(el){ return !!el.closest('[hidden]'); }
+  function needKey(el){
+    var y = el.validity;
+    if (y.valueMissing && !y.badInput) return el.type === 'file' ? 'e_need_photo' : 'e_need_item';
+    if (el.name === 'dob' && (y.rangeOverflow || y.rangeUnderflow)) return 'e_age';
+    if (el.type === 'url') return 'e_fmt_url';
+    if (el.type === 'email') return 'e_fmt_email';
+    if (el.type === 'number' && (y.rangeOverflow || y.rangeUnderflow)) return 'e_fmt_range';
+    return 'e_fmt';
+  }
+  function needText(m){ return t(m.key).replace('{a}', m.el.min).replace('{b}', m.el.max); }
+  function needLabel(el){
+    if (el.name === 'consent') return t('l_consent_s');
+    if (el.name === 'community') return t('cq_t');
+    var f = el.closest('.field'), s = f && f.querySelector('label [data-i18n]');
+    return s ? s.textContent : el.name;
+  }
+  /* 赤い枠を付ける物と、赤い文字を置く場所 */
+  function needBox(el){ return el.type === 'file' ? el.closest('.file') : (el.type === 'radio' || el.type === 'checkbox') ? el.closest('.consent') : el; }
+  function needAfter(el){
+    if (el.type === 'file') return (stg[el.name] && stg[el.name].el) || el.closest('.file');
+    if (el.type === 'radio') return el.closest('.consent').lastElementChild;
+    if (el.type === 'checkbox') return el.closest('label');
+    return el;
+  }
+  function needClear(m){
+    if (m.msg.parentNode) m.msg.parentNode.removeChild(m.msg);
+    m.el.removeAttribute('aria-invalid'); m.el.removeAttribute('aria-describedby');
+    marks.splice(marks.indexOf(m), 1);
+    var bx = needBox(m.el);
+    if (!marks.some(function(o){ return needBox(o.el) === bx; })) bx.classList.remove('need-box');
+  }
+  function needMark(el, key, own){
+    marks.slice().forEach(function(o){ if (o.el === el) needClear(o); });
+    var msg = document.createElement('div');
+    msg.className = 'need-msg'; msg.id = 'need-' + el.name;
+    var m = { el:el, key:key, own:!!own, msg:msg };
+    var at = needAfter(el);
+    at.parentNode.insertBefore(msg, at.nextSibling);
+    needBox(el).classList.add('need-box');
+    el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', msg.id);
+    marks.push(m);
+    msg.textContent = needText(m);
+  }
+  function needGo(el){
+    var tgt = el.closest('.field') || el.closest('.consent') || el;
+    try { el.focus({ preventScroll:true }); } catch (e) {}
+    tgt.scrollIntoView({ behavior:'smooth', block:'center' });
+  }
+  function needRender(){
+    var box = document.getElementById('need');
+    marks.forEach(function(m){ m.msg.textContent = needText(m); });
+    box.innerHTML = '';
+    box.hidden = !needSum || !marks.length;
+    if (box.hidden) return;
+    var h = document.createElement('b'), ul = document.createElement('ul');
+    h.textContent = t('e_need_t'); box.appendChild(h); box.appendChild(ul);
+    marks.forEach(function(m){
+      var li = document.createElement('li'), b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = needLabel(m.el) + (/^e_need_/.test(m.key) ? '' : ' — ' + needText(m));
+      b.addEventListener('click', function(){ needGo(m.el); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    /* 追加の写真だけ入れて、顔・全身が空の人 */
+    var lack = marks.some(function(m){ return m.key === 'e_need_photo' && (m.el.name === 'photoFace' || m.el.name === 'photoBody'); });
+    if (lack && (form.photoExtra1.files.length || form.photoExtra2.files.length)){
+      var p = document.createElement('p'); p.textContent = t('e_need_extra'); box.appendChild(p);
+    }
+  }
+  /* 送信を押した時：全部の欄を見て、足りない物があれば true */
+  function needCheck(){
+    marks.slice().forEach(needClear);
+    var seen = {};
+    [].forEach.call(form.elements, function(el){
+      if (!el.name || !el.willValidate || el.validity.valid || isHiddenField(el) || seen[el.name]) return;
+      seen[el.name] = 1; needMark(el, needKey(el));
+    });
+    needSum = marks.length > 0;
+    needRender();
+    if (!marks.length) return false;
+    needGo(marks[0].el);
+    return true;
+  }
+  /* 入れ直したら、その欄の赤を消す */
+  function needRefresh(ev){
+    marks.slice().forEach(function(m){
+      var mine = ev.target === m.el || (ev.target.name && ev.target.name === m.el.name);
+      if (isHiddenField(m.el) || (m.own ? mine : m.el.validity.valid)) needClear(m);
+    });
+    needRender();
+  }
+  form.addEventListener('change', needRefresh, true);   /* 写真の読み込みより先に走らせる */
+  form.addEventListener('input', needRefresh, true);
+  visaSel.addEventListener('change', needRefresh);      /* applyVisa で欄が隠れた後にもう一度 */
+  myNumCb.addEventListener('change', needRefresh);
+
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     gerr.classList.remove('show'); gerr.textContent = '';
+    if (needCheck()) return;
     if (!form.checkValidity()){ form.reportValidity(); return; }
     var waFix = waSuggest(form.whatsapp.value, form.jpPhone.value);
     if (waFix && !waSeen[form.whatsapp.value]){
@@ -1584,6 +1727,7 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
     var orig = btn.textContent;
     var tStart = Date.now();
     btn.disabled = true; btn.textContent = '…';
+    $('sendWait').hidden = false;   /* 「アップロード中」は本当に送っている間だけ出す */
     window.onbeforeunload = function(e){ if (e) { e.preventDefault(); e.returnValue = ''; } return ''; };   /* 送信中にページを離れない */
 
     var data = {};
