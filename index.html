@@ -9,6 +9,10 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta name="description" content="Rr.production's is a casting company providing foreign talent — extras, models &amp; actors — for Japanese films, TV dramas, commercials &amp; music videos. 外国人キャスティング会社。外国人エキストラ募集中。Casting de talentos extranjeros en Japón. Register on our online form." />
   <link rel="canonical" href="https://rrcasting.jp/" />
+  <!-- スペイン語だけのページ /es/ は、公開の時に tools/build_es.py がこのファイルから作る（手で直さない） -->
+  <link rel="alternate" hreflang="en" href="https://rrcasting.jp/" />
+  <link rel="alternate" hreflang="es" href="https://rrcasting.jp/es/" />
+  <link rel="alternate" hreflang="x-default" href="https://rrcasting.jp/" />
 
   <!-- OGP -->
   <meta property="og:type" content="website" />
@@ -405,6 +409,7 @@ html[lang=ja] .btn-primary,html[lang=ja] .btn-secondary,html[lang=ja] .btn-navy{
 .nav-link{color:var(--gray);font-weight:500;font-size:13px;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
 .nav-link:hover{color:var(--paper);border-color:var(--paper)}
 .lang-btns{background:none;border:0}
+a.lang-btn{display:inline-flex;align-items:center;text-decoration:none}
 .lang-btn{color:var(--gray);border-radius:0;font-family:Archivo,sans-serif;border-bottom:1px solid transparent}
 .lang-btn:hover{color:var(--paper)}
 .lang-btn.active{background:none;color:var(--paper);border-color:var(--paper)}
@@ -539,7 +544,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
 
 <!-- sticky CTA (kept) -->
 <div id="sticky-cta" style="display:none;">
-  <a href="register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
+  <a href="/register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
 </div>
 
 <!-- §1 nav -->
@@ -553,16 +558,16 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
       <a href="#kids" class="nav-link"><span data-lang="en" class="active">Kids</span><span data-lang="es">Niños</span><span data-lang="ja">子ども</span></a>
       <a href="#works" class="nav-link"><span data-lang="en" class="active">Past Works</span><span data-lang="es">Trabajos</span><span data-lang="ja">実績</span></a>
       <a href="#gallery" class="nav-link"><span data-lang="en" class="active">Gallery</span><span data-lang="es">Galería</span><span data-lang="ja">ギャラリー</span></a>
-      <a href="productions.html" class="nav-link"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
+      <a href="/productions.html" class="nav-link"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
       <a href="#faq" class="nav-link"><span data-lang="en" class="active">FAQ</span><span data-lang="es">Preguntas</span><span data-lang="ja">よくある質問</span></a>
     </nav>
     <div class="bar-right">
       <div class="lang-btns">
         <button class="lang-btn active" aria-label="Switch language to English" data-code="en">ENGLISH</button>
-        <button class="lang-btn" aria-label="Cambiar idioma a español" data-code="es">ESPAÑOL</button>
+        <a class="lang-btn" href="/es/" hreflang="es" lang="es" aria-label="Cambiar idioma a español" data-code="es">ESPAÑOL</a>
         <button class="lang-btn" aria-label="言語を日本語に切り替え" data-code="ja">日本語</button>
       </div>
-      <a href="register.html" target="_blank" rel="noopener" class="btn-navy nav-cta"><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
+      <a href="/register.html" target="_blank" rel="noopener" class="btn-navy nav-cta"><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
       <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">☰</button>
     </div>
   </div>
@@ -573,7 +578,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
     <a href="#kids" onclick="toggleMenu()"><span data-lang="en" class="active">Kids</span><span data-lang="es">Niños</span><span data-lang="ja">子ども</span></a>
     <a href="#works" onclick="toggleMenu()"><span data-lang="en" class="active">Past Works</span><span data-lang="es">Trabajos</span><span data-lang="ja">実績</span></a>
     <a href="#gallery" onclick="toggleMenu()"><span data-lang="en" class="active">Gallery</span><span data-lang="es">Galería</span><span data-lang="ja">ギャラリー</span></a>
-    <a href="productions.html" onclick="toggleMenu()"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
+    <a href="/productions.html" onclick="toggleMenu()"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
     <a href="#faq" onclick="toggleMenu()"><span data-lang="en" class="active">FAQ</span><span data-lang="es">Preguntas</span><span data-lang="ja">よくある質問</span></a>
   </div>
 </div>
@@ -593,8 +598,8 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
     <h1><span data-lang="en" class="active">International <em>Faces</em> for Japan's Screens</span><span data-lang="es"><em>Rostros</em> internacionales para la pantalla japonesa</span><span data-lang="ja">日本の映像に、<em>世界の顔</em>を。</span></h1>
     <p class="hero-sub"><span data-lang="en" class="active">Rr.production's is a Tokyo-based casting company placing international extras, models and actors in Japanese films, TV dramas, commercials and music videos. Productions: contact us directly. Talent: register once on our form — no experience needed, selection-based.</span><span data-lang="es">Rr.production's es una empresa de casting con base en Tokio que coloca extras, modelos y actores internacionales en películas, dramas, comerciales y videos musicales japoneses. Productoras: contáctenos directamente. Talento: regístrate una vez en nuestro formulario — sin experiencia, por selección.</span><span data-lang="ja">Rr.production's は東京を拠点に、日本の映画・ドラマ・CM・MVへ外国人のエキストラ・モデル・役者を手配するキャスティング会社です。制作会社の方は下記よりお問い合わせください。参加を希望される方は登録フォームから一度だけご登録ください。未経験歓迎・選考制です。</span></p>
     <div class="btn-row">
-        <a href="register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register as Talent</span><span data-lang="es">Registrarse como talento</span><span data-lang="ja">タレント登録</span></a>
-        <a href="productions.html" class="btn-secondary"><span data-lang="en" class="active">For Productions → Contact</span><span data-lang="es">Productoras → Contacto</span><span data-lang="ja">制作会社の方 → お問い合わせ</span></a>
+        <a href="/register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register as Talent</span><span data-lang="es">Registrarse como talento</span><span data-lang="ja">タレント登録</span></a>
+        <a href="/productions.html" class="btn-secondary"><span data-lang="en" class="active">For Productions → Contact</span><span data-lang="es">Productoras → Contacto</span><span data-lang="ja">制作会社の方 → お問い合わせ</span></a>
       </div>
   </div>
 </section>
@@ -746,7 +751,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
         <p class="lb"><span data-lang="en" class="active">New · Model page</span><span data-lang="es">Nuevo · Página de modelos</span><span data-lang="ja">新しく・モデルのページ</span></p>
         <h2 class="big"><span data-lang="en" class="active">Models</span><span data-lang="es">Modelos</span><span data-lang="ja">Models</span><em>TOKYO</em></h2>
         <p class="body-lg"><span data-lang="en" class="active">Our new model page: faces from our roster for commercials, fashion, print and brand work. Production teams can browse profiles and send a shortlist straight to us.</span><span data-lang="es">Nuestra nueva página de modelos: rostros de nuestro roster para comerciales, moda, impresos y marcas. Las productoras pueden ver los perfiles y enviarnos su selección directamente.</span><span data-lang="ja">モデルのページを新しく作りました。CM・ファッション・広告・ブランドのお仕事向けに、登録者の中からプロフィールを見て、そのまま候補を送っていただけます。</span></p>
-        <div class="btn-row"><a href="models.html" class="btn-primary" id="models-link"><span data-lang="en" class="active">View the models</span><span data-lang="es">Ver modelos</span><span data-lang="ja">モデルを見る</span></a><a href="register.html" target="_blank" rel="noopener" class="btn-secondary"><span data-lang="en" class="active">Want to be on it? Register</span><span data-lang="es">¿Quieres aparecer? Regístrate</span><span data-lang="ja">載りたい方は登録へ</span></a></div>
+        <div class="btn-row"><a href="/models.html" class="btn-primary" id="models-link"><span data-lang="en" class="active">View the models</span><span data-lang="es">Ver modelos</span><span data-lang="ja">モデルを見る</span></a><a href="/register.html" target="_blank" rel="noopener" class="btn-secondary"><span data-lang="en" class="active">Want to be on it? Register</span><span data-lang="es">¿Quieres aparecer? Regístrate</span><span data-lang="ja">載りたい方は登録へ</span></a></div>
       </div>
       <div class="mod-p" id="mod-p"></div>
     </div>
@@ -766,7 +771,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
           <li><span><span data-lang="en" class="active">Guardian consent for every project</span><span data-lang="es">Consentimiento del tutor en cada proyecto</span><span data-lang="ja">案件ごとに保護者の同意</span></span></li>
           <li><span><span data-lang="en" class="active">Children's photos are shared only with productions, never posted without permission</span><span data-lang="es">Las fotos solo se comparten con productoras, nunca se publican sin permiso</span><span data-lang="ja">お子さまの写真は制作側への提案だけに使い、許可なく公開しません</span></span></li>
         </ul>
-        <div class="btn-row" style="margin-top:24px"><a href="register-kids.html" class="btn-primary"><span data-lang="en" class="active">Register a child</span><span data-lang="es">Registrar a un niño</span><span data-lang="ja">お子さまを登録する</span></a></div>
+        <div class="btn-row" style="margin-top:24px"><a href="/register-kids.html" class="btn-primary"><span data-lang="en" class="active">Register a child</span><span data-lang="es">Registrar a un niño</span><span data-lang="ja">お子さまを登録する</span></a></div>
       </div>
     </div>
   </div>
@@ -926,7 +931,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
       <p><span data-lang="en" class="active">Latest casting calls are posted on our Instagram and Facebook.<br>Spots are limited and selection-based.<br><strong>First time? Register on the form. Already registered? Message us on WhatsApp.</strong></span><span data-lang="es">Las últimas convocatorias se publican en nuestro Instagram y Facebook.<br>Las plazas son limitadas y por selección.<br><strong>¿Primera vez? Regístrate en el formulario. ¿Ya registrado/a? Escríbenos por WhatsApp.</strong></span><span data-lang="ja">最新の募集情報はInstagramとFacebookで告知しています。<br>人数に限りがあり、選考制です。<br><strong>はじめての方は登録フォームから。登録済みの方はWhatsAppでご連絡ください。</strong></span></p>
       <p class="note" style="margin-top:0"><span data-lang="en" class="active">Full details (location, schedule, wardrobe)<br>are shared only with selected participants.</span><span data-lang="es">Los detalles completos (ubicación, horario, vestuario)<br>se comparten solo con los participantes seleccionados.</span><span data-lang="ja">詳細情報（場所・スケジュール・衣装）は<br>選ばれた参加者にのみ共有されます。</span></p>
       <div class="btn-row" style="margin-top:20px">
-        <a href="register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
+        <a href="/register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
         <a href="https://wa.me/817085101040" target="_blank" rel="noopener" class="btn-secondary"><i class="ic ic-chat" aria-hidden="true"></i><span data-lang="en" class="active">Already registered? Message us on WhatsApp</span><span data-lang="es">¿Ya te registraste? Escríbenos por WhatsApp</span><span data-lang="ja">登録済みの方はこちら（WhatsApp）</span></a>
       </div>
       <div class="sns-row">
@@ -1000,7 +1005,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
     <p class="body-lg"><span data-lang="en" class="active">Register once on our form — about five minutes. After that, casting calls and confirmations reach you on WhatsApp. No experience needed. We look for reliability, punctuality and the right look for each project.</span><span data-lang="es">Regístrate una vez en nuestro formulario — unos cinco minutos. Después, las convocatorias y confirmaciones te llegan por WhatsApp. Sin experiencia. Buscamos fiabilidad, puntualidad y el perfil adecuado para cada proyecto.</span><span data-lang="ja">登録フォームから一度だけご登録ください（約5分）。以降の募集や確定の連絡は WhatsApp で届きます。未経験歓迎。重視するのは信頼性・時間厳守・作品に合う外見です。</span></p>
     <p class="note"><span data-lang="en" class="active">This is not a casual sign-up — apply only if you can commit to the rules and schedule</span><span data-lang="es">Esta no es una inscripción casual — aplica solo si puedes comprometerte con las reglas y el horario</span><span data-lang="ja">気軽な登録ではありません。ルールとスケジュールに確実に対応できる方のみ応募してください</span></p>
     <div class="btn-row" style="margin-top:24px">
-      <a href="register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
+      <a href="/register.html" target="_blank" rel="noopener" class="btn-primary"><i class="ic ic-form" aria-hidden="true"></i><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
     </div>
     <p class="cta-dm"><span data-lang="en" class="active">⚠ DM applications are not accepted. Register on the form first — after that, all contact is on WhatsApp: wa.me/817085101040</span><span data-lang="es">⚠ No se aceptan solicitudes por DM. Regístrate primero en el formulario — después, todo el contacto es por WhatsApp: wa.me/817085101040</span><span data-lang="ja">⚠ DMでの応募は受け付けていません。まずフォームでご登録ください。その後の連絡はすべてWhatsAppで行います: wa.me/817085101040</span></p>
   </div>
@@ -1019,9 +1024,9 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
       <a href="#kids"><span data-lang="en" class="active">Kids</span><span data-lang="es">Niños</span><span data-lang="ja">子ども</span></a>
       <a href="#works"><span data-lang="en" class="active">Past Works</span><span data-lang="es">Trabajos</span><span data-lang="ja">実績</span></a>
       <a href="#gallery"><span data-lang="en" class="active">Gallery</span><span data-lang="es">Galería</span><span data-lang="ja">ギャラリー</span></a>
-      <a href="productions.html"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
+      <a href="/productions.html"><span data-lang="en" class="active">For Productions</span><span data-lang="es">Para productoras</span><span data-lang="ja">制作会社の方へ</span></a>
       <a href="#faq"><span data-lang="en" class="active">FAQ</span><span data-lang="es">Preguntas</span><span data-lang="ja">よくある質問</span></a>
-      <a href="register.html" target="_blank" rel="noopener"><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
+      <a href="/register.html" target="_blank" rel="noopener"><span data-lang="en" class="active">Register</span><span data-lang="es">Registrarse</span><span data-lang="ja">登録する</span></a>
       <a href="https://www.instagram.com/rrproduction_casting?igsh=MWg0dWI1MWdtd3AyaQ==" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.facebook.com/share/18HoJeMUm5/" target="_blank" rel="noopener">Facebook</a>
     </div>
@@ -1044,8 +1049,8 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
     });
     document.documentElement.lang = lang === 'ja' ? 'ja' : lang === 'es' ? 'es' : 'en';
     /* Production page: Japanese for ja, English for en / es. Model page: open in Japanese for ja */
-    document.querySelectorAll('a[href^="productions"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? 'productions.html' : 'productions-en.html'); });
-    document.querySelectorAll('a[href^="models.html"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? 'models.html?lang=ja' : 'models.html'); });
+    document.querySelectorAll('a[href^="/productions"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? '/productions.html' : '/productions-en.html'); });
+    document.querySelectorAll('a[href^="/models.html"]').forEach(a => { a.setAttribute('href', lang === 'ja' ? '/models.html?lang=ja' : '/models.html'); });
     try { localStorage.setItem('rr_lang', lang); } catch (e) {}
   }
 
@@ -1065,7 +1070,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
   })();
 
   /* ── Bind lang buttons via addEventListener for reliable Android tap ── */
-  document.querySelectorAll('.lang-btn').forEach(btn => {
+  document.querySelectorAll('button.lang-btn').forEach(btn => {
     btn.addEventListener('click', function() {
       const lang = (this.dataset.code || 'en');
       setLang(lang);
@@ -1155,7 +1160,7 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
   }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   function list(d) { return d.main.order.filter(function (n) { var p = d.people[n]; return p && p.ph && p.ph[0]; }); }
-  function link(n) { return 'models.html' + (document.documentElement.lang === 'ja' ? '?lang=ja' : '') + (n ? '#no-' + n : ''); }
+  function link(n) { return '/models.html' + (document.documentElement.lang === 'ja' ? '?lang=ja' : '') + (n ? '#no-' + n : ''); }
   function tile(n, p, src) {
     var a = document.createElement('a'), im = new Image(), c = document.createElement('span');
     a.dataset.n = n; a.href = link(n); im.alt = p.nm; im.width = 300; im.height = 400; im.decoding = 'async';
@@ -1170,9 +1175,9 @@ h1,h2,.big,.stat b,.work-title,.band div,.logo,.footer-logo,.seal b{font-optical
   // 言語を切り替えた後に押しても合うように、押した時に決め直す
   box.addEventListener('click', function (e) { var a = e.target.closest('a'); if (a) a.href = link(a.dataset.n); });
   function fast() {
-    return fetch('m/data.json').then(function (r) { if (!r.ok) throw new Error('no copy'); return r.json(); }).then(function (d) {
+    return fetch('/m/data.json').then(function (r) { if (!r.ok) throw new Error('no copy'); return r.json(); }).then(function (d) {
       var ids = shuffle(list(d).filter(function (n) { return d.files[d.people[n].ph[0].f]; })), rest = ids.slice(N);
-      function add(n) { return tile(n, d.people[n], 'm/t/' + d.files[d.people[n].ph[0].f]); }
+      function add(n) { return tile(n, d.people[n], '/m/t/' + d.files[d.people[n].ph[0].f]); }
       box.textContent = ''; ids.slice(0, N).forEach(function (n) { box.appendChild(add(n)); }); box.appendChild(all(list(d).length));
       get('apiModelsData', [false]).then(function (now) {
         var ok = {}; list(now).forEach(function (n) { ok[n] = now.people[n].ph.map(function (x) { return x.f; }); });
