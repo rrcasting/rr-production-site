@@ -182,6 +182,19 @@ footer p{color:var(--mute)}
 footer .rights{flex-basis:100%;font-size:12px;line-height:1.7;max-width:760px}
 @media(max-width:900px){.hero{grid-template-columns:1fr;height:auto}.stage{height:70vh}.side{padding-top:28px}.seal{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.feat{grid-template-columns:1fr 1fr;height:auto}.feat .fp{aspect-ratio:3/4;height:auto}.feat .ft{grid-column:1/-1}.feat.alt{grid-template-columns:1fr 1fr}.cc{grid-template-columns:1fr;grid-template-rows:62vh auto;height:auto;min-height:100%}.shots.many{grid-auto-columns:88%}.shots{grid-auto-columns:88%}}
 @media(max-width:600px){.dots{top:16px;bottom:auto}.top{gap:10px;flex-wrap:wrap}.nav{order:3;width:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 10px}.side h1{font-size:72px}.count{width:100%;margin-left:0}}
+/* スマホ：一覧をすぐ下に・3人ずつ・絞り込みは横に流す（2026-12-30） */
+@media(max-width:600px){
+ body{display:flex;flex-direction:column}.wrap{width:100%}
+ .draft,.top,.hero{order:-2}#board{order:-1;padding-top:28px;scroll-margin-top:78px}
+ .top{padding-block:4px 0;gap:0 14px}.logo{font-size:19px}.nav button,.lang button{min-height:40px;white-space:nowrap}
+ .stage{height:44vh}.side{padding:20px 16px 0;gap:12px}.side h1{font-size:46px}.side h1 em{display:none}.side .ctas{display:none}
+ #board .head{margin-bottom:14px}.head h2{font-size:30px}
+ .tools{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}.chip{flex:none}
+ .count{width:auto;flex:none;order:-1;margin:0 6px 0 0}
+ .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 6px;padding:16px 0 40px}
+ .card{transition-delay:0s!important}.nm{margin-top:7px}.nm h3{font-size:17px;overflow-wrap:anywhere}.nm span{display:none}.st{font-size:12px;margin-top:2px}.st .bw{display:none}
+ .pick{top:0;right:0;border:0;background:none}.pick::before{content:"";position:absolute;inset:7px;border-radius:50%;background:rgba(12,12,12,.62);z-index:-1}.pick.on{background:none;color:#000}.pick.on::before{background:var(--ink)}
+}
 /* 本人に送るプレビュー（?page=models&preview=番号）＝その人の写真全部と数字だけを1画面に */
 #pv{display:none}
 body.pv>*:not(#pv):not(script){display:none!important}
@@ -255,7 +268,7 @@ const TX={
  ja:{moreP:"Rr.production's は2024年から、延べ1,200名以上を映画・ドラマ・CM に手配しています。",moreL:"映画・ドラマ・CM のキャスティングはこちら →",rights:"掲載している写真の著作権は各撮影者に、肖像権は各モデル本人に帰属します。写真の無断転載・転用・加工を禁じます。",all:"すべて",women:"女性",men:"男性",coverTag:"日本在住の外国人モデル。広告・ファッション・カタログ・Web・雑誌に。",seeW:"女性を見る",seeM:"男性を見る",featH:"注目のモデル",featTag:"今季",featP:"今季の注目モデル。ファッション・広告・ペルーの踊りマリネラ。",view:"カードを見る",boardH:"モデル一覧",cJa:"日本語が話せる",cTall:"身長170cm以上",cEs:"スペイン語が話せる",cNoTat:"タトゥーなし",none:"条件に合うモデルがいません。",foot:"東京のキャスティング・モデル手配。",clear:"クリア",send:"リストを送る",height:"身長",langs:"言語",number:"番号",bwh:"B / W / H",shoes:"靴",size:"服のサイズ",hair:"髪",eyes:"目",tat:"タトゥー",yes:"あり",no:"なし",prev:"← 前へ",next:"次へ →",add:"リストに入れる",added:"リストに入っています",n:k=>k+"名",sel:k=>"リストに"+k+"名",listH:"候補リスト",listP:"このリストをメールか WhatsApp でお送りください（コピーもできます）。撮影日・撮影の種類・使い道を書き添えてください。",copy:"コピー",copied:"コピーしました",wa:"WhatsApp で送る",mail:"メールで送る",subj:"モデルの空き状況の確認",msg:"Rr.production's 御中\n次のモデルの空き状況を確認させてください。",msgEnd:"撮影日：\n撮影の種類：\n使い道（Web・印刷・TV など）："}
 };
 const WA="817085101040",MAIL="rcomp.productions@gmail.com";
-const TH={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
+const SM=matchMedia("(max-width:600px)").matches,TL={},TH={},BL="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
 const T=id=>TH[id]||BL;
 let f="all",L="en",pick=[],chips={},shown=[],ri=0;
 /* 共有リンク：?lang=ja（日本語）・&g=F／M（女性／男性）で、その状態で開く（付けない時は今のまま）。人の名指しはしない（12/22 Richard） */
@@ -286,10 +299,10 @@ function draw(){
  shown=P.filter(ok).sort((a,b)=>((b[0]===FEAT)*2+(b[0]===FEAT2))-((a[0]===FEAT)*2+(a[0]===FEAT2)));
  $("#ct").textContent=t("n")(shown.length);
  g.innerHTML=shown.length?shown.map((p,i)=>{const z=S[p[0]]||[],on=pick.includes(p[0]);return `<article class="card" data-n="${p[0]}" tabindex="0" style="transition-delay:${(i%4)*90}ms">
- <div class="ph">${IM(p[5],`alt="${esc(p[1])}"`)}${p[6]?IM(p[6],`class="b" alt=""`):""}<span class="v lb">${t("view")} →</span></div>
+ <div class="ph">${SM&&TL[p[5]]?`<img src="${TL[p[5]]}" alt="${esc(p[1])}" ${i>8?'loading="lazy"':""}>`:IM(p[5],`alt="${esc(p[1])}"${i>7?' loading="lazy"':""}`)}${p[6]&&!SM?IM(p[6],`class="b" alt="" loading="lazy"`):""}<span class="v lb">${t("view")} →</span></div>
  <button class="pick${on?" on":""}" data-p="${p[0]}" aria-label="${t("add")}">${on?"✓":"+"}</button>
  <div class="nm"><h3>${esc(p[1])}</h3><span>No. ${p[0]}</span></div>
- <p class="st">${[+p[3]>0?p[3]+" cm":"",z[2]?z[2]+"/"+z[3]+"/"+z[4]:""].filter(Boolean).join(" · ")}</p></article>`}).join(""):`<p class="empty">${t("none")}</p>`;
+ <p class="st">${[+p[3]>0?p[3]+" cm":"",z[2]?`<span class="bw">${esc(z[2]+"/"+z[3]+"/"+z[4])}</span>`:""].filter(Boolean).join('<span class="bw"> · </span>')}</p></article>`}).join(""):`<p class="empty">${t("none")}</p>`;
  watch(g.querySelectorAll(".card"));dock();
 }
 let io=null;
@@ -387,13 +400,22 @@ function render(){words();hero();band();feat();draw();watch(document.querySelect
   if(Q.get("g"))setTimeout(()=>$("#board").scrollIntoView({behavior:"auto"}),300)}}
 function thumbs(){const ids=[];rot.concat(P).forEach(p=>{if(!ids.includes(p[5]))ids.push(p[5])});P.forEach(p=>{if(p[6]&&!ids.includes(p[6]))ids.push(p[6])});
  const dr=$("#dr"),base="DRAFT · Rr only · not public";let left=0;dr.textContent=base+" · loading photos…";
- const hn=Math.min(12,new Set(rot.map(p=>p[5])).size)||12,ch=[ids.slice(0,hn)];for(let i=hn;i<ids.length;i+=12)ch.push(ids.slice(i,i+12));
- for(const c of ch){left++;google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill();if(--left===0)dr.textContent=base}).withFailureHandler(er=>{dr.textContent=base+" · photos failed: "+er.message+" (reload)"}).apiModelThumbs(c)}}
+ const hn=Math.min(12,new Set(rot.map(p=>p[5])).size)||12,ch=[ids.slice(0,hn)];for(let i=hn;i<ids.length;i+=12)ch.push(ids.slice(i,i+12));for(let i=0;i<ch.length;i++)ch[i]=ch[i].filter(x=>!TH[x]);
+ for(const c of ch){if(!c.length)continue;left++;google.script.run.withSuccessHandler(o=>{Object.assign(TH,o||{});fill();if(--left===0)dr.textContent=base}).withFailureHandler(er=>{dr.textContent=base+" · photos failed: "+er.message+" (reload)"}).apiModelThumbs(c)}}
 if(!reduce)setInterval(()=>{if(!document.hidden)step()},(window.google&&google.script)?500:5000);
 if(window.google&&google.script){
- google.script.run.withSuccessHandler(dt=>{try{if(dt&&dt.main)apply(dt)}catch(x){$("#dr").textContent="Data error: "+x.message}
-  const go=pv=>{if(pv){preview(+pv);return}render();thumbs()};
-  try{google.script.url.getLocation(l=>go(null))}catch(x){go(null)}}).withFailureHandler(er=>{$("#dr").textContent="Data failed: "+er.message;render();thumbs()}).apiModelsData(false);
+ /* ① サイトに置いた写し（m/・自動で作る）からすぐ出す ② 裏で今の名簿を読み、違う時だけ描き直す（公開をやめた人はここで消える） ③ 写しが無い時は②だけ */
+ let seen="";const key=d=>JSON.stringify([d.main,d.people]);
+ const open1=()=>{const m=/^#no-(\d+)$/.exec(location.hash);if(m&&byN(+m[1])&&!d.open)card(+m[1])};
+ const copy=fetch("m/data.json").then(r=>{if(!r.ok)throw 0;return r.json()}).then(c=>{
+  for(const f in c.files){TH[f]="m/s/"+c.files[f];HI[f]="m/l/"+c.files[f]}
+  Object.keys(c.people).forEach(n=>{const f=c.people[n].ph[0]&&c.people[n].ph[0].f;if(c.files[f])TL[f]="m/t/"+c.files[f]});
+  apply(c);seen=key(c);render();fill();open1()}).catch(()=>{});
+ google.script.run.withSuccessHandler(dt=>{copy.then(()=>{
+  if(dt&&dt.main&&key(dt)===seen)return;
+  try{if(dt&&dt.main)apply(dt)}catch(x){$("#dr").textContent="Data error: "+x.message}
+  if(d.open&&dc.dataset.n&&!byN(dc.dataset.n))d.close();
+  render();thumbs();open1()})}).withFailureHandler(er=>{$("#dr").textContent="Data failed: "+er.message;copy.then(()=>{if(!seen)render()})}).apiModelsData(false);
 }else render();
 }
 </script>
