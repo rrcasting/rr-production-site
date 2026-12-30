@@ -572,9 +572,9 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
   <div class="nav">
     <div class="logo">Rr.production's</div>
     <nav>
-      <a href="index.html?lang=en#about" class="nav-link">About</a>
-      <a href="index.html?lang=en#works" class="nav-link">Past Works</a>
-      <a href="index.html?lang=en#gallery" class="nav-link">Gallery</a>
+      <a href="./#about" class="nav-link">About</a>
+      <a href="./#works" class="nav-link">Past Works</a>
+      <a href="./#gallery" class="nav-link">Gallery</a>
       <a href="models.html" class="nav-link">Models</a>
       <a href="productions-en.html" class="nav-link">For Productions</a>
     </nav>
@@ -585,9 +585,9 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
     </div>
   </div>
   <div class="mobile-nav" id="mobile-nav">
-    <a href="index.html?lang=en#about" onclick="toggleMenu()">About</a>
-    <a href="index.html?lang=en#works" onclick="toggleMenu()">Past Works</a>
-    <a href="index.html?lang=en#gallery" onclick="toggleMenu()">Gallery</a>
+    <a href="./#about" onclick="toggleMenu()">About</a>
+    <a href="./#works" onclick="toggleMenu()">Past Works</a>
+    <a href="./#gallery" onclick="toggleMenu()">Gallery</a>
     <a href="models.html" onclick="toggleMenu()">Models</a>
     <a href="productions-en.html" onclick="toggleMenu()">For Productions</a>
   </div>
@@ -682,9 +682,9 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
     <div class="footer-logo">Rr.production's</div>
     <p class="footer-copy">Foreign talent casting | Kanto region and across Japan</p>
     <div class="footer-links">
-      <a href="index.html?lang=en#about">About</a>
-      <a href="index.html?lang=en#works">Past Works</a>
-      <a href="index.html?lang=en#gallery">Gallery</a>
+      <a href="./#about">About</a>
+      <a href="./#works">Past Works</a>
+      <a href="./#gallery">Gallery</a>
       <a href="models.html">Models</a>
       <a href="productions-en.html">For Productions</a>
       <a href="https://www.linkedin.com/in/richard-rrproductions/" target="_blank" rel="noopener">LinkedIn</a>
@@ -695,6 +695,10 @@ html[lang=ja] .deep h1{font-family:var(--font-jp);font-weight:500!important;font
 </footer>
 
 <script>
+  /* ── Links to the top page keep one clean URL; the language travels in rr_lang, not in ?lang= ── */
+  document.querySelectorAll('a[href^="./"]').forEach(function (a) {
+    a.addEventListener('click', function () { try { if (localStorage.getItem('rr_lang') !== 'es') localStorage.setItem('rr_lang', 'en'); } catch (e) {} });
+  });
   /* ── Mobile nav ── */
   function toggleMenu() {
     document.getElementById('mobile-nav').classList.toggle('open');
