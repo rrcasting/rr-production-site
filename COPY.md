@@ -180,11 +180,11 @@ JA: Rr.production's は、日本の映画・ドラマ・CM・MVに外国人の�
 
 \*\*チェック4つ\*\*
 
-EN: No experience required ／ Selection-based — reliability matters ／ Free to register — you are paid, never charged ／ Bank transfer · payment date confirmed in writing before each shoot
+EN: No experience required ／ Selection-based — reliability matters ／ Free to register and take part — you are paid for your work ／ Bank transfer · payment date confirmed in writing before each shoot
 
-ES: Sin experiencia ／ Por selección — la fiabilidad cuenta ／ Registro gratuito — te pagan, nunca pagas ／ Transferencia · fecha de pago confirmada por escrito antes de cada rodaje
+ES: Sin experiencia ／ Por selección — la fiabilidad cuenta ／ Registro y participación gratuitos — te pagan por tu trabajo ／ Transferencia · fecha de pago confirmada por escrito antes de cada rodaje
 
-JA: 未経験歓迎 ／ 選考制（信頼性を重視） ／ 登録無料（費用は一切かかりません） ／ 銀行振込・支払日は撮影前に書面でお伝えします
+JA: 未経験歓迎 ／ 選考制（信頼性を重視） ／ 登録・参加は無料（報酬をお支払いします） ／ 銀行振込・支払日は撮影前に書面でお伝えします
 
 
 
@@ -392,7 +392,7 @@ ja: Rr.production's ｜ 〒107-0062 東京都港区南青山3丁目1番36号 青
 
 \- meta description（現行のまま）
 
-\- JSON-LD Organization・FAQPage: 事実のみ ／ Organization には 2026-10-08 に address（事業所在地）を足した ／ FAQPage は 2026-10-19 に How and when am I paid? の text だけを替えた（支払日を書かない文に・FAQ の EN 文と同じ）
+\- JSON-LD Organization・FAQPage: 事実のみ ／ Organization には 2026-10-08 に address（事業所在地）を足した ／ FAQPage は 2026-10-19 に How and when am I paid? の text だけを替えた（支払日を書かない文に・FAQ の EN 文と同じ） ／ 2026-12-30 に登録費用の問い（FAQ・JSON-LD）を替えた（登録・参加は無料／希望者だけの撮影会の参加費は例外と明記）
 
 \- OGP/Twitter/canonical/favicon: そのまま
 
