@@ -1,8 +1,4 @@
 User-agent: *
 Allow: /
 
-# モデル本人の写真は画像検索に出さない（ページは普通に読んでよい）
-User-agent: Googlebot-Image
-Disallow: /m/
-
 Sitemap: https://rrcasting.jp/sitemap.xml

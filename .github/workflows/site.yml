@@ -47,7 +47,7 @@ jobs:
           rsync -a --exclude .git --exclude .github --exclude .gitignore --exclude tools --exclude /screenshots --exclude /apps-script --exclude '*.md' ./ /tmp/site/
           python3 tools/build_es.py /tmp/site/es/index.html
           python3 tools/build_models_ja.py /tmp/site/models-ja.html
-          if [ -d /tmp/m ]; then cp -r /tmp/m /tmp/site/m; fi
+          if [ -d /tmp/m ]; then cp -r /tmp/m /tmp/site/m; python3 tools/build_models_static.py /tmp/site; fi
       - uses: actions/upload-pages-artifact@v3
         if: steps.models.outputs.go == '1'
         with:

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- 検索に出すのはページと会社の案内。本人たちの写真は画像検索に出さない（robots.txt の Googlebot-Image と、下の noimageindex）。名前の入る所は data-nosnippet＝検索結果の説明文に出さない（2026-12-31） -->
-<meta name="robots" content="noimageindex">
+<!-- 写真も検索に出す（2026-12-31 Richard）。一覧の写真は公開の時に tools/build_models_static.py が HTML に書き込む＝検索がすぐ読める -->
+<meta name="robots" content="max-image-preview:large">
 <title>International Models in Tokyo, Japan | Rr.production's</title>
 <meta name="description" content="Book international models based in Japan for advertising, fashion, catalogue, web and editorial. Browse by height and language. We check every residence card.">
 <!-- 日本語のページ /models-ja.html は、公開の時に tools/build_models_ja.py がこのファイルから作る（手で直さない） -->
@@ -222,7 +222,7 @@ body.pv #pv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap
 </style>
 </head>
 <body>
-<div class="draft" id="dr" data-nosnippet></div>
+<div class="draft" id="dr"></div>
 <div class="top">
  <a class="logo" href="./" style="color:inherit;text-decoration:none">Rr.production's<i>MODELS</i></a>
  <div class="nav lb" role="group" aria-label="Board">
@@ -233,7 +233,7 @@ body.pv #pv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap
  <div class="lang lb" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ja" aria-pressed="false">日本語</button></div>
 </div>
 <section class="hero">
- <div class="stage" id="stg" data-nosnippet><div class="cap"><b id="capn"></b><span class="lb" id="capi"></span></div><div class="dots" id="dots"></div></div>
+ <div class="stage" id="stg"><div class="cap"><b id="capn"></b><span class="lb" id="capi"></span></div><div class="dots" id="dots"></div></div>
  <div class="side">
   <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="cir" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><text fill="#8d8a84" font-family="Archivo,sans-serif" font-size="9.5"><textPath href="#cir" textLength="284" lengthAdjust="spacing">MODELS · TOKYO · Rr.production's · </textPath></text></svg><b>Rr</b></div>
   <h1>Models<em>TOKYO</em></h1>
@@ -243,7 +243,7 @@ body.pv #pv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap
  </div>
 </section>
 <div class="band" aria-hidden="true" data-nosnippet><div id="band"></div></div>
-<section class="wrap sec" id="fsec"><div class="head rv"><h2 data-t="featH">Featured</h2><span class="lb" style="color:var(--gold)" data-t="featTag">This season</span></div><div class="feat rv" id="ft" tabindex="0" data-nosnippet></div><div class="feat alt rv" id="ft2" tabindex="0" hidden data-nosnippet></div></section>
+<section class="wrap sec" id="fsec"><div class="head rv"><h2 data-t="featH">Featured</h2><span class="lb" style="color:var(--gold)" data-t="featTag">This season</span></div><div class="feat rv" id="ft" tabindex="0"></div><div class="feat alt rv" id="ft2" tabindex="0" hidden></div></section>
 <section class="wrap sec" id="board">
  <div class="head rv"><h2 data-t="boardH">The board</h2></div>
  <div class="tools" role="group" aria-label="Filters">
@@ -253,7 +253,7 @@ body.pv #pv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap
   <button class="chip" data-c="notat" aria-pressed="false" data-t="cNoTat">No tattoos</button>
   <span class="count" id="ct"></span>
  </div>
- <main class="grid" id="g" data-nosnippet></main>
+ <main class="grid" id="g"><!--cards--></main>
 </section>
 <section class="wrap sec" id="book">
  <div class="head rv"><h2 data-t="bookH">Booking a model</h2></div>
@@ -268,7 +268,7 @@ body.pv #pv{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap
 <div class="dock" id="dk"><b id="dkn"></b><button class="clr" id="dkc" data-t="clear">Clear</button><button id="dks" data-t="send">Send list</button></div>
 <script>window.addEventListener("error",function(e){var d=document.getElementById("dr");if(d)d.textContent="Script error: "+e.message+" (line "+e.lineno+")"});</script>
 <div id="pv"></div>
-<dialog id="d" data-nosnippet><button class="x" aria-label="Close">×</button><div id="dc"></div></dialog>
+<dialog id="d"><button class="x" aria-label="Close">×</button><div id="dc"></div></dialog>
 <dialog id="lb"><img id="lbi" alt=""><button class="x" aria-label="Close">×</button><button class="sa l" data-g="-1" aria-label="Previous photo">‹</button><button class="sa r" data-g="1" aria-label="Next photo">›</button><span id="lbc"></span></dialog>
 <script>window.google={script:{run:(function mk(ok,ng){return new Proxy({},{get:function(t,k){if(k==="withSuccessHandler")return function(f){return mk(f,ng)};if(k==="withFailureHandler")return function(f){return mk(ok,f)};return function(){var a=[].slice.call(arguments);fetch("https://script.google.com/macros/s/AKfycbzNIiHL2-gCadDCVRXNrmsl5cd8wwL2kQS62x97-0NCEORbeHbARplfUIy7BbIwLthn/exec?api="+k+"&a="+encodeURIComponent(JSON.stringify(a)),{credentials:"omit"}).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);ok&&ok(j.r)}).catch(function(e){ng&&ng(e)})}}})})()}};</script>
 <script>
@@ -280,7 +280,7 @@ const CJ={Black:"黒",Blonde:"金",Brown:"茶","Light brown":"明るい茶","Dar
 let FEAT=0; /* 特別枠（12/10 Richard） */
 let FEAT2=0,FP2={en:"",ja:""}; /* 特別枠の2人目（12/11 Richard「Xiomara と Rahul の2人」） */
 let ROT=[]; /* 表紙で入れ替わる顔の順（Richard と選び直す） */
-const LJ={English:"英語",Japanese:"日本語",Russian:"ロシア語",Portuguese:"ポルトガル語",Nepali:"ネパール語",Hindi:"ヒンディー語",Spanish:"スペイン語",French:"フランス語",German:"ドイツ語",Arabic:"アラビア語",Swahili:"スワヒリ語",Kikuyu:"キクユ語",Lithuanian:"リトアニア語",Ukrainian:"ウクライナ語",Polish:"ポーランド語",Chinese:"中国語",Korean:"韓国語"};
+const LJ={English:"英語",Japanese:"日本語",Russian:"ロシア語",Portuguese:"ポルトガル語",português:"ポルトガル語",Nepali:"ネパール語",Hindi:"ヒンディー語",Spanish:"スペイン語",French:"フランス語",German:"ドイツ語",Arabic:"アラビア語",Swahili:"スワヒリ語",Kikuyu:"キクユ語",Lithuanian:"リトアニア語",Ukrainian:"ウクライナ語",Polish:"ポーランド語",Chinese:"中国語",Korean:"韓国語"};
 const TX={
  en:{bookH:"Booking a model",b1h:"What they do",b1:"Advertising, fashion, catalogue, web and magazines. If nobody here fits, we also propose people from the rest of our roster.",b2h:"Residence cards",b2:"We check every model's residence card and only propose people who can take the job.",b3h:"How to ask",b3:"Add models to your list and send it with the date, the kind of shoot and where it will be used. We start contacting them the same day and, as a rule, send candidates within 2 business days.",bookL:"For productions: services and FAQ →",moreP:"Since 2024, Rr.production's has made more than 1,200 cast placements in film, TV and commercials.",moreL:"Casting for film, TV and commercials →",rights:"All photos are the property of their photographers, and each model holds the rights to their own image. Reproduction, reuse or editing of any photo without permission is prohibited.",all:"All",women:"Women",men:"Men",coverTag:"International talent based in Japan, for advertising, fashion, catalogue, web and editorial.",seeW:"See women",seeM:"See men",featH:"Featured",featTag:"This season",featP:"Our featured model this season. Fashion, commercial and Peruvian marinera dance.",view:"View card",boardH:"The board",cJa:"Speaks Japanese",cTall:"170 cm and over",cEs:"Speaks Spanish",cNoTat:"No tattoos",none:"No models match these filters.",foot:"Casting and model booking in Tokyo.",clear:"Clear",send:"Send list",height:"Height",langs:"Languages",number:"No.",bwh:"Bust / Waist / Hips",shoes:"Shoes",size:"Size",hair:"Hair",eyes:"Eyes",tat:"Tattoos",yes:"Yes",no:"No",prev:"← Previous",next:"Next →",add:"Add to my list",added:"In my list",n:k=>k+" models",sel:k=>k+" in your list",listH:"Your list",listP:"Send this list by email or WhatsApp, or copy it. Please add the date, the kind of shoot and where it will be used.",copy:"Copy",copied:"Copied",wa:"Send by WhatsApp",mail:"Send by email",subj:"Model availability request",msg:"Hello Rr.production's, we would like to check availability for these models:",msgEnd:"Shoot date:\nType of shoot:\nUse (web, print, TV…):"},
  ja:{bookH:"外国人モデルの手配",b1h:"どんな撮影に",b1:"広告・ファッション・カタログ・Web・雑誌に。このページに合う方がいない時は、ほかの登録者からもご提案します。",b2h:"在留資格の確認",b2:"弊社で全員の在留カードを確認し、その撮影に参加できる方だけをご提案します。",b3h:"ご依頼の流れ",b3:"気になる方をリストに入れて、撮影日・撮影の種類・使い道と一緒にお送りください。打診は即日、候補は原則2営業日以内にお出しします。",bookL:"制作会社の方へ（手配の内容・よくある質問）→",moreP:"Rr.production's は2024年から、延べ1,200名以上を映画・ドラマ・CM に手配しています。",moreL:"映画・ドラマ・CM のキャスティングはこちら →",rights:"掲載している写真の著作権は各撮影者に、肖像権は各モデル本人に帰属します。写真の無断転載・転用・加工を禁じます。",all:"すべて",women:"女性",men:"男性",coverTag:"日本在住の外国人モデル。広告・ファッション・カタログ・Web・雑誌に。",seeW:"女性を見る",seeM:"男性を見る",featH:"注目のモデル",featTag:"今季",featP:"今季の注目モデル。ファッション・広告・ペルーの踊りマリネラ。",view:"カードを見る",boardH:"モデル一覧",cJa:"日本語が話せる",cTall:"身長170cm以上",cEs:"スペイン語が話せる",cNoTat:"タトゥーなし",none:"条件に合うモデルがいません。",foot:"東京のキャスティング・モデル手配。",clear:"クリア",send:"リストを送る",height:"身長",langs:"言語",number:"番号",bwh:"B / W / H",shoes:"靴",size:"服のサイズ",hair:"髪",eyes:"目",tat:"タトゥー",yes:"あり",no:"なし",prev:"← 前へ",next:"次へ →",add:"リストに入れる",added:"リストに入っています",n:k=>k+"名",sel:k=>"リストに"+k+"名",listH:"候補リスト",listP:"このリストをメールか WhatsApp でお送りください（コピーもできます）。撮影日・撮影の種類・使い道を書き添えてください。",copy:"コピー",copied:"コピーしました",wa:"WhatsApp で送る",mail:"メールで送る",subj:"モデルの空き状況の確認",msg:"Rr.production's 御中\n次のモデルの空き状況を確認させてください。",msgEnd:"撮影日：\n撮影の種類：\n使い道（Web・印刷・TV など）："}
@@ -304,6 +304,10 @@ let rot=ROT.map(byN).filter(Boolean),PH={},CR={};
 const cs=f=>{const c=CR[f];return c?` style="object-position:${c.x}% ${c.y}%;transform-origin:${c.x}% ${c.y}%;--z:${c.z}"`:""};
 const IM=(f,a)=>f?`<img ${a||""} src="${T(f)}" data-id="${f}"${cs(f)}>`:"";
 const B=p=>p[6]||p[5];
+/* 写真の説明（画像検索と読み上げ用）。tools/build_models_static.py の alt() と同じ形 */
+const AL=p=>{const m=p[2]==="M",h=+p[3]>0?p[3]+(L==="ja"?"cm":" cm"):"";return L==="ja"?`外国人モデル ${p[1]}（${[m?"男性":"女性",h,langs(p)].filter(Boolean).join("・")}）`:`${p[1]}, international ${m?"male":"female"} model in Japan${h||p[4]?` (${[h,langs(p)].filter(Boolean).join(", ")})`:""}`};
+/* 一覧の1枚目：スマホは軽い t/・PC は s/ を読む。src は大きい方＝画像検索はこちらを見る */
+const SS=f=>TL[f]&&TH[f]&&TH[f].startsWith("m/s/")?` srcset="${TL[f]} 300w, ${TH[f]} 700w" sizes="(max-width:600px) 1px, 700px"`:"";
 function save(){try{localStorage.setItem("rrPick",JSON.stringify(pick))}catch(e){}}
 function words(){document.querySelectorAll("[data-t]").forEach(e=>{const v=t(e.dataset.t);if(typeof v==="string")e.textContent=v});document.body.classList.toggle("ja",L==="ja");document.documentElement.lang=L;$('[data-t="bookL"]').setAttribute("href",L==="ja"?"productions.html":"productions-en.html")}
 function ok(p){const z=S[p[0]]||[];
@@ -317,7 +321,7 @@ function draw(){
  shown=P.filter(ok).sort((a,b)=>((b[0]===FEAT)*2+(b[0]===FEAT2))-((a[0]===FEAT)*2+(a[0]===FEAT2)));
  $("#ct").textContent=t("n")(shown.length);
  g.innerHTML=shown.length?shown.map((p,i)=>{const z=S[p[0]]||[],on=pick.includes(p[0]);return `<article class="card" data-n="${p[0]}" tabindex="0" style="transition-delay:${(i%4)*90}ms">
- <div class="ph">${SM&&TL[p[5]]?`<img src="${TL[p[5]]}" alt="${esc(p[1])}" ${i>8?'loading="lazy"':""}>`:IM(p[5],`alt="${esc(p[1])}"${i>7?' loading="lazy"':""}`)}${p[6]&&!SM?IM(p[6],`class="b" alt="" loading="lazy"`):""}<span class="v lb">${t("view")} →</span></div>
+ <div class="ph">${SM&&TL[p[5]]?`<img alt="${esc(AL(p))}"${i>8?' loading="lazy"':""}${SS(p[5])} src="${T(p[5])}">`:IM(p[5],`alt="${esc(AL(p))}"${i>7?' loading="lazy"':""}`)}${p[6]&&!SM?IM(p[6],`class="b" alt="" loading="lazy"`):""}<span class="v lb">${t("view")} →</span></div>
  <button class="pick${on?" on":""}" data-p="${p[0]}" aria-label="${t("add")}">${on?"✓":"+"}</button>
  <div class="nm"><h3>${esc(p[1])}</h3><span>No. ${p[0]}</span></div>
  <p class="st">${[+p[3]>0?p[3]+" cm":"",z[2]?`<span class="bw">${esc(z[2]+"/"+z[3]+"/"+z[4])}</span>`:""].filter(Boolean).join('<span class="bw"> · </span>')}</p></article>`}).join(""):`<p class="empty">${t("none")}</p>`;
@@ -339,7 +343,7 @@ function step(){const ims=[...$("#stg").querySelectorAll(".sl")].reverse(),ds=$(
 function band(){const one=P.map(p=>`<em>${esc(p[1])}</em>`).join("<span>✦</span>")+"<span>✦</span>";$("#band").innerHTML=one+one}
 function feat(){const p=byN(FEAT),q=byN(FEAT2)&&FEAT2!==FEAT?byN(FEAT2):null;$("#fsec").hidden=!p&&!q;$("#ft").hidden=!p;$("#ft2").hidden=!q;if(p)feat1($("#ft"),p,t("featP"));if(q)feat1($("#ft2"),q,FP2[L]||"")}
 function feat1(el,p,tx){const z=S[p[0]]||[];
- el.innerHTML=`<div class="fp">${IM(p[5],`alt="${esc(p[1])}"`)}</div><div class="fp">${IM(B(p),`alt=""`)}</div>
+ el.innerHTML=`<div class="fp">${IM(p[5],`alt="${esc(AL(p))}"`)}</div><div class="fp">${IM(B(p),`alt=""`)}</div>
  <div class="ft"><span class="lb tag">${t("featTag")}</span><h3>${esc(p[1])}</h3>${tx?`<p>${esc(tx)}</p>`:""}<p class="fs">${[+p[3]>0?p[3]+" cm":"",z[2]?z[2]+"/"+z[3]+"/"+z[4]:"","No. "+p[0]].filter(Boolean).join(" · ")}</p><span class="cta lb go">${t("view")} →</span></div>`}
 function dock(){$("#dk").classList.toggle("show",pick.length>0);$("#dkn").textContent=t("sel")(pick.length)}
 function toggle(n){n=+n;pick=pick.includes(n)?pick.filter(x=>x!==n):pick.concat(n);save();
@@ -357,7 +361,7 @@ function card(n){
  dc.dataset.n=p[0];const on=pick.includes(p[0]);
  let pn="";if(i>=0&&list.length>1){const pv=list[(i-1+list.length)%list.length],nx=list[(i+1)%list.length];pn=`<div class="pn"><button data-j="${pv[0]}">${t("prev")}</button><button data-j="${nx[0]}">${t("next")}</button></div>`}
  const fs=(PH[p[0]]||[]).map(x=>x.f);if(!fs.length){fs.push(p[5]);if(p[6])fs.push(p[6])}
- dc.innerHTML=`<div class="cc"><div class="sw"><div class="shots${fs.length>2?" many":""}">${fs.map((f,k)=>`<div class="sh" data-k="${k}">${IM(f,'class="bg" alt=""')}${IM(f,`class="fg" id="bp${k}" alt="${k?"":esc(p[1])}"`)}</div>`).join("")}</div>${fs.length>2?'<button class="sa l" data-s="-1" aria-label="Previous photo">‹</button><button class="sa r" data-s="1" aria-label="Next photo">›</button>':""}</div>
+ dc.innerHTML=`<div class="cc"><div class="sw"><div class="shots${fs.length>2?" many":""}">${fs.map((f,k)=>`<div class="sh" data-k="${k}">${IM(f,'class="bg" alt=""')}${IM(f,`class="fg" id="bp${k}" alt="${esc(AL(p))}"`)}</div>`).join("")}</div>${fs.length>2?'<button class="sa l" data-s="-1" aria-label="Previous photo">‹</button><button class="sa r" data-s="1" aria-label="Next photo">›</button>':""}</div>
  <div class="info"><div><p class="lb no">${t("number")} ${p[0]}</p><h2>${esc(p[1])}</h2></div>
  <dl class="stats">${stats(p)}</dl>
  <button class="big${on?" on":""}" data-p="${p[0]}">${on?t("added")+" ✓":t("add")}</button>${pn}</div></div>`;
