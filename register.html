@@ -1019,7 +1019,10 @@ sending:'送信中…',h_send_wait:'写真をアップロードしています�
   for (var b=0;b<langBtns.length;b++){
     (function(btn){ btn.addEventListener('click', function(){ setLang(btn.getAttribute('data-lang')); }); })(langBtns[b]);
   }
-  var nav = (navigator.language || 'en').slice(0,2);
+  /* ホームページで選んだ言語（rr_lang）→ 無ければ端末の言語 */
+  var nav = '';
+  try { nav = localStorage.getItem('rr_lang') || ''; } catch (e) {}
+  if (!/^(en|es|ja)$/.test(nav)) nav = (navigator.language || 'en').slice(0,2);
   setLang(nav === 'ja' ? 'ja' : nav === 'es' ? 'es' : 'en');
 
   /* アプリ内ブラウザ（Instagram / Facebook / LINE / TikTok など）では写真の送信に失敗しやすい。帯を出して外のブラウザへ誘導する */
